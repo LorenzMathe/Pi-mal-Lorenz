@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="de" data-style="heft" data-area="geometrie">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Satz des Pythagoras · Pi mal Lorenz</title>
+<meta name="claude:search" content="Interactive bilingual (German/English) lesson on the Pythagorean theorem for grades 8–9. Students set the legs a and b, count unit squares on all three sides and watch an animated rearrangement proof. Includes a ladder worked example, practice in three levels with self-check control cards and links to related topics.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+#v1,#v2{max-height:460px}
+.sqa{fill:var(--red);fill-opacity:.22;stroke:var(--red);stroke-width:2.5}
+.sqb{fill:var(--blue);fill-opacity:.22;stroke:var(--blue);stroke-width:2.5}
+.sqc{fill:var(--blk);fill-opacity:.12;stroke:var(--blk);stroke-width:2.5}
+.gr{stroke-width:1;stroke-opacity:.45}.gra{stroke:var(--red)}.grb{stroke:var(--blue)}.grc{stroke:var(--blk)}
+.tri{fill:var(--hl);stroke:var(--ink);stroke-width:1.2}
+.ra{fill:none;stroke:var(--ink);stroke-width:1.5}
+.sa{stroke:var(--red);stroke-width:5}.sb{stroke:var(--blue);stroke-width:5}.sc{stroke:var(--blk);stroke-width:5}
+#v1 text,#v2 text,#pgs text{font:700 19px var(--fm);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.ta{fill:var(--red)}.tb{fill:var(--blue)}.tc{fill:var(--blk)}
+.big{font-size:24px!important}
+.pt{transform-origin:0 0;transition:transform .9s cubic-bezier(.5,0,.2,1)}.fade{transition:opacity .6s}
+.calc{list-style:none;padding:0;margin:0 0 14px;font:400 22px/1.5 var(--fm)}
+.calc li:last-child{font-weight:700}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.bar{display:flex;height:38px;font:700 16px var(--fm);color:#fff}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .4s}
+.ba{background:var(--red)}.bb{background:var(--blue)}.bc{background:var(--blk);color:var(--blk-on)}
+.pre{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.pre .seg button{font-size:15px;min-height:40px}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span data-t="home">Pi mal Lorenz</span></a> › <span data-t="areaN">Geometrie</span></nav>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="label">
+   <p class="kicker" data-t="kicker">Schulstufe 8–9</p>
+   <h1 data-t="h1">Satz des Pythagoras</h1>
+   <p class="lede" data-t="lede"></p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <section class="sec" aria-labelledby="h-ent">
+   <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
+   <div class="grid2">
+    <div class="noprint">
+     <div class="ctrls">
+      <label for="sa"><span data-t="lA">Kathete a</span><output id="oa" class="cr"></output><input id="sa" type="range" min="1" max="12" step="0.5" value="3"></label>
+      <label for="sb"><span data-t="lB">Kathete b</span><output id="ob" class="cb"></output><input id="sb" type="range" min="1" max="12" step="0.5" value="4"></label>
+     </div>
+     <div class="pre"><span data-t="triples">Pythagoreische Tripel:</span><span class="seg" id="pres"></span></div>
+     <div class="seg" style="margin-bottom:10px">
+      <button id="m1" aria-pressed="true" data-t="mSq">Quadrate</button>
+      <button id="m2" aria-pressed="false" data-t="mProof">Beweis durch Umlegen</button>
+      <button id="mg" aria-pressed="true" data-t="mGrid">Kästchen zeigen</button>
+     </div>
+     <div class="fig"><svg id="v1" role="img" aria-labelledby="v1d"><desc id="v1d"></desc></svg><svg id="v2" role="img" aria-label="Proof" hidden></svg></div>
+     <p class="sub" style="margin-top:8px" id="cap" aria-live="polite"></p>
+     <div class="row" id="pnav" hidden><button class="btn" id="flip" data-t="flip">Umlegen</button></div>
+    </div>
+    <div>
+     <p class="formula"><span class="cr">a</span>² + <span class="cb">b</span>² = <span class="ck">c</span>²</p>
+     <ol class="calc" id="calc" aria-live="polite"></ol>
+     <h3 data-t="barH">Flächen im Vergleich</h3>
+     <div class="bars" id="bars"></div>
+     <div class="merk"><b data-t="merkH">Merke</b><span data-th="merk"></span></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bsp">
+   <h2 id="h-bsp" data-t="hBsp">Beispiel</h2>
+   <p class="sub" data-t="bspSub"></p>
+   <div data-reveal>
+    <ol class="steps" data-steps="bsp"></ol>
+    <div class="row noprint"><button class="btn" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-reset data-t="reset">Von vorn</button></div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-ueb">
+   <h2 id="h-ueb" data-t="hUeb">Üben</h2>
+   <p class="sub" data-t="round">Auf eine Nachkommastelle runden, wenn nötig.</p>
+   <div class="seg" role="tablist" aria-label="Niveau">
+    <button role="tab" aria-controls="p1" aria-selected="true"><span aria-hidden="true">● </span><span data-t="l1">Einstieg</span></button>
+    <button role="tab" aria-controls="p2"><span aria-hidden="true">●● </span><span data-t="l2">Vertiefung</span></button>
+    <button role="tab" aria-controls="p3"><span aria-hidden="true">●●● </span><span data-t="l3">Prüfungsniveau</span></button>
+   </div>
+
+   <div class="panel" id="p1" role="tabpanel">
+    <h3 class="print-only" data-t="l1">Einstieg</h3>
+    <p class="task" data-th="t1"></p>
+    <form data-check>
+     <div class="ans"><span class="m">c =</span><input data-ans="10" inputmode="decimal" aria-label="c" data-hint="hint1"><span class="m">cm</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk1" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk1" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk1"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p2" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l2">Vertiefung</h3>
+    <p class="task" data-th="t2"></p>
+    <form data-check>
+     <div class="ans"><span class="m">b =</span><input data-ans="12" inputmode="decimal" aria-label="b" data-hint="hint2"><span class="m">cm</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk2" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk2" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk2"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p3" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l3">Prüfungsniveau</h3>
+    <p class="task" data-th="t3"></p>
+    <form data-check>
+     <div class="ans"><span>(a)</span><span class="m">d ≈</span><input data-ans="6.5" data-tol="0.051" inputmode="decimal" aria-label="d" data-hint="h3a"><span class="m">m</span><span class="marks">[2]</span></div>
+     <div class="ans"><span>(b)</span><input data-ans="2" data-tol="0.051" inputmode="decimal" aria-label="m" data-hint="h3b"><span class="m">m</span><span class="marks">[2]</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk3" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk3" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk3"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-br">
+   <h2 id="h-br" data-t="hBr">Brücken</h2>
+   <div class="bridges">
+    <div class="bridge"><h3 data-t="before">Das brauchst du vorher</h3><ul data-bridges="brV"></ul></div>
+    <div class="bridge"><h3 data-t="after">So geht es weiter</h3><ul data-bridges="brN"></ul></div>
+   </div>
+  </section>
+
+  <div class="row noprint" style="margin-top:32px"><button class="btn alt" data-print data-t="print">Arbeitsblatt drucken</button></div>
+  <p class="foot" data-t="foot">Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0</p>
+ </div>
+</main>
+
+<script>
+window.PAGE={
+de:{title:"Satz des Pythagoras · Pi mal Lorenz",areaN:"Geometrie und Trigonometrie",kicker:"Schulstufe 8–9",h1:"Satz des Pythagoras",
+lede:"Im rechtwinkligen Dreieck passen die Quadrate über den beiden Katheten genau in das Quadrat über der Hypotenuse. Sieh selbst nach und lege es um.",
+hEnt:"Entdecken",lA:"Kathete a",lB:"Kathete b",triples:"Pythagoreische Tripel:",mSq:"Quadrate",mProof:"Beweis durch Umlegen",mGrid:"Kästchen zeigen",flip:"Umlegen",
+barH:"Flächen im Vergleich",merkH:"Merke",
+merk:"Der Satz gilt nur im <span class=mark>rechtwinkligen</span> Dreieck. Die Hypotenuse <span class=ck>c</span> liegt gegenüber dem rechten Winkel und ist die längste Seite.",
+hBsp:"Beispiel",bspSub:"Die Leiter",hUeb:"Üben",round:"Auf eine Nachkommastelle runden, wenn nötig.",hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
+cap1:(a,b,c,i)=>`Die Quadrate über den Katheten haben ${a} + ${b} Kästchen, das Quadrat über der Hypotenuse ${c}${i?"":" (Randkästchen sind nur teilweise drin)"}. Beides ist gleich groß.`,
+capP:[c=>`Vier gleiche Dreiecke im Quadrat mit Seite a + b. Frei bleibt ein schräges Quadrat: c² = ${c}.`,(a,b)=>`Dieselben vier Dreiecke, anders gelegt. Frei bleiben jetzt a² = ${a} und b² = ${b}. Die freie Fläche ist gleich geblieben, also a² + b² = c². Die vier Dreiecke bilden zusammen 2ab, wie die schwarzen Teile beim Binomischen Würfel.`],
+desc:"Rechtwinkliges Dreieck mit Quadraten über allen Seiten",
+bsp:[["Aufgabe","Eine 5 m lange Leiter lehnt an einer Wand. Ihr Fuß steht 1,5 m von der Wand entfernt. Wie hoch reicht sie?"],["Wo ist der rechte Winkel?","Zwischen Wand und Boden. Die Leiter ist die Hypotenuse: <span class=ck>c = 5</span>, <span class=cr>a = 1,5</span>, gesucht ist h."],["Satz aufstellen","<span class=cr>1,5²</span> + h² = <span class=ck>5²</span>"],["Kathete gesucht, also subtrahieren","h² = 25 − 2,25 = 22,75"],["Wurzel ziehen","h = √22,75 ≈ 4,77"],["Probe: 1,5² + 4,77² ≈ 25,0","<span class=cg>Die Leiter reicht etwa 4,8 m hoch. ✓</span>"]],
+t1:"Die Katheten eines rechtwinkligen Dreiecks sind <span class=cr>6 cm</span> und <span class=cb>8 cm</span> lang. Berechne die Hypotenuse.",hint1:"Hypotenuse gesucht: c = √(a² + b²).",
+kk1:[["Satz aufstellen","<span class=cr>6²</span> + <span class=cb>8²</span> = <span class=ck>c²</span>"],["ausrechnen","36 + 64 = 100"],["Wurzel","c = √100 = <span class=cg>10 cm</span>"]],
+t2:"Die Hypotenuse ist <span class=ck>13 cm</span>, eine Kathete <span class=cr>5 cm</span> lang. Berechne die andere Kathete.",hint2:"Kathete gesucht: subtrahieren, b = √(c² − a²).",
+kk2:[["Satz aufstellen","<span class=cr>5²</span> + <span class=cb>b²</span> = <span class=ck>13²</span>"],["Kathete gesucht, also subtrahieren","b² = 169 − 25 = 144"],["Wurzel","b = √144 = <span class=cg>12 cm</span>"]],
+t3:"Ein rechteckiger Garten ist 6 m lang und 2,5 m breit. Ein Weg führt diagonal hindurch.<br>(a) Berechne die Länge d des Weges.<br>(b) Wie viele Meter spart man, wenn man den Weg statt am Rand entlang geht?",
+h3a:"Der Weg ist die Hypotenuse: d = √(6² + 2,5²).",h3b:"Am Rand sind es 6 + 2,5 = 8,5 m. Ziehe d ab.",
+kk3:[["(a) Satz aufstellen <span class=mk>M1</span>","d² = <span class=cr>6²</span> + <span class=cb>2,5²</span> = 36 + 6,25 = 42,25"],["Wurzel <span class=mk>A1</span>","d = √42,25 = <span class=cg>6,5 m</span>"],["(b) Weg am Rand <span class=mk>M1</span>","6 + 2,5 = 8,5 m"],["Ersparnis <span class=mk>A1</span>","8,5 − 6,5 = <span class=cg>2 m</span>"]],
+brV:[["Quadratzahlen und Wurzeln","","algebra"],["Flächen von Rechteck und Quadrat","","geometrie"]],
+brN:[["Trigonometrie im rechtwinkligen Dreieck","","geometrie"],["Abstand zweier Punkte (IB, auch in 3D)","","geometrie"]]},
+en:{title:"Pythagorean theorem · Pi mal Lorenz",areaN:"Geometry and trigonometry",kicker:"Grades 8–9",h1:"Pythagorean theorem",
+lede:"In a right-angled triangle, the squares on the two shorter sides fit exactly into the square on the hypotenuse. See for yourself, then rearrange it.",
+hEnt:"Explore",lA:"Leg a",lB:"Leg b",triples:"Pythagorean triples:",mSq:"Squares",mProof:"Proof by rearranging",mGrid:"Show unit squares",flip:"Rearrange",
+barH:"Areas compared",merkH:"Remember",
+merk:"The theorem only works in a <span class=mark>right-angled</span> triangle. The hypotenuse <span class=ck>c</span> is opposite the right angle and is the longest side.",
+hBsp:"Worked example",bspSub:"The ladder",hUeb:"Practice",round:"Round to one decimal place where needed.",hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
+cap1:(a,b,c,i)=>`The squares on the legs hold ${a} + ${b} unit squares, the square on the hypotenuse ${c}${i?"":" (edge squares are only partly inside)"}. Both areas are equal.`,
+capP:[c=>`Four identical triangles inside a square of side a + b. The space left is a tilted square: c² = ${c}.`,(a,b)=>`The same four triangles, arranged differently. Now the space left is a² = ${a} and b² = ${b}. The empty area hasn't changed, so a² + b² = c². Together the four triangles make 2ab, like the black pieces of the binomial cube.`],
+desc:"Right-angled triangle with squares on every side",
+bsp:[["Problem","A 5 m ladder leans against a wall. Its foot is 1.5 m from the wall. How high does it reach?"],["Where is the right angle?","Between wall and ground. The ladder is the hypotenuse: <span class=ck>c = 5</span>, <span class=cr>a = 1.5</span>, we want h."],["Set up the theorem","<span class=cr>1.5²</span> + h² = <span class=ck>5²</span>"],["Finding a leg means subtracting","h² = 25 − 2.25 = 22.75"],["Take the square root","h = √22.75 ≈ 4.77"],["Check: 1.5² + 4.77² ≈ 25.0","<span class=cg>The ladder reaches about 4.8 m. ✓</span>"]],
+t1:"The legs of a right-angled triangle are <span class=cr>6 cm</span> and <span class=cb>8 cm</span>. Find the hypotenuse.",hint1:"Finding the hypotenuse: c = √(a² + b²).",
+kk1:[["Set up","<span class=cr>6²</span> + <span class=cb>8²</span> = <span class=ck>c²</span>"],["Work out","36 + 64 = 100"],["Square root","c = √100 = <span class=cg>10 cm</span>"]],
+t2:"The hypotenuse is <span class=ck>13 cm</span> and one leg is <span class=cr>5 cm</span>. Find the other leg.",hint2:"Finding a leg: subtract, b = √(c² − a²).",
+kk2:[["Set up","<span class=cr>5²</span> + <span class=cb>b²</span> = <span class=ck>13²</span>"],["Finding a leg, so subtract","b² = 169 − 25 = 144"],["Square root","b = √144 = <span class=cg>12 cm</span>"]],
+t3:"A rectangular garden is 6 m long and 2.5 m wide. A path runs diagonally across it.<br>(a) Find the length d of the path.<br>(b) How many metres do you save by taking the path instead of walking along the edge?",
+h3a:"The path is the hypotenuse: d = √(6² + 2.5²).",h3b:"Along the edge it is 6 + 2.5 = 8.5 m. Subtract d.",
+kk3:[["(a) set up <span class=mk>M1</span>","d² = <span class=cr>6²</span> + <span class=cb>2.5²</span> = 36 + 6.25 = 42.25"],["square root <span class=mk>A1</span>","d = √42.25 = <span class=cg>6.5 m</span>"],["(b) path along the edge <span class=mk>M1</span>","6 + 2.5 = 8.5 m"],["saving <span class=mk>A1</span>","8.5 − 6.5 = <span class=cg>2 m</span>"]],
+brV:[["Square numbers and roots","","algebra"],["Area of rectangles and squares","","geometrie"]],
+brN:[["Right-angled trigonometry","","geometrie"],["Distance between points (IB, also 3D)","","geometrie"]]}};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),P=()=>window.PAGE[ME.lang],nf=v=>ME.nf(v);
+let a=3,b=4,mode=1,grid=true,arr=0;const K=40;
+const pts=p=>p.map(([x,y])=>`${x*K},${-y*K}`).join(" ");
+function squares(){
+ const c=Math.hypot(a,b),ua=[-b/c,a/c],va=[a/c,b/c];
+ const A=[[0,0],[0,a],[-a,a],[-a,0]],B=[[0,0],[b,0],[b,-b],[0,-b]],C=[[b,0],[0,a],[a,a+b],[a+b,b]];
+ const pad=1.4,x0=-a-pad,x1=a+b+pad,y0=-b-pad,y1=a+b+pad,svg=$("v1");
+ svg.setAttribute("viewBox",`${x0*K} ${-y1*K} ${(x1-x0)*K} ${(y1-y0)*K}`);
+ let s=`<desc id="v1d">${P().desc}</desc><defs><clipPath id="ca"><polygon points="${pts(A)}"/></clipPath><clipPath id="cb"><polygon points="${pts(B)}"/></clipPath><clipPath id="cc"><polygon points="${pts(C)}"/></clipPath></defs>`;
+ s+=`<polygon class="sqa" points="${pts(A)}"/><polygon class="sqb" points="${pts(B)}"/><polygon class="sqc" points="${pts(C)}"/>`;
+ if(grid){let g="";
+  for(let i=1;i<Math.ceil(a);i++)g+=`<line class="gr gra" x1="${-i*K}" x2="${-i*K}" y1="0" y2="${-a*K}"/><line class="gr gra" x1="0" x2="${-a*K}" y1="${-i*K}" y2="${-i*K}"/>`;
+  s+=`<g clip-path="url(#ca)">${g}</g>`;g="";
+  for(let i=1;i<Math.ceil(b);i++)g+=`<line class="gr grb" x1="${i*K}" x2="${i*K}" y1="0" y2="${b*K}"/><line class="gr grb" x1="0" x2="${b*K}" y1="${i*K}" y2="${i*K}"/>`;
+  s+=`<g clip-path="url(#cb)">${g}</g>`;g="";
+  for(let i=1;i<Math.ceil(c);i++){const p=[b+i*va[0],i*va[1]],q=[b+i*ua[0],i*ua[1]];
+   g+=`<line class="gr grc" x1="${p[0]*K}" y1="${-p[1]*K}" x2="${(p[0]+c*ua[0])*K}" y2="${-(p[1]+c*ua[1])*K}"/><line class="gr grc" x1="${q[0]*K}" y1="${-q[1]*K}" x2="${(q[0]+c*va[0])*K}" y2="${-(q[1]+c*va[1])*K}"/>`}
+  s+=`<g clip-path="url(#cc)">${g}</g>`}
+ s+=`<polygon class="tri" points="${pts([[0,0],[b,0],[0,a]])}"/>`;
+ const r=Math.min(.5,a/3,b/3);s+=`<polyline class="ra" points="${pts([[r,0],[r,r],[0,r]])}"/>`;
+ s+=`<line class="sa" x1="0" y1="0" x2="0" y2="${-a*K}"/><line class="sb" x1="0" y1="0" x2="${b*K}" y2="0"/><line class="sc" x1="${b*K}" y1="0" x2="0" y2="${-a*K}"/>`;
+ const t=(x,y,cl,tx,big)=>`<text class="${cl}${big?" big":""}" x="${x*K}" y="${-y*K}">${tx}</text>`;
+ s+=t(.45,a/2,"ta","a")+t(b/2,.4,"tb","b")+t(b/2-va[0]*.5+.15,a/2-va[1]*.5+.15,"tc","c");
+ s+=t(-a/2,a/2,"ta",`a² = ${nf(a*a)}`,1)+t(b/2,-b/2,"tb",`b² = ${nf(b*b)}`,1)+t(b/2+a/2,a/2+b/2,"tc",`c² = ${nf(c*c)}`,1);
+ svg.innerHTML=s;
+}
+function proof(anim){
+ const s=a+b,svg=$("v2"),p=.4;
+ svg.setAttribute("viewBox",`${-p*K} ${-p*K} ${(s+2*p)*K} ${(s+2*p)*K}`);
+ const P1=[[0,0,0],[s,0,90],[s,s,180],[0,s,270]],P2=[[a,0,0],[a,a,90],[s,a,180],[0,s,270]];
+ if(!anim||!svg.firstChild){
+  const R=(x,y,w,h,cl,id)=>`<rect id="${id}" class="${cl} fade" x="${x*K}" y="${y*K}" width="${w*K}" height="${h*K}"/>`;
+  let h=`<rect x="0" y="0" width="${s*K}" height="${s*K}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
+  h+=`<polygon id="pc" class="sqc fade" points="${[[b,0],[s,b],[a,s],[0,a]].map(([x,y])=>`${x*K},${y*K}`).join(" ")}"/>`+R(0,0,a,a,"sqa","pa")+R(a,a,b,b,"sqb","pb");
+  h+=P1.map((q,i)=>`<g class="pt" id="q${i}"><polygon class="tri" points="0,0 ${b*K},0 0,${a*K}"/><line class="sb" x1="0" y1="0" x2="${b*K}" y2="0"/><line class="sa" x1="0" y1="0" x2="0" y2="${a*K}"/><line class="sc" x1="${b*K}" y1="0" x2="0" y2="${a*K}"/></g>`).join("");
+  h+=`<text id="lc" class="tc big fade" x="${s/2*K}" y="${s/2*K}">c²</text><text id="la" class="ta big fade" x="${a/2*K}" y="${a/2*K}">a²</text><text id="lb" class="tb big fade" x="${(a+b/2)*K}" y="${(a+b/2)*K}">b²</text>`;
+  svg.innerHTML=h;
+ }
+ (arr?P2:P1).forEach(([x,y,r],i)=>{const el=$("q"+i);if(!anim)el.style.transition="none";el.style.transform=`translate(${x*K}px,${y*K}px) rotate(${r}deg)`;if(!anim){el.getBoundingClientRect();el.style.transition=""}});
+ $("pc").style.opacity=$("lc").style.opacity=arr?0:1;["pa","pb","la","lb"].forEach(id=>$(id).style.opacity=arr?1:0);
+}
+function side(){
+ const t=P(),c=Math.hypot(a,b),c2=a*a+b*b,int=Number.isInteger(c);
+ $("calc").innerHTML=`<li><span class=cr>${nf(a)}</span>² + <span class=cb>${nf(b)}</span>² = <span class=ck>c</span>²</li><li><span class=cr>${nf(a*a)}</span> + <span class=cb>${nf(b*b)}</span> = <span class=ck>${nf(c2)}</span></li><li><span class=ck>c</span> = √${nf(c2)} ${int?"=":"≈"} <span class=cg>${nf(c)}</span></li>`;
+ $("bars").innerHTML=`<div class="bar"><div class="ba" style="width:${a*a/c2*100}%">a² ${nf(a*a)}</div><div class="bb" style="width:${b*b/c2*100}%">b² ${nf(b*b)}</div></div><div class="bar"><div class="bc" style="width:100%">c² = ${nf(c2)}</div></div>`;
+ $("oa").textContent=nf(a);$("ob").textContent=nf(b);
+ $("cap").textContent=mode===1?t.cap1(nf(a*a),nf(b*b),nf(c2),int&&Number.isInteger(a)&&Number.isInteger(b)):arr?t.capP[1](nf(a*a),nf(b*b)):t.capP[0](nf(c2));
+}
+$("pres").innerHTML=[[3,4,5],[6,8,10],[5,12,13],[9,12,15]].map(([x,y,z])=>`<button data-a="${x}" data-b="${y}">${x}–${y}–${z}</button>`).join("");
+const draw=()=>{mode===1?squares():proof(false);side()};
+const setMode=m=>{mode=m;$("m1").setAttribute("aria-pressed",m===1);$("m2").setAttribute("aria-pressed",m===2);$("v1").hidden=m!==1;$("v2").hidden=m!==2;$("pnav").hidden=m!==2;$("mg").hidden=m!==1;arr=0;$("v2").innerHTML="";draw()};
+$("m1").addEventListener("click",()=>setMode(1));$("m2").addEventListener("click",()=>setMode(2));
+$("mg").addEventListener("click",e=>{grid=!grid;e.currentTarget.setAttribute("aria-pressed",grid);draw()});
+$("flip").addEventListener("click",()=>{arr=1-arr;proof(true);side()});
+const upd=()=>{if(mode===2){arr=0;$("v2").innerHTML=""}draw()};
+$("sa").addEventListener("input",e=>{a=+e.target.value;upd()});$("sb").addEventListener("input",e=>{b=+e.target.value;upd()});
+$("pres").addEventListener("click",e=>{const d=e.target.closest("[data-a]");if(!d)return;a=+d.dataset.a;b=+d.dataset.b;$("sa").value=a;$("sb").value=b;upd()});
+ME.onLang(draw);
+}
+</script>
+</body>
+</html>

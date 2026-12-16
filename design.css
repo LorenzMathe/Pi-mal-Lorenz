@@ -1,0 +1,165 @@
+/* Pi mal Lorenz – gemeinsames Design. Seiten setzen <html data-style="heft|buch" data-area="algebra|funktionen|geometrie|statistik|analysis"> */
+:root{color-scheme:light dark;
+--red:light-dark(#d32f2f,#ff6b6b);--blue:light-dark(#1f5fbf,#7fa6ff);--blk:light-dark(#1a1a1a,#e9e9e9);--blk-on:light-dark(#fff,#111);
+--green:light-dark(#2e7d4f,#5fd394);--hl:#ffe066;--hl-ink:#3a2f00;--area:#0e7c86}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-area=algebra]{--area:#c2561b;--area-name:"Zahlen und Algebra"}
+[data-area=funktionen]{--area:#0e7c86}
+[data-area=geometrie]{--area:#6b4fa0}
+[data-area=statistik]{--area:#b5306b}
+[data-area=analysis]{--area:#8a5a2b}
+
+[data-style=heft]{--paper:light-dark(#ffffff,#151a22);--grid:light-dark(#dbe5f1,#232c3a);--ink:light-dark(#1b2a5c,#dde5ff);--pen:light-dark(#1d3a8a,#9db8ff);
+--mute:light-dark(#56617a,#9fabc6);--line:light-dark(#b9c7dc,#344258);--soft:light-dark(#fff6c2,#2d2915);
+--fh:Kalam,"Comic Neue",cursive;--fb:"Atkinson Hyperlegible",system-ui,sans-serif;--fm:Kalam,cursive;--r:3px 10px 4px 12px;--bw:2px}
+[data-style=buch]{--paper:light-dark(#ffffff,#111214);--grid:transparent;--ink:light-dark(#111111,#ececec);--pen:light-dark(#111111,#ececec);
+--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#cfcfcf,#3a3a3a);--soft:light-dark(#f4f4f2,#1c1c1e);
+--fh:Archivo,system-ui,sans-serif;--fb:"Source Serif 4",Georgia,serif;--fm:"STIX Two Text",Georgia,serif;--r:0;--bw:1.5px}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--fb);overflow-x:clip}
+[data-style=heft] body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--area);outline-offset:3px}
+.band{padding-block:clamp(22px,3.6vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Kopf: Heftumschlag / Lehrbuchkapitel ---------- */
+.cover{color:#fff}
+.cover .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:18px}
+.crumb{font:600 15px var(--fb);display:flex;flex-wrap:wrap;align-items:center;gap:6px}.crumb a{text-decoration:none;border-bottom:1.5px solid currentColor}
+.crumb a.brand{display:inline-flex;align-items:center;gap:8px;border:0;min-height:44px}.crumb a.brand span{border-bottom:1.5px solid currentColor}
+.logo{width:30px;height:30px;flex:none}
+[data-style=buch] .logo rect{stroke:var(--line);stroke-width:2}
+.lang{display:flex;gap:4px}
+.lang button{border:0;background:none;color:inherit;font:700 17px var(--fh);min-height:44px;min-width:48px;padding:6px 12px;cursor:pointer;border-radius:var(--r)}
+.lang button[aria-pressed=true]{background:var(--hl);color:var(--hl-ink)}
+.kicker{margin:0 0 4px;font:700 15px var(--fb)}
+h1,h2,h3{font-family:var(--fh);line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+.lede{margin:10px 0 0;font-size:19px;max-width:60ch}
+[data-style=heft] .cover{background:var(--area);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.6rem)}
+[data-style=heft] .label{background:#fff;color:#1b2a5c;border:2px solid rgba(0,0,0,.18);border-radius:18px;padding:16px 22px 34px;max-width:760px;
+ background-image:linear-gradient(transparent calc(100% - 26px),#c9d3e3 calc(100% - 26px),#c9d3e3 calc(100% - 25px),transparent calc(100% - 25px))}
+[data-style=heft] .label .kicker{color:var(--area)}
+[data-style=heft] h1{color:#1d3a8a;font-weight:700}
+[data-style=heft] .label .lede{color:#1b2a5c}
+[data-style=buch] .cover{color:var(--ink);border-top:16px solid var(--area);position:relative;padding-top:calc(env(safe-area-inset-top,0px) + 1.4rem)}
+[data-style=buch] .cover::after{content:"";position:absolute;right:0;top:-16px;width:clamp(28px,4vw,52px);height:160px;background:var(--area)}
+[data-style=buch] .label{border-top:6px solid var(--ink);padding-top:12px;max-width:900px}
+[data-style=buch] .kicker{color:var(--area);font:700 14px var(--fh)}
+[data-style=buch] h1{font-weight:800;font-size:clamp(42px,7vw,82px);line-height:.95;letter-spacing:-.015em}
+[data-style=buch] .lang button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -4px 0 var(--area)}
+
+/* ---------- Abschnitte ---------- */
+.sec{margin-top:clamp(28px,4vw,48px)}
+.sec>h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
+[data-style=heft] h2,[data-style=heft] h3{color:var(--pen);font-weight:700}
+[data-style=heft] .sec>h2{display:inline-block;border-bottom:3px solid var(--pen)}
+[data-style=buch] .sec>h2{font-weight:800;border-top:2px solid var(--ink);padding-top:10px;display:block}
+[data-style=buch] .sec>h2::before{content:"";display:inline-block;width:14px;height:14px;background:var(--area);margin-right:10px;vertical-align:.08em}
+h3{font-size:22px;margin-bottom:6px}[data-style=buch] h3{font-weight:800;font-size:19px}
+.sub{color:var(--mute);margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--paper);border:var(--bw) solid var(--pen);border-radius:0;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+
+/* ---------- Bedienelemente ---------- */
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 22px;margin-bottom:10px}
+.ctrls label{display:block;font-weight:700;font-family:var(--fb)}
+.ctrls output{font:700 21px var(--fm);margin-left:6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--pen)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 18px;border:var(--bw) solid var(--pen);border-radius:var(--r);background:var(--pen);color:var(--paper);font:700 17px var(--fh);cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--paper);color:var(--pen)}
+[data-style=heft] .btn{font-size:19px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:6px 14px;border:var(--bw) solid var(--pen);border-radius:var(--r);background:var(--paper);color:var(--pen);font:700 16px var(--fh);cursor:pointer}
+[data-style=heft] .seg button{font-size:18px}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--hl);color:var(--hl-ink);border-color:var(--pen)}
+[data-style=buch] .seg button{border-width:0 0 2px;border-color:var(--line);padding-inline:2px;margin-right:14px}
+[data-style=buch] .seg button[aria-pressed=true],[data-style=buch] .seg button[aria-selected=true]{background:none;color:var(--ink);box-shadow:inset 0 -4px 0 var(--area)}
+
+/* ---------- Mathematik ---------- */
+.formula{font:400 clamp(24px,3.2vw,34px)/1.35 var(--fm);margin:6px 0 12px;overflow-wrap:anywhere}
+[data-style=heft] .formula{font-weight:700;color:var(--pen)}
+.m{font-family:var(--fm)}
+.cr{color:var(--red)}.cb{color:var(--blue)}.ck{color:var(--blk)}.cg{color:var(--green)}
+.mark{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px}
+[data-style=heft] .mark{color:var(--hl-ink)}
+
+/* Merksatz */
+.merk{padding:12px 16px;margin:12px 0;background:var(--soft);border-left:6px solid var(--hl)}
+.merk b:first-child{display:block;font-family:var(--fh)}
+[data-style=heft] .merk{border-left:0;background:var(--hl);color:var(--hl-ink);transform:rotate(-.6deg);box-shadow:none}
+
+/* Beispiel mit Schritten */
+.steps{list-style:none;padding:0;margin:0}
+.steps li{padding:10px 0 10px 14px;border-left:3px solid var(--area);margin-bottom:8px}
+.steps .why{display:block;color:var(--mute);font-size:15px}
+.steps .m{display:block;font-size:22px;overflow-wrap:anywhere}
+
+/* GDC – nur Lehrbuch */
+[data-style=heft] .gdc{display:none}
+.gdc{border:var(--bw) solid var(--ink);padding:14px 18px;margin-top:16px}
+.gdc h3{display:flex;gap:10px;align-items:center}
+.gdc h3::before{content:"GDC";font:800 12px var(--fh);background:var(--ink);color:var(--paper);padding:3px 7px}
+.gdc ol{margin:6px 0 0;padding-left:22px}
+
+/* Übungen in drei Niveaus */
+.lv{font-family:var(--fh)}
+.panel{padding-top:16px}
+.task{font-size:18px}
+.task .m{font-size:23px}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:400 24px var(--fm);margin:10px 0}
+.ans input{width:4.2em;min-height:44px;padding:6px;font:400 22px var(--fm);text-align:center;border:var(--bw) solid var(--pen);border-radius:var(--r);background:var(--paper);color:var(--ink)}
+.marks{font:700 14px var(--fh);color:var(--mute);margin-left:6px}
+.fb{min-height:1.6em;margin:8px 0 0;font-weight:700}
+.fb.ok{color:var(--green)}.fb.ok::before{content:"✓ "}
+.fb.hint{color:var(--ink)}.fb.hint::before{content:"→ "}
+
+/* Kontrollkarte */
+.kk{margin-top:14px;padding:14px 18px;background:var(--paper);border:var(--bw) solid var(--green);position:relative}
+[data-style=heft] .kk{border-radius:4px 14px 6px 16px;border-width:2.5px}
+.kk>h3{color:var(--green)!important;display:flex;align-items:center;gap:8px}
+.kk>h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--green)}
+.kk .steps li{border-left-color:var(--green)}
+.mk{font:700 13px var(--fh);color:var(--green);margin-left:6px;white-space:nowrap}
+
+/* Brücken */
+.bridges{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.bridge h3{font-size:18px;color:var(--mute)!important}
+.bridge ul{list-style:none;margin:0;padding:0}
+.bridge li{margin:0 0 8px}
+.bridge a,.bridge span{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border:var(--bw) solid var(--pen);border-radius:var(--r);text-decoration:none;color:var(--pen);font-weight:700}
+.bridge span{border-style:dashed;color:var(--mute);border-color:var(--line);font-weight:400}
+.bridge .dot,.bridge span.dot{display:block;border-radius:0;width:12px;height:12px;min-height:0;flex:none;padding:0;border:0;background:var(--area)}
+
+/* Farbcode-Legende */
+.code{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.code div{display:flex;gap:12px;align-items:center}
+.sw{width:40px;height:40px;flex:none;border:1.5px solid var(--ink)}
+
+/* Druck */
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--mute);font-size:15px}
+.print-only{display:none}
+@media print{
+ @page{margin:16mm}
+ body{background:#fff!important;color:#000;font-size:12pt}
+ .noprint,.cover .top,.ctrls,.seg,.row,.fb,.bridge,.gdc{display:none!important}
+ .cover{background:none!important;color:#000;border-top:0!important;padding:0!important}.cover::after{display:none}
+ .label{border:0!important;background:none!important;padding:0!important}
+ h1{font-size:24pt!important}
+ .band{padding:0!important}
+ .steps li[hidden],.panel[hidden]{display:block!important}
+ .panel{break-inside:avoid;padding-top:8pt}
+ .kk{display:block!important;break-before:page;border:1.5px solid #000}
+ .kk .steps li[hidden]{display:block!important}
+ .print-only{display:block}
+ .ans input{border:0;border-bottom:1.5px solid #000;border-radius:0}
+ .merk{transform:none;border:1px solid #000;background:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

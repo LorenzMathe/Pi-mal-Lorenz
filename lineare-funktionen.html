@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="de" data-style="heft" data-area="funktionen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lineare Funktionen · Pi mal Lorenz</title>
+<meta name="claude:search" content="Interactive bilingual (German/English) lesson on linear functions y = mx + c for grades 7–9. Students move sliders for gradient and y-intercept, drag a gradient triangle along the line and read a table of values. Includes a worked example through two points, practice in three levels with self-check control cards and links to related topics.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+#g,#pg{touch-action:none}#g{cursor:ew-resize}
+svg .gl{stroke:var(--line);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width:1.5}
+svg .ln{stroke:var(--pen);stroke-width:3.5;fill:none}svg .gh{stroke:var(--mute);stroke-width:2;stroke-dasharray:7 6}
+svg .tri{fill:var(--red);opacity:.1}svg .run{stroke:var(--blk);stroke-width:4}svg .rise{stroke:var(--red);stroke-width:4}
+svg .shift{stroke:var(--blue);stroke-width:3}svg .cpt{fill:var(--blue);stroke:var(--paper);stroke-width:2}
+svg .tp{fill:var(--paper);stroke:var(--pen);stroke-width:2.5}svg .zp{fill:var(--green);stroke:var(--paper);stroke-width:2}
+svg text{font:600 12px var(--fb);fill:var(--mute)}
+svg text.b{font:700 17px var(--fm);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.tr{fill:var(--red)}.tk{fill:var(--blk)}.tb{fill:var(--blue)}.tg{fill:var(--green)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font:700 20px var(--fm);line-height:1.15;margin:0 4px}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.fact{margin:10px 0;padding-left:12px;border-left:3px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font:400 19px var(--fm)}
+td,th{padding:4px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:700 15px var(--fb);color:var(--mute);text-align:start}
+tr.d td{border:0;font-size:14px;padding-top:0}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span data-t="home">Pi mal Lorenz</span></a> › <span data-t="areaN">Funktionen</span></nav>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="label">
+   <p class="kicker" data-t="kicker">Schulstufe 7–9</p>
+   <h1 data-t="h1">Lineare Funktionen</h1>
+   <p class="lede" data-t="lede"></p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <section class="sec" aria-labelledby="h-ent">
+   <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
+   <div class="grid2">
+    <div class="noprint">
+     <div class="ctrls">
+      <label for="sm"><span data-t="lM">Steigung m</span><output id="om" class="cr"></output><input id="sm" type="range" min="-4" max="4" step="0.5" value="1.5"></label>
+      <label for="sc"><span data-t="lC">y-Achsenabschnitt c</span><output id="oc" class="cb"></output><input id="sc" type="range" min="-5" max="5" step="1" value="1"></label>
+      <label for="sr"><span data-t="lR">Breite Δx des Dreiecks</span><output id="or" class="ck"></output><input id="sr" type="range" min="1" max="4" step="1" value="2"></label>
+     </div>
+     <div class="seg" style="margin-bottom:10px">
+      <button id="bt" aria-pressed="true" data-t="tTri">Steigungsdreieck</button>
+      <button id="bg" aria-pressed="false" data-t="tGhost">Vergleich y = mx</button>
+      <button id="bz" aria-pressed="false" data-t="tZero">Nullstelle</button>
+     </div>
+     <div class="fig"><svg id="g" role="img" aria-labelledby="gd"><desc id="gd"></desc></svg></div>
+     <p class="sub" style="margin-top:8px" data-t="hint">Im Graphen ziehen oder tippen verschiebt das Steigungsdreieck.</p>
+    </div>
+    <div>
+     <p class="formula" id="fx" aria-live="polite"></p>
+     <p class="fact" id="fm"></p>
+     <p class="fact" id="fc"></p>
+     <p class="fact" id="fz" hidden></p>
+     <div class="merk"><b data-t="merkH">Merke</b><span data-th="merk"></span></div>
+     <h3 data-t="tH">Wertetabelle</h3>
+     <div class="scroll"><table id="tb"></table></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bsp">
+   <h2 id="h-bsp" data-t="hBsp">Beispiel</h2>
+   <p class="sub" data-t="bspSub"></p>
+   <div data-reveal>
+    <ol class="steps" data-steps="bsp"></ol>
+    <div class="row noprint"><button class="btn" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-reset data-t="reset">Von vorn</button></div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-ueb">
+   <h2 id="h-ueb" data-t="hUeb">Üben</h2>
+   <div class="seg" role="tablist" aria-label="Niveau">
+    <button role="tab" aria-controls="p1" aria-selected="true"><span aria-hidden="true">● </span><span data-t="l1">Einstieg</span></button>
+    <button role="tab" aria-controls="p2"><span aria-hidden="true">●● </span><span data-t="l2">Vertiefung</span></button>
+    <button role="tab" aria-controls="p3"><span aria-hidden="true">●●● </span><span data-t="l3">Prüfungsniveau</span></button>
+   </div>
+
+   <div class="panel" id="p1" role="tabpanel">
+    <h3 class="print-only" data-t="l1">Einstieg</h3>
+    <p class="task" data-th="t1"></p>
+    <form data-check>
+     <div class="ans"><span class="m">m =</span><input data-ans="3" inputmode="decimal" aria-label="m" data-hint="h1m"><span class="m">c =</span><input data-ans="-2" inputmode="decimal" aria-label="c" data-hint="h1c"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk1" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk1" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk1"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p2" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l2">Vertiefung</h3>
+    <p class="task" data-th="t2"></p>
+    <div class="fig" style="max-width:420px"><svg id="pg" role="img" aria-label="Graph"></svg></div>
+    <form data-check>
+     <div class="ans"><span class="m">m =</span><input data-ans="-0.5|-1/2" inputmode="decimal" aria-label="m" data-hint="h2m"><span class="m">c =</span><input data-ans="2" inputmode="decimal" aria-label="c" data-hint="h2c"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk2" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk2" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk2"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p3" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l3">Prüfungsniveau</h3>
+    <p class="task" data-th="t3"></p>
+    <form data-check>
+     <div class="ans"><span data-t="t3a">(a)</span><span class="m">y =</span><input data-ans="1.5" inputmode="decimal" aria-label="m" data-hint="h3m"><span class="m">x +</span><input data-ans="4" inputmode="decimal" aria-label="c" data-hint="h3c"><span class="marks">[2]</span></div>
+     <div class="ans"><span data-t="t3b">(b)</span><input data-ans="19" inputmode="decimal" aria-label="€" data-hint="h3b"><span class="m">€</span><span class="marks">[1]</span></div>
+     <div class="ans"><span data-t="t3c">(c)</span><input data-ans="12" inputmode="decimal" aria-label="km" data-hint="h3d"><span class="m">km</span><span class="marks">[2]</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk3" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk3" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk3"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-br">
+   <h2 id="h-br" data-t="hBr">Brücken</h2>
+   <div class="bridges">
+    <div class="bridge"><h3 data-t="before">Das brauchst du vorher</h3><ul data-bridges="brV"></ul></div>
+    <div class="bridge"><h3 data-t="after">So geht es weiter</h3><ul data-bridges="brN"></ul></div>
+   </div>
+  </section>
+
+  <div class="row noprint" style="margin-top:32px"><button class="btn alt" data-print data-t="print">Arbeitsblatt drucken</button></div>
+  <p class="foot" data-t="foot">Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0</p>
+ </div>
+</main>
+
+<script>
+window.PAGE={
+de:{title:"Lineare Funktionen · Pi mal Lorenz",areaN:"Funktionen",kicker:"Schulstufe 7–9",h1:"Lineare Funktionen",
+lede:"Was bedeuten m und c in y = mx + c? Dreh an den Reglern und schieb das Steigungsdreieck über die Gerade.",
+hEnt:"Entdecken",lM:"Steigung m",lC:"y-Achsenabschnitt c",lR:"Breite Δx des Dreiecks",tTri:"Steigungsdreieck",tGhost:"Vergleich y = mx",tZero:"Nullstelle",
+hint:"Im Graphen ziehen oder tippen verschiebt das Steigungsdreieck.",merkH:"Merke",
+merk:"<span class=cr>m</span> sagt, wie steil die Gerade ist: pro 1 nach rechts geht es <span class=cr>m</span> nach oben. <span class=cb>c</span> sagt, wo sie die y-Achse schneidet.",
+tH:"Wertetabelle",hBsp:"Beispiel",bspSub:"Gerade durch zwei Punkte",hUeb:"Üben",hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
+pt:(x,y)=>`(${x} | ${y})`,
+mTxt:(m,r,ry)=>`<span class=cr>m</span> = <span class="frac"><span class="cr">Δy</span><span class="ck">Δx</span></span> = <span class="frac"><span class="cr">${ry}</span><span class="ck">${r}</span></span> = <b class="cr">${m}</b>`,
+mDesc:(m,v)=>m===0?"Die Gerade ist waagrecht.":`Die Gerade ${m>0?"steigt":"fällt"}: pro 1 nach rechts ${v} ${m>0?"nach oben":"nach unten"}. Wo das Dreieck auch liegt, das Verhältnis bleibt gleich.`,
+cTxt:c=>`<b class=cb>c = ${c}</b>: Schnittpunkt mit der y-Achse <b class=cb>(0 | ${c})</b>, also der y-Wert für x = 0.`,
+gTxt:c=>` Gegenüber y = mx ist die Gerade um ${c} verschoben.`,
+zTxt:(m,z)=>m===0?"Keine Nullstelle (oder jeder Punkt, falls c = 0).":`Nullstelle: mx + c = 0 → x = −c/m = <b class=cg>${z}</b>`,
+desc:(m,c)=>`Gerade y = ${m}x + ${c}`,
+bsp:[["Gegeben","A(−1 | 1) und B(3 | 9)"],["Δx und Δy bestimmen","<span class=ck>Δx</span> = 3 − (−1) = 4, <span class=cr>Δy</span> = 9 − 1 = 8"],["Steigung","<span class=cr>m</span> = 8 / 4 = <span class=cr>2</span>"],["Punkt A einsetzen","1 = 2 · (−1) + <span class=cb>c</span>"],["Nach c auflösen","<span class=cb>c</span> = 1 + 2 = <span class=cb>3</span>"],["Ergebnis mit Probe an B: 2 · 3 + 3 = 9","y = <span class=cr>2</span>x + <span class=cb>3</span> <span class=cg>✓</span>"]],
+t1:"Lies m und c ab: <span class=m>y = 3x − 2</span>",h1m:"m ist die Zahl vor dem x.",h1c:"c ist die Zahl ohne x, mit ihrem Vorzeichen.",
+kk1:[["m = Zahl vor x","<span class=cr>m = 3</span>"],["c = Zahl ohne x, Vorzeichen mitnehmen","<span class=cb>c = −2</span>"]],
+t2:"Lies m und c aus dem Graphen ab.",h2m:"Geh von (0 | c) aus 2 nach rechts. Wie weit geht es hinauf oder hinunter? Teile durch 2.",h2c:"Wo schneidet die Gerade die y-Achse?",
+kk2:[["Schnittpunkt mit der y-Achse","(0 | 2) → <span class=cb>c = 2</span>"],["Von dort 2 nach rechts, 1 nach unten","<span class=ck>Δx = 2</span>, <span class=cr>Δy = −1</span>"],["Steigung","<span class=cr>m</span> = −1 / 2 = <span class=cr>−0,5</span>"]],
+t3:"Ein Taxi kostet 4 € Grundgebühr und 1,50 € pro km.<br>(a) Gib die Kosten y (in €) für x km als Funktion an.<br>(b) Berechne die Kosten für 10 km.<br>(c) Wie weit kommt man mit 22 €?",t3a:"(a)",t3b:"(b) 10 km kosten",t3c:"(c) Mit 22 € kommt man",
+h3m:"Der Preis pro km ist die Steigung.",h3c:"Die Grundgebühr zahlt man auch bei 0 km.",h3b:"Setze x = 10 ein.",h3d:"Löse 1,5x + 4 = 22.",
+kk3:[["(a) Steigung = Preis pro km, c = Grundgebühr <span class=mk>[2]</span>","y = <span class=cr>1,5</span>x + <span class=cb>4</span>"],["(b) x = 10 einsetzen <span class=mk>[1]</span>","1,5 · 10 + 4 = <span class=cg>19 €</span>"],["(c) Gleichung aufstellen <span class=mk>[1]</span>","1,5x + 4 = 22"],["lösen <span class=mk>[1]</span>","1,5x = 18 → x = <span class=cg>12 km</span>"]],
+brV:[["Direkte Proportionalität","","algebra"],["Koordinatensystem","","funktionen"]],
+brN:[["Gleichungssysteme grafisch","","algebra"],["Lineare Regression (IB)","","statistik"]]},
+en:{title:"Linear functions · Pi mal Lorenz",areaN:"Functions",kicker:"Grades 7–9",h1:"Linear functions",
+lede:"What do m and c mean in y = mx + c? Move the sliders and slide the gradient triangle along the line.",
+hEnt:"Explore",lM:"Gradient m",lC:"y-intercept c",lR:"Width Δx of the triangle",tTri:"Gradient triangle",tGhost:"Compare y = mx",tZero:"x-intercept",
+hint:"Drag or tap on the graph to move the gradient triangle.",merkH:"Remember",
+merk:"<span class=cr>m</span> tells you how steep the line is: for every 1 to the right it goes <span class=cr>m</span> up. <span class=cb>c</span> tells you where it crosses the y-axis.",
+tH:"Table of values",hBsp:"Worked example",bspSub:"Line through two points",hUeb:"Practice",hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
+pt:(x,y)=>`(${x}, ${y})`,
+mTxt:(m,r,ry)=>`<span class=cr>m</span> = <span class="frac"><span class="cr">Δy</span><span class="ck">Δx</span></span> = <span class="frac"><span class="cr">${ry}</span><span class="ck">${r}</span></span> = <b class="cr">${m}</b>`,
+mDesc:(m,v)=>m===0?"The line is horizontal.":`The line goes ${m>0?"up":"down"}: for every 1 to the right it moves ${v} ${m>0?"up":"down"}. Wherever the triangle sits, the ratio stays the same.`,
+cTxt:c=>`<b class=cb>c = ${c}</b>: the line crosses the y-axis at <b class=cb>(0, ${c})</b>, the y-value when x = 0.`,
+gTxt:c=>` Compared with y = mx, the line is shifted by ${c}.`,
+zTxt:(m,z)=>m===0?"No x-intercept (or every point, if c = 0).":`x-intercept: mx + c = 0 → x = −c/m = <b class=cg>${z}</b>`,
+desc:(m,c)=>`Line y = ${m}x + ${c}`,
+bsp:[["Given","A(−1, 1) and B(3, 9)"],["Find Δx and Δy","<span class=ck>Δx</span> = 3 − (−1) = 4, <span class=cr>Δy</span> = 9 − 1 = 8"],["Gradient","<span class=cr>m</span> = 8 / 4 = <span class=cr>2</span>"],["Substitute A","1 = 2 · (−1) + <span class=cb>c</span>"],["Solve for c","<span class=cb>c</span> = 1 + 2 = <span class=cb>3</span>"],["Result, checked with B: 2 · 3 + 3 = 9","y = <span class=cr>2</span>x + <span class=cb>3</span> <span class=cg>✓</span>"]],
+t1:"Read off m and c: <span class=m>y = 3x − 2</span>",h1m:"m is the number in front of x.",h1c:"c is the number without x, with its sign.",
+kk1:[["m = number in front of x","<span class=cr>m = 3</span>"],["c = number without x, keep the sign","<span class=cb>c = −2</span>"]],
+t2:"Read m and c from the graph.",h2m:"From (0, c) go 2 to the right. How far up or down? Divide by 2.",h2c:"Where does the line cross the y-axis?",
+kk2:[["y-intercept","(0, 2) → <span class=cb>c = 2</span>"],["From there 2 right, 1 down","<span class=ck>Δx = 2</span>, <span class=cr>Δy = −1</span>"],["Gradient","<span class=cr>m</span> = −1 / 2 = <span class=cr>−0.5</span>"]],
+t3:"A taxi charges a €4 base fee plus €1.50 per km.<br>(a) Write the cost y (in €) for x km as a function.<br>(b) Find the cost of a 10 km ride.<br>(c) How far can you go for €22?",t3a:"(a)",t3b:"(b) 10 km cost",t3c:"(c) €22 takes you",
+h3m:"The price per km is the gradient.",h3c:"You pay the base fee even at 0 km.",h3b:"Substitute x = 10.",h3d:"Solve 1.5x + 4 = 22.",
+kk3:[["(a) gradient = price per km, c = base fee <span class=mk>[2]</span>","y = <span class=cr>1.5</span>x + <span class=cb>4</span>"],["(b) substitute x = 10 <span class=mk>[1]</span>","1.5 · 10 + 4 = <span class=cg>€19</span>"],["(c) set up the equation <span class=mk>[1]</span>","1.5x + 4 = 22"],["solve <span class=mk>[1]</span>","1.5x = 18 → x = <span class=cg>12 km</span>"]],
+brV:[["Direct proportion","","algebra"],["Coordinate plane","","funktionen"]],
+brN:[["Simultaneous equations by graph","","algebra"],["Linear regression (IB)","","statistik"]]}};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let m=1.5,c=1,run=2,x0=1,show={t:true,g:false,z:false};
+const P=()=>window.PAGE[ME.lang],nf=v=>ME.nf(v);
+const eq=(m,c)=>{const ms=m===0?"":m===1?"x":m===-1?"−x":`<span class=cr>${nf(m)}</span>x`;
+ const cs=c===0?(m===0?'<span class=cb>0</span>':""):`${ms?` ${c<0?"−":"+"} `:c<0?"−":""}<span class=cb>${nf(Math.abs(c))}</span>`;return "y = "+ms+cs};
+function plot(svg,xr,maxH){
+ const W=svg.clientWidth||500,H=Math.round(Math.min(maxH,W*.78)),pad=12,u=(W-2*pad)/(2*xr),yr=(H-2*pad)/(2*u);
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ const X=x=>W/2+x*u,Y=y=>H/2-y*u;let s="";
+ for(let x=-Math.floor(xr);x<=xr;x++)s+=`<line class="gl" x1="${X(x)}" x2="${X(x)}" y1="0" y2="${H}"/>`;
+ for(let y=-Math.floor(yr);y<=yr;y++)s+=`<line class="gl" x1="0" x2="${W}" y1="${Y(y)}" y2="${Y(y)}"/>`;
+ s+=`<line class="ax" x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H}"/>`;
+ const st=u<22?2:1;
+ for(let x=-Math.floor(xr/st)*st;x<=xr;x+=st)if(x)s+=`<text x="${X(x)}" y="${Y(0)+15}" text-anchor="middle">${nf(x)}</text>`;
+ for(let y=-Math.floor(yr/st)*st;y<=yr;y+=st)if(y)s+=`<text x="${X(0)-6}" y="${Y(y)+4}" text-anchor="end">${nf(y)}</text>`;
+ const seg=(mm,cc,cl)=>`<line class="${cl}" x1="${X(-xr)}" y1="${Y(-mm*xr+cc)}" x2="${X(xr)}" y2="${Y(mm*xr+cc)}"/>`;
+ return {s,X,Y,W,H,seg};
+}
+function draw(){
+ const svg=$("g"),p=plot(svg,8,460),{X,Y}=p,f=x=>m*x+c;let s=`<desc id="gd">${P().desc(nf(m),nf(c))}</desc>`+p.s;
+ if(show.g){s+=p.seg(m,0,"gh");if(c)s+=`<line class="shift" x1="${X(0)}" x2="${X(0)}" y1="${Y(0)}" y2="${Y(c)}"/><text class="b tb" x="${X(0)+10}" y="${Y(c/2)+5}">${c>0?"+":""}${nf(c)}</text>`}
+ s+=`<clipPath id="cl"><rect width="${p.W}" height="${p.H}"/></clipPath><g clip-path="url(#cl)">`+p.seg(m,c,"ln")+`</g>`;
+ if(show.t){const ax=x0,ay=f(x0),bx=x0+run,by=f(bx),above=m>=0;
+  s+=`<path class="tri" d="M${X(ax)},${Y(ay)}L${X(bx)},${Y(ay)}L${X(bx)},${Y(by)}Z"/><line class="run" x1="${X(ax)}" x2="${X(bx)}" y1="${Y(ay)}" y2="${Y(ay)}"/>`;
+  if(m)s+=`<line class="rise" x1="${X(bx)}" x2="${X(bx)}" y1="${Y(ay)}" y2="${Y(by)}"/><text class="b tr" x="${X(bx)+8}" y="${Y((ay+by)/2)+5}">Δy = ${nf(m*run)}</text>`;
+  s+=`<text class="b tk" x="${X((ax+bx)/2)}" y="${Y(ay)+(above?22:-10)}" text-anchor="middle">Δx = ${run}</text><circle class="tp" cx="${X(ax)}" cy="${Y(ay)}" r="5"/><circle class="tp" cx="${X(bx)}" cy="${Y(by)}" r="5"/>`}
+ if(show.z&&m){const z=-c/m;if(Math.abs(z)<8)s+=`<circle class="zp" cx="${X(z)}" cy="${Y(0)}" r="7"/><text class="b tg" x="${X(z)}" y="${Y(0)+(m>0?-12:26)}" text-anchor="middle">x = ${nf(z)}</text>`}
+ s+=`<circle class="cpt" cx="${X(0)}" cy="${Y(c)}" r="7"/><text class="b tb" x="${X(0)-12}" y="${Y(c)+(m>0?-10:20)}" text-anchor="end">${P().pt(0,nf(c))}</text>`;
+ svg.innerHTML=s;
+}
+function info(){
+ const t=P();
+ $("fx").innerHTML=eq(m,c);
+ $("fm").innerHTML=t.mTxt(nf(m),run,nf(m*run))+"<br>"+t.mDesc(m,nf(Math.abs(m)));
+ $("fc").innerHTML=t.cTxt(nf(c))+(show.g&&c?t.gTxt(nf(c)):"");
+ $("fz").hidden=!show.z;$("fz").innerHTML=t.zTxt(m,m?nf(-c/m):"");
+ const xs=[-2,-1,0,1,2,3];
+ $("tb").innerHTML=`<tr><th>x</th>${xs.map(x=>`<td>${nf(x)}</td>`).join("")}</tr><tr><th>y</th>${xs.map(x=>`<td${x===0?' class="cb" style="font-weight:700"':""}>${nf(m*x+c)}</td>`).join("")}</tr><tr class="d"><th></th><td></td>${xs.slice(1).map(()=>`<td class="cr">${m>=0?"+":""}${nf(m)}</td>`).join("")}</tr>`;
+ $("om").textContent=nf(m);$("oc").textContent=nf(c);$("or").textContent=run;
+}
+function pdraw(){const p=plot($("pg"),5,280);$("pg").innerHTML=p.s+p.seg(-0.5,2,"ln")}
+const all=()=>{info();draw();pdraw()};
+const clampX=()=>{x0=Math.max(-7,Math.min(7-run,x0))};
+$("sm").addEventListener("input",e=>{m=+e.target.value;info();draw()});
+$("sc").addEventListener("input",e=>{c=+e.target.value;info();draw()});
+$("sr").addEventListener("input",e=>{run=+e.target.value;clampX();info();draw()});
+[["bt","t"],["bg","g"],["bz","z"]].forEach(([id,k])=>$(id).addEventListener("click",e=>{show[k]=!show[k];e.currentTarget.setAttribute("aria-pressed",show[k]);info();draw()}));
+const drag=e=>{if(e.type==="pointermove"&&!e.buttons)return;const r=$("g").getBoundingClientRect();x0=Math.round((e.clientX-r.left-r.width/2)/(r.width-24)*16);clampX();draw()};
+$("g").addEventListener("pointerdown",e=>{$("g").setPointerCapture(e.pointerId);drag(e)});
+$("g").addEventListener("pointermove",drag);
+$("g").setAttribute("tabindex","0");
+$("g").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){x0+=e.key==="ArrowRight"?1:-1;clampX();draw();e.preventDefault()}});
+const ro=new ResizeObserver(()=>{draw();pdraw()});ro.observe($("g"));ro.observe($("pg"));
+ME.onLang(all);
+}
+</script>
+</body>
+</html>

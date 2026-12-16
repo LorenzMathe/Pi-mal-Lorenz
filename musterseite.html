@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="de" data-style="heft" data-area="algebra">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musterseite</title>
+<meta name="claude:search" content="Style guide page for a bilingual (German/English) set of interactive maths pages. Switch between an exercise-book style for grades 7–9 and a textbook style for grades 10–12, and between five subject cover colours. Shows the Montessori colour code on a live binomial square, a worked example, a GDC box, practice in three levels with self-check control cards, links between topics and a printable worksheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+.demo{background:light-dark(#eef0f3,#22262e);color:light-dark(#222,#ddd);font:15px/1.4 system-ui,sans-serif;border-bottom:1px solid light-dark(#ccd,#334)}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.demo b{font-weight:700}
+.demo .seg button{font:600 14px system-ui,sans-serif;border:1px solid light-dark(#99a,#667);border-radius:6px;background:light-dark(#fff,#2c313b);color:inherit;box-shadow:none;margin:0;padding:6px 12px}
+.demo .seg button[aria-pressed=true]{background:light-dark(#222,#eee);color:light-dark(#fff,#111);border-color:transparent}
+.demo .sw2{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+#sq text{font:700 18px var(--fm);text-anchor:middle;dominant-baseline:central}
+</style>
+</head>
+<body>
+
+<div class="demo band noprint" style="padding-block:10px">
+ <div class="wrap">
+  <b data-t="demoTitle">Musterseite</b>
+  <div class="seg" id="styleSw">
+   <button data-v="heft" aria-pressed="true" data-t="sHeft">Heft · Schulstufe 7–9</button>
+   <button data-v="buch" aria-pressed="false" data-t="sBuch">Lehrbuch · Schulstufe 10–12</button>
+  </div>
+  <div class="seg" id="areaSw"></div>
+ </div>
+</div>
+
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span data-t="home">Pi mal Lorenz</span></a> › <span id="areaName"></span></nav>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="label">
+   <p class="kicker" id="kicker"></p>
+   <h1 data-t="h1">Binomische Formeln</h1>
+   <p class="lede" data-t="lede">Warum ist (a + b)² nicht einfach a² + b²? Zieh an den Seiten und sieh, welche Flächen dazukommen.</p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+
+  <section class="sec" aria-labelledby="h-ent">
+   <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
+   <div class="grid2">
+    <div>
+     <div class="ctrls">
+      <label for="ra"><span data-t="la">Seite a</span><output id="oa" class="cr">5</output><input id="ra" type="range" min="1" max="8" value="5"></label>
+      <label for="rb"><span data-t="lb">Seite b</span><output id="ob" class="cb">3</output><input id="rb" type="range" min="1" max="6" value="3"></label>
+     </div>
+     <div class="fig"><svg id="sq" viewBox="0 0 400 400" role="img" aria-labelledby="sqd"><desc id="sqd"></desc></svg></div>
+    </div>
+    <div>
+     <p class="formula" id="f1">(<span class="cr">a</span> + <span class="cb">b</span>)² = <span class="cr">a²</span> + 2<span class="ck">ab</span> + <span class="cb">b²</span></p>
+     <p class="formula" id="f2" aria-live="polite"></p>
+     <div class="merk"><b data-t="merkH">Merke</b><span data-th="merk"></span></div>
+     <p data-th="ent2"></p>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-code">
+   <h2 id="h-code" data-t="hCode">Farbcode</h2>
+   <p class="sub" data-t="codeSub">Jede Farbe bedeutet auf allen Seiten dasselbe. Farbe steht nie allein: Es gibt immer auch eine Beschriftung.</p>
+   <div class="code" id="code"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bsp">
+   <h2 id="h-bsp" data-t="hBsp">Beispiel</h2>
+   <div data-reveal>
+    <ol class="steps" id="bsp"></ol>
+    <div class="row noprint"><button class="btn" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-reset data-t="reset">Von vorn</button></div>
+   </div>
+   <aside class="gdc" aria-labelledby="h-gdc">
+    <h3 id="h-gdc" data-t="gdc">Mit dem GDC kontrollieren</h3>
+    <ol id="gdcList"></ol>
+   </aside>
+  </section>
+
+  <section class="sec" aria-labelledby="h-ueb">
+   <h2 id="h-ueb" data-t="hUeb">Üben</h2>
+   <div class="seg" role="tablist" aria-label="Niveau">
+    <button role="tab" aria-controls="p1" aria-selected="true"><span aria-hidden="true">● </span><span data-t="l1">Einstieg</span></button>
+    <button role="tab" aria-controls="p2"><span aria-hidden="true">●● </span><span data-t="l2">Vertiefung</span></button>
+    <button role="tab" aria-controls="p3"><span aria-hidden="true">●●● </span><span data-t="l3">Prüfungsniveau</span></button>
+   </div>
+
+   <div class="panel" id="p1" role="tabpanel">
+    <h3 class="print-only" data-t="l1">Einstieg</h3>
+    <p class="task" data-th="t1"></p>
+    <form data-check>
+     <div class="ans"><span class="m">(x + 4)² = x² +</span><input data-ans="8" inputmode="numeric" aria-label="x" data-hint="h1a"><span class="m">x +</span><input data-ans="16" inputmode="numeric" aria-label="const" data-hint="h1b"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk1" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk1" hidden data-reveal>
+     <h3 data-t="kkTitle">Kontrollkarte</h3>
+     <p class="sub" data-t="kkHint"></p>
+     <ol class="steps" id="kk1s"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div>
+    </section>
+   </div>
+
+   <div class="panel" id="p2" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l2">Vertiefung</h3>
+    <p class="task" data-th="t2"></p>
+    <form data-check>
+     <div class="ans"><span class="m">(3x − 2)² =</span><input data-ans="9" inputmode="numeric" aria-label="x²" data-hint="h2a"><span class="m">x² −</span><input data-ans="12" inputmode="numeric" aria-label="x" data-hint="h2b"><span class="m">x +</span><input data-ans="4" inputmode="numeric" aria-label="const" data-hint="h2c"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk2" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk2" hidden data-reveal>
+     <h3 data-t="kkTitle">Kontrollkarte</h3>
+     <p class="sub" data-t="kkHint"></p>
+     <ol class="steps" id="kk2s"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div>
+    </section>
+   </div>
+
+   <div class="panel" id="p3" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l3">Prüfungsniveau</h3>
+    <p class="task" data-th="t3"></p>
+    <form data-check>
+     <div class="ans"><span data-t="t3b">(b) Zunahme für x = 6:</span><input data-ans="28" inputmode="numeric" aria-label="m²" data-hint="h3"><span class="m">m²</span><span class="marks">[1]</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk3" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk3" hidden data-reveal>
+     <h3 data-t="kkTitle">Kontrollkarte</h3>
+     <p class="sub" data-t="kkHint"></p>
+     <ol class="steps" id="kk3s"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div>
+    </section>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-br">
+   <h2 id="h-br" data-t="hBr">Brücken</h2>
+   <div class="bridges">
+    <div class="bridge"><h3 data-t="before">Das brauchst du vorher</h3><ul id="brV"></ul></div>
+    <div class="bridge"><h3 data-t="after">So geht es weiter</h3><ul id="brN"></ul></div>
+   </div>
+  </section>
+
+  <div class="row noprint" style="margin-top:32px"><button class="btn alt" data-print data-t="print">Arbeitsblatt drucken</button></div>
+  <p class="foot" data-t="foot">Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0</p>
+ </div>
+</main>
+
+<script>
+window.PAGE={
+de:{title:"Musterseite · Pi mal Lorenz",demoTitle:"Musterseite",sHeft:"Heft · Schulstufe 7–9",sBuch:"Lehrbuch · Schulstufe 10–12",
+h1:"Binomische Formeln",lede:"Warum ist (a + b)² nicht einfach a² + b²? Zieh an den Seiten und sieh, welche Flächen dazukommen.",
+hEnt:"Entdecken",la:"Seite a",lb:"Seite b",merkH:"Merke",
+merk:"(<span class=cr>a</span> + <span class=cb>b</span>)² hat <span class=mark>zwei</span> Rechtecke <span class=ck>ab</span> in der Mitte. Wer sie vergisst, rechnet nur <span class=cr>a²</span> + <span class=cb>b²</span>.",
+ent2:"Die schwarzen Rechtecke sind die Mischterme, wie beim Binomischen Würfel aus dem Montessori-Material.",
+hCode:"Farbcode",codeSub:"Jede Farbe bedeutet auf allen Seiten dasselbe. Farbe steht nie allein: Es gibt immer auch eine Beschriftung.",
+hBsp:"Beispiel",hUeb:"Üben",hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
+kicker:a=>`Schulstufe ${a}`,
+areas:{algebra:"Zahlen und Algebra",funktionen:"Funktionen",geometrie:"Geometrie und Trigonometrie",statistik:"Statistik und Wahrscheinlichkeit",analysis:"Analysis"},
+code:[["--red","Rot","erste Größe: a, x, a², x²"],["--blue","Blau","zweite Größe, Einheiten: b, 1, b²"],["--blk","Schwarz","Mischterme: ab, x-Streifen"],["--green","Grün","Ergebnis, Kontrolle, richtig"],["--hl","Gelb (Textmarker)","das Wichtige, Merksatz"]],
+bsp:[["Aufgabe","(x + 3)²"],["a = x und b = 3 erkennen","(<span class=cr>x</span> + <span class=cb>3</span>)²"],["Formel (a + b)² = a² + 2ab + b² anwenden","<span class=cr>x²</span> + 2 · <span class=ck>x · 3</span> + <span class=cb>3²</span>"],["Ausrechnen","<span class=cr>x²</span> + <span class=ck>6x</span> + <span class=cb>9</span>"],["Probe mit x = 1: links 4² = 16, rechts 1 + 6 + 9 = 16","<span class=cg>16 = 16 ✓</span>"]],
+gdcL:["Gib y₁ = (x + 3)² und y₂ = x² + 6x + 9 ein.","Zeichne beide Graphen: Sie liegen genau übereinander.","Vergleiche in der Wertetabelle: Für jedes x stimmen y₁ und y₂ überein."],
+t1:"Multipliziere aus: <span class=m>(x + 4)²</span>",h1a:"Der Mittelterm ist 2 · a · b = 2 · x · 4.",h1b:"Der letzte Term ist b² = 4².",
+t2:"Multipliziere aus: <span class=m>(3x − 2)²</span>. Achtung: Auch 3 wird quadriert.",h2a:"a = 3x, also a² = (3x)² = 3² · x².",h2b:"Mittelterm: 2 · 3x · 2.",h2c:"b² = 2² – das Vorzeichen ist immer +.",
+t3:"Ein quadratisches Beet hat die Seitenlänge x m. Beide Seiten werden um 2 m verlängert.<br>(a) Zeige, dass die Fläche um (4x + 4) m² zunimmt. <span class=marks>[2]</span><br>(b) Berechne die Zunahme für x = 6.",t3b:"(b) Zunahme für x = 6:",h3:"Setze x = 6 in 4x + 4 ein.",
+kk1:[["a = x, b = 4","(<span class=cr>x</span> + <span class=cb>4</span>)²"],["a² + 2ab + b²","<span class=cr>x²</span> + <span class=ck>8x</span> + <span class=cb>16</span>"]],
+kk2:[["a = 3x, b = 2, Formel (a − b)² = a² − 2ab + b²","(<span class=cr>3x</span> − <span class=cb>2</span>)²"],["a² = 9x², 2ab = 2 · 3x · 2 = 12x, b² = 4","<span class=cr>9x²</span> − <span class=ck>12x</span> + <span class=cb>4</span>"]],
+kk3:[["(a) neue Fläche minus alte Fläche <span class=mk>M1</span>","(x + 2)² − x²"],["ausmultiplizieren und vereinfachen <span class=mk>A1</span>","x² + 4x + 4 − x² = 4x + 4"],["(b) einsetzen <span class=mk>A1</span>","4 · 6 + 4 = <span class=cg>28 m²</span>"]],
+br:{v:[["Fläche von Rechteck und Quadrat","",1],["Terme ausmultiplizieren","",1]],n:[["Quadratische Ergänzung","quadratische-ergaenzung.html"],["Faktorisieren","",1]]}},
+en:{title:"Style guide · Pi mal Lorenz",demoTitle:"Style guide",sHeft:"Exercise book · grades 7–9",sBuch:"Textbook · grades 10–12",
+h1:"Binomial expansion",lede:"Why isn't (a + b)² simply a² + b²? Pull the sides and see which areas appear.",
+hEnt:"Explore",la:"Side a",lb:"Side b",merkH:"Remember",
+merk:"(<span class=cr>a</span> + <span class=cb>b</span>)² has <span class=mark>two</span> rectangles <span class=ck>ab</span> in the middle. Forget them and you only get <span class=cr>a²</span> + <span class=cb>b²</span>.",
+ent2:"The black rectangles are the mixed terms, just like the binomial cube from the Montessori material.",
+hCode:"Colour code",codeSub:"Each colour means the same thing on every page. Colour never stands alone: there is always a label too.",
+hBsp:"Worked example",hUeb:"Practice",hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
+kicker:a=>`Grade ${a}`,
+areas:{algebra:"Number and algebra",funktionen:"Functions",geometrie:"Geometry and trigonometry",statistik:"Statistics and probability",analysis:"Calculus"},
+code:[["--red","Red","first quantity: a, x, a², x²"],["--blue","Blue","second quantity, units: b, 1, b²"],["--blk","Black","mixed terms: ab, x-strips"],["--green","Green","result, check, correct"],["--hl","Yellow (highlighter)","what matters, key fact"]],
+bsp:[["Problem","(x + 3)²"],["Spot a = x and b = 3","(<span class=cr>x</span> + <span class=cb>3</span>)²"],["Use (a + b)² = a² + 2ab + b²","<span class=cr>x²</span> + 2 · <span class=ck>x · 3</span> + <span class=cb>3²</span>"],["Simplify","<span class=cr>x²</span> + <span class=ck>6x</span> + <span class=cb>9</span>"],["Check with x = 1: left 4² = 16, right 1 + 6 + 9 = 16","<span class=cg>16 = 16 ✓</span>"]],
+gdcL:["Enter y₁ = (x + 3)² and y₂ = x² + 6x + 9.","Graph both: the curves lie exactly on top of each other.","Compare the table of values: y₁ and y₂ agree for every x."],
+t1:"Expand: <span class=m>(x + 4)²</span>",h1a:"The middle term is 2 · a · b = 2 · x · 4.",h1b:"The last term is b² = 4².",
+t2:"Expand: <span class=m>(3x − 2)²</span>. Careful: the 3 is squared too.",h2a:"a = 3x, so a² = (3x)² = 3² · x².",h2b:"Middle term: 2 · 3x · 2.",h2c:"b² = 2² – this sign is always +.",
+t3:"A square flower bed has side length x m. Both sides are extended by 2 m.<br>(a) Show that the area increases by (4x + 4) m². <span class=marks>[2]</span><br>(b) Find the increase when x = 6.",t3b:"(b) Increase for x = 6:",h3:"Substitute x = 6 into 4x + 4.",
+kk1:[["a = x, b = 4","(<span class=cr>x</span> + <span class=cb>4</span>)²"],["a² + 2ab + b²","<span class=cr>x²</span> + <span class=ck>8x</span> + <span class=cb>16</span>"]],
+kk2:[["a = 3x, b = 2, use (a − b)² = a² − 2ab + b²","(<span class=cr>3x</span> − <span class=cb>2</span>)²"],["a² = 9x², 2ab = 2 · 3x · 2 = 12x, b² = 4","<span class=cr>9x²</span> − <span class=ck>12x</span> + <span class=cb>4</span>"]],
+kk3:[["(a) new area minus old area <span class=mk>M1</span>","(x + 2)² − x²"],["expand and simplify <span class=mk>A1</span>","x² + 4x + 4 − x² = 4x + 4"],["(b) substitute <span class=mk>A1</span>","4 · 6 + 4 = <span class=cg>28 m²</span>"]],
+br:{v:[["Area of rectangles and squares","",1],["Expanding brackets","",1]],n:[["Completing the square","quadratische-ergaenzung.html"],["Factorising","",1]]}}};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),html=document.documentElement,AREAS=["algebra","funktionen","geometrie","statistik","analysis"];
+let a=5,b=3;
+const P=()=>window.PAGE[ME.lang];
+function steps(el,rows){el.innerHTML=rows.map(r=>`<li><span class="why">${r[0]}</span><span class="m">${r[1]}</span></li>`).join("")}
+function square(){
+ const s=360/(a+b),A=a*s,B=b*s,o=20,svg=$("sq");
+ const r=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(${c});stroke:var(--paper);stroke-width:2"/>`;
+ const g=(x,y,w,h,n,m)=>{let l="";for(let i=1;i<n;i++)l+=`<line x1="${x+i*s}" x2="${x+i*s}" y1="${y}" y2="${y+h}"/>`;for(let j=1;j<m;j++)l+=`<line x1="${x}" x2="${x+w}" y1="${y+j*s}" y2="${y+j*s}"/>`;return l};
+ const tx=(x,y,t,c)=>`<text x="${x}" y="${y}" style="fill:${c}">${t}</text>`;
+ svg.innerHTML=`<desc id="sqd">${ME.lang==="de"?"Quadrat mit Seite a + b":"Square with side a + b"}</desc>`+r(o,o,A,A,"--red")+r(o+A,o,B,A,"--blk")+r(o,o+A,A,B,"--blk")+r(o+A,o+A,B,B,"--blue")+
+ `<g style="stroke:#fff;stroke-opacity:.35;stroke-width:1">${g(o,o,A,A,a,a)}${g(o+A,o+A,B,B,b,b)}</g>`+
+ tx(o+A/2,o+A/2,"a²","#fff")+tx(o+A+B/2,o+A/2,"ab","var(--blk-on)")+tx(o+A/2,o+A+B/2,"ab","var(--blk-on)")+tx(o+A+B/2,o+A+B/2,"b²","#fff")+
+ tx(o+A/2,10,"a","var(--red)")+tx(o+A+B/2,10,"b","var(--blue)")+tx(8,o+A/2,"a","var(--red)")+tx(8,o+A+B/2,"b","var(--blue)");
+ $("oa").textContent=a;$("ob").textContent=b;
+ $("f2").innerHTML=`(<span class=cr>${a}</span> + <span class=cb>${b}</span>)² = <span class=cr>${a*a}</span> + <span class=ck>${2*a*b}</span> + <span class=cb>${b*b}</span> = <span class=cg>${(a+b)**2}</span>`;
+}
+function setStyle(v){html.dataset.style=v;document.querySelectorAll("#styleSw button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));$("kicker").textContent=P().kicker(v==="heft"?"8":"10–12 · IB Math AI SL/HL")}
+function setArea(v){html.dataset.area=v;$("areaName").textContent=P().areas[v];document.querySelectorAll("#areaSw button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v))}
+function render(){
+ const p=P();
+ $("areaSw").innerHTML=AREAS.map(k=>`<button data-v="${k}" aria-pressed="${html.dataset.area===k}"><span class="sw2" data-area="${k}" style="background:var(--area)"></span>${p.areas[k]}</button>`).join("");
+ $("areaName").textContent=p.areas[html.dataset.area];setStyle(html.dataset.style);
+ $("code").innerHTML=p.code.map(([v,n,d])=>`<div><span class="sw" style="background:var(${v})"></span><span><b>${n}</b><br>${d}</span></div>`).join("")+
+  `<div><span class="sw" style="background:repeating-linear-gradient(45deg,var(--blue) 0 6px,#fff 6px 9px)"></span><span><b>${ME.lang==="de"?"Schraffiert":"Hatched"}</b><br>${ME.lang==="de"?"negativ, z. B. −1, −x":"negative, e.g. −1, −x"}</span></div>`;
+ steps($("bsp"),p.bsp);$("gdcList").innerHTML=p.gdcL.map(x=>`<li>${x}</li>`).join("");
+ steps($("kk1s"),p.kk1);steps($("kk2s"),p.kk2);steps($("kk3s"),p.kk3);
+ const li=([n,u,soon])=>`<li>${u?`<a href="${u}"><span class="dot" data-area="algebra"></span>${n}</a>`:`<span><span class="dot" data-area="algebra" style="opacity:.5"></span>${n} · ${ME.t("soon")}</span>`}</li>`;
+ $("brV").innerHTML=p.br.v.map(li).join("");$("brN").innerHTML=p.br.n.map(li).join("");
+ document.querySelectorAll("[data-reveal]").forEach(r=>r._sync&&r._sync());
+ square();
+}
+$("ra").addEventListener("input",e=>{a=+e.target.value;square()});
+$("rb").addEventListener("input",e=>{b=+e.target.value;square()});
+$("styleSw").addEventListener("click",e=>{const x=e.target.closest("button");if(x)setStyle(x.dataset.v)});
+$("areaSw").addEventListener("click",e=>{const x=e.target.closest("button");if(x)setArea(x.dataset.v)});
+ME.onLang(render);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="de" data-style="buch" data-area="funktionen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quadratische Ergänzung · Pi mal Lorenz</title>
+<meta name="claude:search" content="Interactive bilingual (German/English) lesson on completing the square for grades 10–12 and IB Math AI. Students step through algebra tiles in Montessori colours that slide into a square, with matching algebra lines and a parabola showing the vertex. Includes a worked example with a ≠ 1, a GDC check, practice in three levels with IB-style mark schemes and links to related topics.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+#tiles{width:100%;height:auto;max-height:420px;display:block}
+.tile{transform-origin:0 0;transition:transform .7s cubic-bezier(.5,0,.2,1),opacity .5s}
+.tile rect{stroke:var(--paper);stroke-width:1.5}
+.tile text{font:700 13px var(--fh);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.t-sq rect{fill:var(--red)}.t-sq text{fill:#fff;font-size:26px}
+.t-x rect,.t-xn rect{fill:var(--blk)}.t-x text,.t-xn text{fill:var(--blk-on)}
+.t-u rect,.t-un rect,.t-add rect{fill:var(--blue)}.t-u text,.t-un text,.t-add text{fill:#fff}
+.t-add rect{stroke:var(--ink);stroke-width:3;stroke-dasharray:5 3}
+.tile rect.h{fill:url(#hatch);stroke:none}
+.lbl{font:700 16px var(--fh);fill:var(--ink);text-anchor:middle;transition:opacity .5s}
+.outline{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:8 6;transition:opacity .5s}
+.cap{min-height:3.2em;margin:10px 0 0}
+.alg{list-style:none;padding:0;margin:0;font:400 clamp(20px,2.4vw,24px)/1.45 var(--fm)}
+.alg li{padding:6px 10px;transition:opacity .4s;overflow-wrap:anywhere}
+.alg li.on{box-shadow:inset 3px 0 0 var(--area)}
+.alg li.off{opacity:0}
+.alg .n{font:500 13px var(--fh);color:var(--mute);display:block}
+.add{color:var(--green)}
+.vx{margin:10px 0 0}
+#graph{width:100%;display:block;margin-top:8px}
+#graph .ax{stroke:var(--ink);stroke-width:1.4}#graph .gl{stroke:var(--line);stroke-width:1}
+#graph .cv{fill:none;stroke:var(--ink);stroke-width:3}#graph .sy{stroke:var(--area);stroke-width:2;stroke-dasharray:6 5}
+#graph .pt{fill:var(--green)}#graph .rt{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+#graph text{font:600 12px var(--fh);fill:var(--mute)}#graph text.v{fill:var(--green);font:700 14px var(--fh)}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span data-t="home">Pi mal Lorenz</span></a> › <span data-t="areaN">Funktionen</span></nav>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="label">
+   <p class="kicker" data-t="kicker">Schulstufe 10–12 · IB Math AI SL/HL</p>
+   <h1 data-t="h1">Quadratische Ergänzung</h1>
+   <p class="lede" data-t="lede"></p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <section class="sec" aria-labelledby="h-ent">
+   <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
+   <div class="grid2">
+    <div class="noprint">
+     <div class="ctrls">
+      <label for="sb"><span data-t="lB">Koeffizient b</span><output id="ob" class="ck"></output><input id="sb" type="range" min="-10" max="10" step="2" value="6"></label>
+      <label for="sc"><span data-t="lC">Konstante c</span><output id="oc" class="cb"></output><input id="sc" type="range" min="-9" max="12" step="1" value="4"></label>
+     </div>
+     <div class="seg" id="dots" style="margin-bottom:10px"></div>
+     <div class="fig"><svg id="tiles" role="img" aria-labelledby="td"><desc id="td"></desc></svg></div>
+     <p class="cap" id="cap" aria-live="polite"></p>
+     <div class="row"><button class="btn alt" id="prev" data-t="back">Zurück</button><button class="btn" id="next" data-t="fwd">Weiter</button></div>
+    </div>
+    <div>
+     <ol class="alg" id="alg"></ol>
+     <p class="vx" id="vx"></p>
+     <svg id="graph" role="img" aria-label="Graph"></svg>
+     <div class="merk"><b data-t="merkH">Merke</b><span data-th="merk"></span></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bsp">
+   <h2 id="h-bsp" data-t="hBsp">Beispiel</h2>
+   <p class="sub" data-t="bspSub"></p>
+   <div data-reveal>
+    <ol class="steps" data-steps="bsp"></ol>
+    <div class="row noprint"><button class="btn" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-reset data-t="reset">Von vorn</button></div>
+   </div>
+   <aside class="gdc" aria-labelledby="h-gdc"><h3 id="h-gdc" data-t="gdc">Mit dem GDC kontrollieren</h3><ol data-list="gdcL"></ol></aside>
+  </section>
+
+  <section class="sec" aria-labelledby="h-ueb">
+   <h2 id="h-ueb" data-t="hUeb">Üben</h2>
+   <div class="seg" role="tablist" aria-label="Niveau">
+    <button role="tab" aria-controls="p1" aria-selected="true"><span aria-hidden="true">● </span><span data-t="l1">Einstieg</span></button>
+    <button role="tab" aria-controls="p2"><span aria-hidden="true">●● </span><span data-t="l2">Vertiefung</span></button>
+    <button role="tab" aria-controls="p3"><span aria-hidden="true">●●● </span><span data-t="l3">Prüfungsniveau</span></button>
+   </div>
+
+   <div class="panel" id="p1" role="tabpanel">
+    <h3 class="print-only" data-t="l1">Einstieg</h3>
+    <p class="task" data-th="t1"></p>
+    <form data-check>
+     <div class="ans"><span class="m">x² + 6x + 4 = (x +</span><input data-ans="3" inputmode="decimal" aria-label="p" data-hint="h1p"><span class="m">)² +</span><input data-ans="-5" inputmode="decimal" aria-label="q" data-hint="h1q"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk1" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk1" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk1"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p2" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l2">Vertiefung</h3>
+    <p class="task" data-th="t2"></p>
+    <form data-check>
+     <div class="ans"><span class="m">x² − 5x + 1 = (x −</span><input data-ans="2.5|5/2" inputmode="decimal" aria-label="p" data-hint="h2p"><span class="m">)² −</span><input data-ans="5.25|21/4" inputmode="decimal" aria-label="q" data-hint="h2q"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk2" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk2" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk2"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p3" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l3">Prüfungsniveau</h3>
+    <p class="task" data-th="t3"></p>
+    <form data-check>
+     <div class="ans"><span>(a)</span><span class="m">f(x) = 2(x −</span><input data-ans="2" inputmode="decimal" aria-label="h" data-hint="h3h"><span class="m">)² +</span><input data-ans="-5" inputmode="decimal" aria-label="k" data-hint="h3k"><span class="marks">[3]</span></div>
+     <div class="ans"><span>(b)</span><span class="m">y ≥</span><input data-ans="-5" inputmode="decimal" aria-label="min" data-hint="h3r"><span class="marks">[1]</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk3" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk3" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk3"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-br">
+   <h2 id="h-br" data-t="hBr">Brücken</h2>
+   <div class="bridges">
+    <div class="bridge"><h3 data-t="before">Das brauchst du vorher</h3><ul data-bridges="brV"></ul></div>
+    <div class="bridge"><h3 data-t="after">So geht es weiter</h3><ul data-bridges="brN"></ul></div>
+   </div>
+  </section>
+
+  <div class="row noprint" style="margin-top:32px"><button class="btn alt" data-print data-t="print">Arbeitsblatt drucken</button></div>
+  <p class="foot" data-t="foot">Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0</p>
+ </div>
+</main>
+
+<script>
+const fm=v=>ME.nf(v);
+window.PAGE={
+de:{title:"Quadratische Ergänzung · Pi mal Lorenz",areaN:"Funktionen",kicker:"Schulstufe 10–12 · IB Math AI SL/HL",h1:"Quadratische Ergänzung",
+lede:"Verwandle x² + bx + c in die Scheitelpunktform, mit Kacheln, die du wirklich zu einem Quadrat zusammenschiebst.",
+hEnt:"Entdecken",lB:"Koeffizient b",lC:"Konstante c",back:"Zurück",fwd:"Weiter",merkH:"Merke",
+merk:"x² + bx + c = (x + p)² + q mit <span class=mark>p = b/2</span> und <span class=mark>q = c − p²</span>. Der Scheitelpunkt ist S(−p | q).",
+hBsp:"Beispiel",bspSub:"Mit a ≠ 1",hUeb:"Üben",hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
+steps:["Ausgangslage","Halbieren","Ergänzen","Zusammenfassen"],notes:["Ausgangsterm","bx = 2 · (b/2) · x","+ (b/2)² − (b/2)²","Scheitelpunktform"],
+cap:[(e,n,b,c)=>`${e} als Kacheln: ein rotes Quadrat x², ${Math.abs(b)} schwarze Streifen x${b<0?" (schraffiert = negativ)":""} und ${Math.abs(c)} blaue Einheitskachel${Math.abs(c)==1?"":"n"}${c<0?" (schraffiert = negativ)":""}.`,
+ (e,n)=>n?`Halbiere die Streifen: ${n} rechts, ${n} unten. Das sind immer noch 2 · ${n} = ${2*n} Streifen.`:"b = 0: keine Streifen, x² ist schon ein Quadrat.",
+ (e,n)=>n?`In der Ecke fehlt ein Quadrat aus ${n} · ${n} = ${n*n} Kacheln. Wir legen es dazu (gestrichelt) und nehmen ${n*n} gleich wieder weg (schraffiert). Der Wert ändert sich nicht.`:"Nichts zu ergänzen.",
+ (e,n,b,c,k)=>`Das große Quadrat hat die Seite x ${b<0?"−":"+"} ${n}. Plus- und Minuskacheln heben sich paarweise auf, übrig bleibt ${fm(k)}.`],
+vx:(h,k)=>`Scheitelpunkt <b class=cg>S(${fm(h)} | ${fm(k)})</b>, Symmetrieachse x = ${fm(h)}`,vl:(h,k)=>`S(${fm(h)} | ${fm(k)})`,desc:"Algebra-Kacheln",
+bsp:[["Term","2x² − 12x + 10"],["a = 2 aus den x-Termen herausheben","2(x² − 6x) + 10"],["Hälfte von −6 ist −3, (−3)² = 9 ergänzen und abziehen","2(x² − 6x <span class=add>+ 9 − 9</span>) + 10"],["Binomische Formel bilden","2((x − 3)² − 9) + 10"],["Klammer auflösen: 2 · (−9) = −18","2(x − 3)² − 18 + 10"],["Scheitelpunktform, S(3 | −8)","<span class=cg>2(x − 3)² − 8</span>"],["Probe: 2(x² − 6x + 9) − 8 = 2x² − 12x + 10","<span class=cg>✓</span>"]],
+gdcL:["Gib y₁ = x² + 6x + 4 ein und zeichne den Graphen.","Suche mit der Minimum-Funktion den tiefsten Punkt: (−3, −5).","Vergleiche mit deiner Scheitelpunktform (x + 3)² − 5."],
+t1:"Schreibe in Scheitelpunktform: <span class=m>x² + 6x + 4</span>",h1p:"p ist die Hälfte von b = 6.",h1q:"q = c − p² = 4 − 3².",
+kk1:[["p = b/2","p = 6 / 2 = 3"],["q = c − p²","q = 4 − 9 = −5"],["Ergebnis","<span class=cg>(x + 3)² − 5</span>"]],
+t2:"Schreibe in Scheitelpunktform: <span class=m>x² − 5x + 1</span>. Achtung, b ist ungerade.",h2p:"p = 5/2 = 2,5. Bruch oder Dezimalzahl sind beide richtig.",h2q:"p² = 6,25 und 1 − 6,25 = −5,25. Ins Feld kommt 5,25, weil davor schon ein Minus steht.",
+kk2:[["Hälfte von −5","−2,5"],["Quadrat ergänzen und abziehen","x² − 5x <span class=add>+ 6,25 − 6,25</span> + 1"],["zusammenfassen","<span class=cg>(x − 2,5)² − 5,25</span>"]],
+t3:"Gegeben ist f(x) = 2x² − 8x + 3.<br>(a) Schreibe f(x) in der Form a(x − h)² + k.<br>(b) Gib den Wertebereich von f an.",h3h:"Hebe zuerst 2 heraus: 2(x² − 4x) + 3.",h3k:"2 · (−4) + 3 = −5.",h3r:"a > 0, also ist der Scheitelpunkt ein Minimum.",
+kk3:[["(a) a herausheben <span class=mk>M1</span>","2(x² − 4x) + 3"],["ergänzen <span class=mk>A1</span>","2((x − 2)² − 4) + 3"],["vereinfachen <span class=mk>A1</span>","<span class=cg>2(x − 2)² − 5</span>"],["(b) Minimum bei y = −5, da a > 0 <span class=mk>A1</span>","<span class=cg>y ≥ −5</span>"]],
+brV:[["Binomische Formeln","","algebra"],["Lineare Funktionen","lineare-funktionen.html","funktionen"]],
+brN:[["Quadratische Funktionen","","funktionen"],["Lösungsformel und Nullstellen","","algebra"],["Optimierung (IB)","","analysis"]]},
+en:{title:"Completing the square · Pi mal Lorenz",areaN:"Functions",kicker:"Grades 10–12 · IB Math AI SL/HL",h1:"Completing the square",
+lede:"Turn x² + bx + c into vertex form by sliding algebra tiles into an actual square.",
+hEnt:"Explore",lB:"Coefficient b",lC:"Constant c",back:"Back",fwd:"Next",merkH:"Remember",
+merk:"x² + bx + c = (x + p)² + q with <span class=mark>p = b/2</span> and <span class=mark>q = c − p²</span>. The vertex is (−p, q).",
+hBsp:"Worked example",bspSub:"With a ≠ 1",hUeb:"Practice",hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
+steps:["Start","Halve","Complete","Rewrite"],notes:["Starting expression","bx = 2 · (b/2) · x","+ (b/2)² − (b/2)²","Vertex form"],
+cap:[(e,n,b,c)=>`${e} as tiles: one red x² square, ${Math.abs(b)} black x-strip${Math.abs(b)==1?"":"s"}${b<0?" (hatched = negative)":""} and ${Math.abs(c)} blue unit tile${Math.abs(c)==1?"":"s"}${c<0?" (hatched = negative)":""}.`,
+ (e,n)=>n?`Split the strips in half: ${n} on the right, ${n} along the bottom. Still 2 · ${n} = ${2*n} strips.`:"b = 0: no strips, x² is already a square.",
+ (e,n)=>n?`The corner is missing a ${n} × ${n} square of ${n*n} tiles. We add it (dashed) and take ${n*n} away again (hatched), so the value doesn't change.`:"Nothing to complete.",
+ (e,n,b,c,k)=>`The big square has side x ${b<0?"−":"+"} ${n}. Positive and negative tiles cancel in pairs, leaving ${fm(k)}.`],
+vx:(h,k)=>`Vertex <b class=cg>(${fm(h)}, ${fm(k)})</b>, axis of symmetry x = ${fm(h)}`,vl:(h,k)=>`(${fm(h)}, ${fm(k)})`,desc:"Algebra tiles",
+bsp:[["Expression","2x² − 12x + 10"],["Factor a = 2 out of the x-terms","2(x² − 6x) + 10"],["Half of −6 is −3, add and subtract (−3)² = 9","2(x² − 6x <span class=add>+ 9 − 9</span>) + 10"],["Form the perfect square","2((x − 3)² − 9) + 10"],["Expand: 2 · (−9) = −18","2(x − 3)² − 18 + 10"],["Vertex form, vertex (3, −8)","<span class=cg>2(x − 3)² − 8</span>"],["Check: 2(x² − 6x + 9) − 8 = 2x² − 12x + 10","<span class=cg>✓</span>"]],
+gdcL:["Enter y₁ = x² + 6x + 4 and draw the graph.","Use the minimum function to find the lowest point: (−3, −5).","Compare with your vertex form (x + 3)² − 5."],
+t1:"Write in vertex form: <span class=m>x² + 6x + 4</span>",h1p:"p is half of b = 6.",h1q:"q = c − p² = 4 − 3².",
+kk1:[["p = b/2","p = 6 / 2 = 3"],["q = c − p²","q = 4 − 9 = −5"],["Result","<span class=cg>(x + 3)² − 5</span>"]],
+t2:"Write in vertex form: <span class=m>x² − 5x + 1</span>. Careful, b is odd.",h2p:"p = 5/2 = 2.5. A fraction or a decimal are both fine.",h2q:"p² = 6.25 and 1 − 6.25 = −5.25. Type 5.25, because the minus is already there.",
+kk2:[["Half of −5","−2.5"],["Add and subtract the square","x² − 5x <span class=add>+ 6.25 − 6.25</span> + 1"],["Simplify","<span class=cg>(x − 2.5)² − 5.25</span>"]],
+t3:"Let f(x) = 2x² − 8x + 3.<br>(a) Write f(x) in the form a(x − h)² + k.<br>(b) State the range of f.",h3h:"Factor out 2 first: 2(x² − 4x) + 3.",h3k:"2 · (−4) + 3 = −5.",h3r:"a > 0, so the vertex is a minimum.",
+kk3:[["(a) factor out a <span class=mk>M1</span>","2(x² − 4x) + 3"],["complete the square <span class=mk>A1</span>","2((x − 2)² − 4) + 3"],["simplify <span class=mk>A1</span>","<span class=cg>2(x − 2)² − 5</span>"],["(b) minimum at y = −5 since a > 0 <span class=mk>A1</span>","<span class=cg>y ≥ −5</span>"]],
+brV:[["Binomial expansion","","algebra"],["Linear functions","lineare-funktionen.html","funktionen"]],
+brN:[["Quadratic functions","","funktionen"],["Quadratic formula and roots","","algebra"],["Optimisation (IB)","","analysis"]]}};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),P=()=>window.PAGE[ME.lang];
+const sg=v=>v<0?"−":"+";
+let b=6,c=4,step=0,tiles=[],labels=[];
+const L=160,s=26,g=8,G=4;
+const expr=(b,c)=>"x²"+(b?` ${sg(b)} ${Math.abs(b)}x`:"")+(c?` ${sg(c)} ${Math.abs(c)}`:"");
+function build(){
+ const n=Math.abs(b)/2,nb=Math.abs(b),cs=Math.abs(c),sq=n*n,k=c-sq;
+ tiles=[];const same=p=>[p,p,p,p];
+ tiles.push({cl:"t-sq",w:L,h:L,t:"x²",p:same({x:0,y:0})});
+ const sx=L+28;
+ for(let i=0;i<nb;i++){const p0={x:sx+i*(s+g),y:0,r:0},p1=i<n?{x:L+i*s,y:0,r:0}:{x:0,y:L+(i-n+1)*s,r:-90};tiles.push({cl:b<0?"t-xn":"t-x",w:s,h:L,t:b<0?"−x":"x",p:[p0,p1,p1,p1]})}
+ const ux0=sx+nb*(s+g)+(nb?20:0),ux1=L+n*s+44,cancel=c<0?0:Math.min(cs,sq);
+ for(let j=0;j<cs;j++){const gx=(j%3)*(s+G),gy=Math.floor(j/3)*(s+G);tiles.push({cl:c<0?"t-un":"t-u",w:s,h:s,t:c<0?"−1":"1",p:[{x:ux0+gx,y:gy},{x:ux1+gx,y:gy},{x:ux1+gx,y:gy},{x:ux1+gx,y:gy,o:j<cancel?0:1}]})}
+ const nx0=ux1+(cs?3*(s+G)+28:0),cols=Math.max(n,1);
+ for(let j=0;j<sq;j++){const pc={x:L+(j%n)*s,y:L+Math.floor(j/n)*s};tiles.push({cl:"t-add",w:s,h:s,t:"1",p:[{...pc,o:0},{...pc,o:0},pc,pc]});
+  const q={x:nx0+(j%cols)*(s+G),y:Math.floor(j/cols)*(s+G)};tiles.push({cl:"t-un",w:s,h:s,t:"−1",p:[{...q,o:0},{...q,o:0},q,{...q,o:j<cancel?0:1}]})}
+ let X=0,Y=0;
+ for(const t of tiles)for(const p of t.p){if(p.o===0)continue;const w=p.r?t.h:t.w,h=p.r?t.w:t.h,y0=p.r?p.y-t.w:p.y;X=Math.max(X,p.x+w);Y=Math.max(Y,y0+h)}
+ const side=L+n*s;
+ labels=[{x:L/2,y:-12,t:"x",o:[1,1,1,0]},{x:L+n*s/2,y:-12,t:fm(b/2),o:[0,1,1,0]},{x:side/2,y:-12,t:`x ${sg(b)} ${n}`,o:[0,0,0,1]},
+  {x:L+n*s/2,y:side+24,t:`+${sq}`,o:[0,0,n?1:0,0]},{x:nx0+cols*(s+G)/2,y:-12,t:`−${sq}`,o:[0,0,n?1:0,0]},
+  {x:side/2,y:side+26,t:n?`(x ${sg(b)} ${n})²`:"x²",o:[0,0,0,1]},{x:ux1+Math.min(Math.max(cs,1),3)*(s+G)/2,y:-12,t:k?fm(k):"",o:[0,0,0,1]}];
+ const svg=$("tiles");
+ svg.setAttribute("viewBox",`-14 -36 ${X+28} ${Math.max(Y,side+30)+46}`);
+ let h=`<desc id="td">${P().desc}: ${expr(b,c)}</desc><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" style="fill:var(--paper);opacity:.65"/></pattern></defs><rect class="outline" id="ol" x="0" y="0" width="${side}" height="${side}"/>`;
+ h+=tiles.map((t,i)=>`<g class="tile ${t.cl}" id="t${i}"><rect width="${t.w}" height="${t.h}"/>${/t-xn|t-un/.test(t.cl)?`<rect class="h" width="${t.w}" height="${t.h}"/>`:""}<text x="${t.w/2}" y="${t.h/2}">${t.t}</text></g>`).join("");
+ h+=labels.map((l,i)=>`<text class="lbl" id="lb${i}" x="${l.x}" y="${l.y}">${l.t}</text>`).join("");
+ svg.innerHTML=h;place(false);
+}
+function place(anim){
+ tiles.forEach((t,i)=>{const el=$("t"+i),p=t.p[step];if(!anim)el.style.transition="none";el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r||0}deg)`;el.style.opacity=p.o===0?0:1;if(!anim){el.getBoundingClientRect();el.style.transition=""}});
+ labels.forEach((l,i)=>$("lb"+i).style.opacity=l.o[step]);$("ol").style.opacity=step===3&&b?1:0;
+}
+function algebra(){
+ const t=P(),n=Math.abs(b)/2,sq=n*n,k=c-sq,ct=c?` ${sg(c)} <span class=cb>${Math.abs(c)}</span>`:"";
+ const bx=b?` ${sg(b)} <span class=ck>${Math.abs(b)}x</span>`:"";
+ const lines=[`<span class=cr>x²</span>${bx}${ct}`,b?`<span class=cr>x²</span> ${sg(b)} <span class=ck>2·${n}x</span>${ct}`:`<span class=cr>x²</span>${ct}`,
+  b?`<span class=cr>x²</span>${bx} <span class=add>+ ${sq} − ${sq}</span>${ct}`:`<span class=cr>x²</span>${ct}`,(b?`(x ${sg(b)} ${n})²`:"x²")+(k?` ${sg(k)} ${Math.abs(k)}`:"")];
+ $("alg").innerHTML=lines.map((l,i)=>`<li class="${i>step?"off":i===step?"on":""}"><span class="n">${t.notes[i]}</span>${i?"= ":""}${l}</li>`).join("");
+ $("vx").innerHTML=t.vx(-b/2,k);$("cap").textContent=t.cap[step](expr(b,c),n,b,c,k);
+ $("dots").innerHTML=t.steps.map((x,i)=>`<button data-s="${i}" aria-pressed="${i===step}">${i+1}. ${x}</button>`).join("");
+ $("prev").disabled=step===0;$("next").disabled=step===3;$("ob").textContent=fm(b);$("oc").textContent=fm(c);
+}
+function graph(){
+ const svg=$("graph"),W=svg.clientWidth||400,H=Math.min(300,Math.round(W*.7));
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ const h=-b/2,k=c-h*h,f=x=>x*x+b*x+c,x0=Math.min(h-6,-2),x1=Math.max(h+6,2),y0=Math.min(k-3,-3),y1=Math.max(k+24,c+3,6);
+ const m=28,sx=x=>m+(x-x0)/(x1-x0)*(W-2*m),sy=y=>H-m-(y-y0)/(y1-y0)*(H-2*m);let o="";
+ const sty=(y1-y0)>40?10:5;
+ for(let x=Math.ceil(x0);x<=x1;x++)o+=`<line class="gl" x1="${sx(x)}" x2="${sx(x)}" y1="${m}" y2="${H-m}"/>`;
+ for(let y=Math.ceil(y0/sty)*sty;y<=y1;y+=sty)o+=`<line class="gl" x1="${m}" x2="${W-m}" y1="${sy(y)}" y2="${sy(y)}"/><text x="${sx(0)+4}" y="${sy(y)-3}">${y?fm(y):""}</text>`;
+ for(let x=Math.ceil(x0/2)*2;x<=x1;x+=2)if(x)o+=`<text x="${sx(x)}" y="${sy(0)+14}" text-anchor="middle">${fm(x)}</text>`;
+ o+=`<line class="ax" x1="${m}" x2="${W-m}" y1="${sy(0)}" y2="${sy(0)}"/><line class="ax" x1="${sx(0)}" x2="${sx(0)}" y1="${m}" y2="${H-m}"/><line class="sy" x1="${sx(h)}" x2="${sx(h)}" y1="${m}" y2="${H-m}"/>`;
+ let d="";for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;d+=(i?"L":"M")+sx(x).toFixed(1)+","+sy(f(x)).toFixed(1)}
+ o+=`<clipPath id="cp"><rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}"/></clipPath><path class="cv" clip-path="url(#cp)" d="${d}"/>`;
+ if(k<0){const r=Math.sqrt(-k);for(const x of [h-r,h+r])o+=`<circle class="rt" cx="${sx(x)}" cy="${sy(0)}" r="5"/>`}
+ const right=sx(h)<W*.6;
+ o+=`<circle class="pt" cx="${sx(h)}" cy="${sy(k)}" r="6"/><text class="v" x="${sx(h)+(right?10:-10)}" y="${sy(k)+18}" text-anchor="${right?"start":"end"}">${P().vl(h,k)}</text>`;
+ svg.innerHTML=o;
+}
+const go=n=>{step=Math.max(0,Math.min(3,n));place(true);algebra()};
+$("prev").addEventListener("click",()=>go(step-1));$("next").addEventListener("click",()=>go(step+1));
+$("dots").addEventListener("click",e=>{const d=e.target.closest("[data-s]");if(d)go(+d.dataset.s)});
+$("sb").addEventListener("input",e=>{b=+e.target.value;step=0;build();algebra();graph()});
+$("sc").addEventListener("input",e=>{c=+e.target.value;step=0;build();algebra();graph()});
+const ro=new ResizeObserver(graph);ro.observe($("graph"));
+ME.onLang(()=>{build();algebra();graph()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pi mal Lorenz</title>
+<meta name="claude:search" content="Bilingual (German/English) start page for a collection of interactive maths learning pages for grades 7 to 12 and IB Maths Applications and Interpretation. Topics are listed by school level: a squared-paper exercise-book section for grades 7–9 and a black-and-white textbook section for grades 10–12, each topic with a small drawing and a link or a coming-soon mark. Includes a section for teachers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#141922);--grid:light-dark(#dce6f2,#212a37);--pen:light-dark(#1d3a8a,#9db8ff);--ink:light-dark(#1b2a5c,#dbe4ff);--hl:#ffe57a;--mute:light-dark(#55607a,#9aa7c4);
+--bk:light-dark(#111111,#ececec);--bg2:light-dark(#ffffff,#111214);--rule:light-dark(#cfcfcf,#3a3a3a);--sig:light-dark(#e2231a,#ff5a4e);--m2:light-dark(#5c5c5c,#a3a3a3);
+--mr:light-dark(#d32f2f,#ff6b6b);--mb:light-dark(#1f5fbf,#7fa6ff);--mk:light-dark(#1a1a1a,#e8e8e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.heft{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+header.band{padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px}
+.lang{display:flex;gap:6px}.lang button{border:0;background:none;color:var(--pen);font:700 21px Kalam,cursive;padding:8px 14px;min-height:44px;border-radius:3px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--hl);color:#1d3a8a}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:8px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+h1{font:700 clamp(48px,8vw,92px)/.95 Kalam,cursive;color:var(--pen);margin:0}
+h1 span{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%);color:#1d3a8a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1 span{color:#1d3a8a}}
+.lede{font-size:19px;max-width:52ch;margin:16px 0 22px}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.jump a{text-decoration:none;font:700 19px Kalam,cursive;color:var(--pen);border:2px solid var(--pen);background:var(--paper);padding:8px 16px;border-radius:3px 10px 4px 12px;min-height:44px;display:inline-flex;align-items:center}
+.jump a.b{font:700 15px Archivo,sans-serif;border-radius:0;color:var(--paper);background:var(--pen)}
+#hero{width:100%;height:auto;display:block}
+#hero text{font-family:Kalam,cursive}
+h2.k{font:700 clamp(30px,4vw,44px)/1 Kalam,cursive;color:var(--pen);margin:0 0 6px;display:inline-block;border-bottom:3px solid var(--pen)}
+.sub{margin:10px 0 22px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.c{display:flex;flex-direction:column;text-decoration:none;color:inherit;min-height:100%}
+.heft .c{background:var(--paper);border:2px solid var(--pen);border-radius:3px 12px 4px 14px;padding:14px}
+.heft .c h3{font:700 24px/1.1 Kalam,cursive;color:var(--pen);margin:8px 0 4px}
+.c p{margin:0;font-size:15.5px}
+.c svg{width:100%;height:110px;display:block}
+.c .go{margin-top:auto;padding-top:10px;font-weight:700}
+.heft .c .go{font:700 18px Kalam,cursive;color:var(--pen)}
+a.c:hover .go{text-decoration:underline}
+.soon{opacity:.62}
+.soon .go{color:var(--mute)!important}
+.heft .soon{border-style:dashed}
+.book{background:var(--bg2);color:var(--bk);font-family:"Source Serif 4",Georgia,serif}
+.book .wrap>.hd{border-top:8px solid var(--bk);padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.book h2{font:800 clamp(36px,5.5vw,64px)/.95 Archivo,sans-serif;letter-spacing:-.015em;margin:0}
+.book .tag{font:700 14px Archivo,sans-serif;color:var(--sig)}
+.book .sub{color:var(--m2)}
+.book .cards{gap:0 28px}
+.book .c{border-top:2px solid var(--bk);padding:14px 0 22px}
+.book .c h3{font:800 22px/1.1 Archivo,sans-serif;margin:8px 0 4px}
+.book .c .go{font:700 14px Archivo,sans-serif;color:var(--sig)}
+.book .soon .go{color:var(--m2)!important}
+.lvl{font:700 12px Archivo,sans-serif;color:var(--sig);margin-left:6px}
+.teach{border-top:2px solid var(--bk)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px}
+.tg h3{font:800 20px Archivo,sans-serif;margin:0 0 6px}.tg p{margin:0;color:var(--bk)}
+footer{font:500 14px Archivo,sans-serif;color:var(--m2)}
+.ln{stroke:var(--pen);stroke-width:3;fill:none}.bkl{stroke:var(--bk);stroke-width:2.5;fill:none}
+[data-area=algebra]{--area:#c2561b}[data-area=funktionen]{--area:#0e7c86}[data-area=geometrie]{--area:#6b4fa0}[data-area=statistik]{--area:#b5306b}[data-area=analysis]{--area:#8a5a2b}
+.heft .c{border-top:10px solid var(--area)}
+.book .c{border-top:6px solid var(--area)}
+.ar{display:block;font:700 13px Archivo,sans-serif;color:var(--area);margin-top:6px}
+.heft .ar{font:700 15px Kalam,cursive}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;font:600 14px Archivo,sans-serif;color:var(--m2)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;background:var(--area);margin-right:6px;vertical-align:-1px}
+</style></head><body>
+
+<header class="band heft">
+ <div class="wrap">
+  <div class="top">
+   <span style="display:inline-flex;align-items:center;gap:10px"><svg class="logo" style="width:44px;height:44px;border:2px solid var(--pen);border-radius:9px" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span style="font:700 19px Kalam,cursive;color:var(--mute)" data-t="kicker">Schulstufe 7–12 · IB Math AI SL/HL</span></span>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button id="l-de" aria-pressed="true">DE</button><button id="l-en" aria-pressed="false">EN</button></div>
+  </div>
+  <div class="hero">
+   <div>
+    <h1 data-t="title">Pi mal <span>Lorenz</span></h1>
+    <p class="lede" data-t="lede">Schieb, dreh und probier aus: Hier siehst du, warum Mathematik funktioniert, bevor du die Formel lernst. Jedes Thema mit Beispiel und Übungen, auf Deutsch und Englisch.</p>
+    <div class="jump"><a href="#s79" data-t="j1">Schulstufe 7–9</a><a class="b" href="#s1012" data-t="j2">Schulstufe 10–12 · IB</a></div>
+   </div>
+   <svg id="hero" viewBox="0 0 420 300" role="img" aria-label="Algebra tiles and a parabola">
+    <g transform="translate(20,40)">
+     <rect width="120" height="120" style="fill:var(--mr)"/><text x="60" y="68" text-anchor="middle" style="fill:#fff;font-size:30px;font-weight:700">x²</text>
+     <rect x="122" width="22" height="120" style="fill:var(--mk)"/><rect x="146" width="22" height="120" style="fill:var(--mk)"/>
+     <rect y="122" width="120" height="22" style="fill:var(--mk)"/><rect y="146" width="120" height="22" style="fill:var(--mk)"/>
+     <g style="fill:var(--mb);stroke:var(--pen);stroke-width:2;stroke-dasharray:4 3">
+      <rect x="122" y="122" width="22" height="22"/><rect x="146" y="122" width="22" height="22"/><rect x="122" y="146" width="22" height="22"/><rect x="146" y="146" width="22" height="22"/></g>
+     <text x="84" y="-12" text-anchor="middle" style="fill:var(--pen);font-size:22px;font-weight:700">x + 2</text>
+    </g>
+    <path class="ln" d="M220,40 Q300,330 400,40"/>
+    <circle cx="310" cy="185" r="7" style="fill:var(--mr)"/>
+    <text x="322" y="214" style="fill:var(--pen);font-size:20px;font-weight:700">S(−2 | −5)</text>
+    <path d="M300,262 q30,-10 60,0 t60,0" style="stroke:var(--hl);stroke-width:12;fill:none;opacity:.9"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="band heft" id="s79" style="padding-top:8px">
+ <div class="wrap">
+  <h2 class="k" data-t="h79">Schulstufe 7–9</h2>
+  <p class="sub" data-t="s79">Im Heft: Entdecken mit Reglern, Kästchen und Steigungsdreiecken.</p>
+  <div class="cards" id="c79"></div>
+ </div>
+</section>
+
+<section class="band book" id="s1012">
+ <div class="wrap">
+  <div class="hd"><h2 data-t="h1012">Schulstufe 10–12</h2><span class="tag">IB Mathematics: Applications and Interpretation · SL/HL</span></div>
+  <p class="sub" data-t="s1012">Im Lehrbuch: Modelle, Funktionen, Statistik und Analysis, mit Blick auf IB-Prüfungsaufgaben.</p>
+  <div class="cards" id="c1012"></div>
+ </div>
+</section>
+
+<section class="band book" style="padding-top:0">
+ <div class="wrap teach">
+  <div class="tg" style="padding-top:20px">
+   <div><h3 data-t="t1h">Für Lehrkräfte</h3><p data-t="t1p">Alle Seiten sind frei nutzbar, ohne Anmeldung und ohne Datenspeicherung. Teile einfach den Link zum Thema.</p></div>
+   <div><h3 data-t="t2h">Mit Hausübungen in Teams</h3><p data-t="t2p">Zu jedem Thema gibt es 10 Fragen als Microsoft-Forms-Quiz zum Importieren: automatisch korrigiert, Ergebnisse bleiben an deiner Schule.</p></div>
+   <div><h3 data-t="t3h">Montessori-Farben</h3><p data-t="t3p">Rot, Blau und Schwarz wie beim Binomischen Würfel: Was die Schüler in der Hand hatten, finden sie hier am Bildschirm wieder.</p></div>
+   <div><h3 data-t="t4h">Eigene Themen bauen</h3><p data-t="t4p"></p><p style="margin-top:8px"><a href="musterseite.html" data-t="t4l" style="font:700 15px Archivo,sans-serif;color:var(--sig)">Zur Musterseite</a></p></div>
+  </div>
+  <footer style="margin-top:40px;padding-top:14px;border-top:1px solid var(--rule)" data-t="foot">Inhalte frei unter CC BY-SA 4.0 · Pi mal Lorenz</footer>
+ </div>
+</section>
+
+<script>
+{
+const URL={lf:"lineare-funktionen.html",py:"pythagoras.html",qe:"quadratische-ergaenzung.html"};
+const AR={lf:"funktionen",py:"geometrie",pr:"algebra",wi:"geometrie",kr:"geometrie",wa:"statistik",gs:"algebra",qe:"funktionen",qf:"funktionen",tr:"geometrie",ex:"funktionen",re:"statistik",ab:"analysis",in:"analysis",nv:"statistik",vo:"geometrie"};
+const S={
+lf:`<line x1="10" y1="100" x2="230" y2="10" class="ln"/><path d="M80,71 L140,71 L140,46" style="fill:none;stroke-width:4;stroke:var(--mr)"/><line x1="80" y1="71" x2="140" y2="71" style="stroke:var(--mb);stroke-width:4"/><circle cx="56" cy="81" r="6" style="fill:var(--mk)"/>`,
+py:`<g transform="translate(70,8)"><rect x="-34" y="30" width="34" height="34" style="fill:var(--mr);opacity:.8"/><rect x="0" y="64" width="46" height="46" style="fill:var(--mb);opacity:.8" transform="translate(0,-18)"/><polygon points="0,30 0,64 46,64" style="fill:var(--hl);stroke:var(--pen);stroke-width:2"/><polygon points="0,30 46,64 80,18 34,-16" style="fill:var(--mk);opacity:.85"/></g>`,
+qe:`<g transform="translate(60,10)"><rect width="70" height="70" style="fill:var(--mr)"/><rect x="72" width="14" height="70" style="fill:var(--mk)"/><rect x="88" width="14" height="70" style="fill:var(--mk)"/><rect y="72" width="70" height="14" style="fill:var(--mk)"/><rect y="88" width="70" height="14" style="fill:var(--mk)"/><rect x="72" y="72" width="30" height="30" style="fill:var(--mb);stroke:var(--sig);stroke-width:2;stroke-dasharray:4 3"/></g>`,
+pr:`<line x1="20" y1="100" x2="220" y2="20" class="ln" style="stroke-dasharray:2 0"/><circle cx="70" cy="80" r="5" style="fill:var(--mr)"/><circle cx="120" cy="60" r="5" style="fill:var(--mr)"/><circle cx="170" cy="40" r="5" style="fill:var(--mr)"/>`,
+wi:`<line x1="10" y1="35" x2="230" y2="35" class="ln"/><line x1="10" y1="85" x2="230" y2="85" class="ln"/><line x1="60" y1="105" x2="180" y2="10" class="ln" style="stroke:var(--mk)"/><path d="M120,35 a16,16 0 0,1 15,-10" style="stroke:var(--mr);stroke-width:4;fill:none"/>`,
+kr:`<circle cx="120" cy="56" r="44" class="ln"/><line x1="120" y1="56" x2="164" y2="56" style="stroke:var(--mr);stroke-width:4"/><text x="200" y="64" style="font:700 26px Kalam,cursive;fill:var(--pen)">π</text>`,
+wa:`<g style="fill:var(--mb)"><rect x="40" y="60" width="26" height="40"/><rect x="74" y="30" width="26" height="70"/><rect x="108" y="16" width="26" height="84"/><rect x="142" y="40" width="26" height="60"/></g><circle cx="200" cy="30" r="12" style="fill:var(--mr)"/>`,
+gs:`<line x1="10" y1="100" x2="230" y2="20" class="ln"/><line x1="10" y1="20" x2="230" y2="100" class="ln" style="stroke:var(--mr)"/><circle cx="120" cy="60" r="7" style="fill:var(--mk)"/>`,
+qf:`<path d="M40,15 Q120,170 200,15" class="bkl"/><circle cx="120" cy="92" r="6" style="fill:var(--sig)"/>`,
+tr:`<circle cx="80" cy="58" r="46" class="bkl"/><line x1="80" y1="58" x2="113" y2="26" class="bkl"/><line x1="113" y1="26" x2="113" y2="58" style="stroke:var(--sig);stroke-width:3"/><path d="M130,58 q15,-50 30,0 t30,0 t30,0" style="stroke:var(--sig);stroke-width:2.5;fill:none"/>`,
+ex:`<path d="M20,104 C110,100 170,80 220,8" class="bkl"/><line x1="20" y1="104" x2="220" y2="104" style="stroke:var(--rule)"/>`,
+re:`<g style="fill:var(--bk)"><circle cx="40" cy="90" r="4"/><circle cx="70" cy="70" r="4"/><circle cx="95" cy="78" r="4"/><circle cx="125" cy="55" r="4"/><circle cx="160" cy="48" r="4"/><circle cx="190" cy="28" r="4"/></g><line x1="25" y1="96" x2="215" y2="20" style="stroke:var(--sig);stroke-width:3"/>`,
+ab:`<path d="M20,100 Q120,-40 220,100" class="bkl"/><line x1="40" y1="64" x2="160" y2="6" style="stroke:var(--sig);stroke-width:3"/><circle cx="90" cy="40" r="5" style="fill:var(--sig)"/>`,
+in:`<path d="M60,104 L60,60 Q120,10 180,50 L180,104Z" style="fill:var(--sig);opacity:.18"/><path d="M20,80 Q120,-10 220,70" class="bkl"/><line x1="20" y1="104" x2="220" y2="104" class="bkl"/>`,
+nv:`<path d="M20,100 C80,100 90,12 120,12 C150,12 160,100 220,100" class="bkl"/><path d="M96,100 C102,60 110,16 120,12 C130,16 138,60 144,100Z" style="fill:var(--sig);opacity:.2"/>`,
+vo:`<g class="bkl" style="stroke-width:2"><polyline points="10,40 80,55 120,10"/><polyline points="80,55 100,108"/><polyline points="120,10 150,60 230,40"/><polyline points="150,60 140,108"/></g><g style="fill:var(--sig)"><circle cx="40" cy="80" r="5"/><circle cx="60" cy="20" r="5"/><circle cx="120" cy="80" r="5"/><circle cx="190" cy="20" r="5"/><circle cx="190" cy="85" r="5"/></g>`
+};
+const T={
+de:{kicker:"Schulstufe 7–12 · IB Math AI SL/HL",title:"Pi mal <span>Lorenz</span>",lede:"Mathe zum Entdecken: Schieb, dreh und probier aus. Hier siehst du, warum Mathematik funktioniert, bevor du die Formel lernst. Jedes Thema mit Beispiel und Übungen, auf Deutsch und Englisch.",
+j1:"Schulstufe 7–9",j2:"Schulstufe 10–12 · IB",h79:"Schulstufe 7–9",s79:"Im Heft: Entdecken mit Reglern, Kästchen und Steigungsdreiecken.",h1012:"Schulstufe 10–12",s1012:"Im Lehrbuch: Modelle, Funktionen, Statistik und Analysis, mit Blick auf IB-Prüfungsaufgaben.",
+t1h:"Für Lehrkräfte",t1p:"Alle Seiten sind frei nutzbar, ohne Anmeldung und ohne Datenspeicherung. Teile einfach den Link zum Thema.",t2h:"Mit Hausübungen in Teams",t2p:"Zu jedem Thema gibt es 10 Fragen als Microsoft-Forms-Quiz zum Importieren: automatisch korrigiert, Ergebnisse bleiben an deiner Schule.",t3h:"Montessori-Farben",t3p:"Rot, Blau und Schwarz wie beim Binomischen Würfel: Was die Schüler in der Hand hatten, finden sie hier am Bildschirm wieder.",foot:"Inhalte frei unter CC BY-SA 4.0 · Pi mal Lorenz",
+go:"Entdecken →",soon:"Bald verfügbar",ar:{algebra:"Zahlen und Algebra",funktionen:"Funktionen",geometrie:"Geometrie und Trigonometrie",statistik:"Statistik und Wahrscheinlichkeit",analysis:"Analysis"},t4h:"Eigene Themen bauen",t4p:"Die Musterseite zeigt alle Bausteine und den Farbcode. Neue Themen folgen der Anweisung in CLAUDE.md im Repository.",t4l:"Zur Musterseite",
+t:{lf:["Lineare Funktionen","Was bedeuten m und c? Steigungsdreieck verschieben, Gerade verschieben."],py:["Satz des Pythagoras","Quadrate über den Seiten zählen und den Beweis durch Umlegen sehen."],pr:["Direkte und indirekte Proportionalität","Wenn das eine doppelt so groß wird, was passiert mit dem anderen?"],wi:["Winkel an Parallelen","Schneide zwei Parallelen und beobachte, welche Winkel gleich bleiben."],kr:["Kreis und π","Den Umfang abrollen und herausfinden, warum es immer etwas mehr als 3 ist."],wa:["Zufall und Wahrscheinlichkeit","Würfle tausendmal in Sekunden und sieh, wie sich die Häufigkeit einpendelt."],gs:["Gleichungssysteme grafisch","Zwei Geraden, ein Schnittpunkt: die Lösung zum Anschauen."],
+qe:["Quadratische Ergänzung","Mit Kacheln zum Quadrat ergänzen und die Scheitelpunktform finden."],qf:["Quadratische Funktionen","a, h und k verändern und sehen, wie die Parabel reagiert."],tr:["Trigonometrie am Einheitskreis","Vom Kreis zur Sinuskurve: Winkel drehen, Kurve entsteht."],ex:["Exponentielles Wachstum","Zinsen, Bakterien, Abkühlung: Wachstumsfaktor und Halbwertszeit."],re:["Lineare Regression","Ausgleichsgerade finden und verstehen, was r aussagt."],ab:["Ableitung","Die Sekante wird zur Tangente: Steigung in einem Punkt."],in:["Integral als Fläche","Rechtecke unter der Kurve werden immer feiner."],nv:["Normalverteilung","μ und σ verändern und Wahrscheinlichkeiten als Fläche sehen."],vo:["Voronoi-Diagramme","Welcher Ort ist am nächsten? Zellen und Grenzen konstruieren."]}},
+en:{kicker:"Grades 7–12 · IB Math AI SL/HL",title:"Pi mal <span>Lorenz</span>",lede:"Maths to discover: slide, turn and try things out. See why maths works before you learn the formula. Every topic comes with a worked example and practice, in German and English.",
+j1:"Grades 7–9",j2:"Grades 10–12 · IB",h79:"Grades 7–9",s79:"In the exercise book: explore with sliders, squares and gradient triangles.",h1012:"Grades 10–12",s1012:"In the textbook: models, functions, statistics and calculus, with IB exam questions in mind.",
+t1h:"For teachers",t1p:"Every page is free to use, with no sign-in and no data stored. Just share the link to a topic.",t2h:"With homework in Teams",t2p:"Each topic has 10 questions as a Microsoft Forms quiz to import: marked automatically, results stay at your school.",t3h:"Montessori colours",t3p:"Red, blue and black like the binomial cube: what students held in their hands, they find again on screen.",foot:"Content free under CC BY-SA 4.0 · Pi mal Lorenz",
+go:"Explore →",soon:"Coming soon",ar:{algebra:"Number and algebra",funktionen:"Functions",geometrie:"Geometry and trigonometry",statistik:"Statistics and probability",analysis:"Calculus"},t4h:"Build your own topics",t4p:"The style guide shows every building block and the colour code. New topics follow the instructions in CLAUDE.md in the repository.",t4l:"Open the style guide",
+t:{lf:["Linear functions","What do m and c mean? Move the gradient triangle, shift the line."],py:["Pythagorean theorem","Count the squares on each side and watch the rearrangement proof."],pr:["Direct and inverse proportion","If one doubles, what happens to the other?"],wi:["Angles and parallel lines","Cut two parallels and watch which angles stay equal."],kr:["Circles and π","Unroll the circumference and find out why it's always a bit more than 3."],wa:["Chance and probability","Roll a die a thousand times in seconds and watch the frequency settle."],gs:["Simultaneous equations by graph","Two lines, one intersection: a solution you can see."],
+qe:["Completing the square","Complete the square with tiles and find vertex form."],qf:["Quadratic functions","Change a, h and k and watch the parabola respond."],tr:["Trigonometry on the unit circle","From circle to sine curve: turn the angle, the curve appears."],ex:["Exponential growth","Interest, bacteria, cooling: growth factor and half-life."],re:["Linear regression","Find the line of best fit and understand what r tells you."],ab:["Differentiation","The secant becomes a tangent: the gradient at a point."],in:["Integration as area","Rectangles under the curve get finer and finer."],nv:["Normal distribution","Change μ and σ and see probabilities as area."],vo:["Voronoi diagrams","Which site is nearest? Build the cells and their edges."]}}};
+const G79=["lf","py","pr","wi","kr","wa","gs"],G1012=["qe","qf","tr","ex","re","ab","in","nv","vo"];
+const $=id=>document.getElementById(id);
+let lang="de";try{const s=localStorage.getItem("me-lang");if(s==="de"||s==="en")lang=s}catch(e){}
+const card=(k,lv)=>{const t=T[lang],u=URL[k],tt=t.t[k];
+ const inner=`<svg viewBox="0 0 240 112" aria-hidden="true">${S[k]}</svg><span class="ar">${t.ar[AR[k]]}</span><h3>${tt[0]}${lv?`<span class="lvl">${lv}</span>`:""}</h3><p>${tt[1]}</p><span class="go">${u?t.go:t.soon}</span>`;
+ return u?`<a class="c" data-area="${AR[k]}" href="${u}">${inner}</a>`:`<div class="c soon" data-area="${AR[k]}">${inner}</div>`};
+function render(){
+ const t=T[lang];document.documentElement.lang=lang;document.title="Pi mal Lorenz";
+ document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(el.dataset.t==="title")el.innerHTML=v;else el.textContent=v});
+ $("c79").innerHTML=G79.map(k=>card(k)).join("");$("c1012").innerHTML=G1012.map(k=>card(k)).join("");
+ $("l-de").setAttribute("aria-pressed",lang==="de");$("l-en").setAttribute("aria-pressed",lang==="en");
+}
+const set=l=>{lang=l;try{localStorage.setItem("me-lang",l)}catch(e){}render()};
+$("l-de").onclick=()=>set("de");$("l-en").onclick=()=>set("en");
+render();
+}
+</script>
+</body></html>
