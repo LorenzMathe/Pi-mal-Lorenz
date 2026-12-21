@@ -3,12 +3,12 @@
 window.ME = (() => {
   const COMMON = {
     de: { home: "Pi mal Lorenz", next: "Nächster Schritt", reset: "Von vorn", all: "Alle zeigen", check: "Prüfen",
-      kkOpen: "Kontrollkarte", kkTitle: "Kontrollkarte", kkHint: "Vergleiche Schritt für Schritt mit deinem Weg.",
+      kkOpen: "Kontrollkarte", kkTitle: "Kontrollkarte", kkAll: "Kontrollkarten", kkHint: "Vergleiche Schritt für Schritt mit deinem Weg.",
       l1: "Einstieg", l2: "Vertiefung", l3: "Prüfungsniveau", print: "Arbeitsblatt drucken",
       before: "Das brauchst du vorher", after: "So geht es weiter", soon: "bald",
       empty: "Bitte alle Felder ausfüllen.", ok: "Richtig!", gdc: "Mit dem GDC kontrollieren" },
     en: { home: "Pi mal Lorenz", next: "Next step", reset: "Start over", all: "Show all", check: "Check",
-      kkOpen: "Control card", kkTitle: "Control card", kkHint: "Compare step by step with your own working.",
+      kkOpen: "Control card", kkTitle: "Control card", kkAll: "Control cards", kkHint: "Compare step by step with your own working.",
       l1: "Starter", l2: "Practice", l3: "Exam level", print: "Print worksheet",
       before: "What you need first", after: "Where this leads", soon: "soon",
       empty: "Please fill in every box.", ok: "Correct!", gdc: "Check with your GDC" }
@@ -85,6 +85,26 @@ window.ME = (() => {
     btn.addEventListener("click", () => { const k = document.getElementById(btn.dataset.kk); k.hidden = !k.hidden; btn.setAttribute("aria-expanded", !k.hidden); if (!k.hidden) k.querySelector("h3").focus(); });
   }
 
+  /* Drucken: Kontrollkarten wandern für den Druck in einen Anhang am Ende (eigene Seite), danach zurück an ihren Platz. */
+  let moved = [], app = null;
+  function beforePrint() {
+    const kks = [...document.querySelectorAll(".kk")]; if (!kks.length || app) return;
+    app = document.createElement("section"); app.className = "kk-app print-only";
+    const h = document.createElement("h2"); h.textContent = t("kkAll"); app.append(h);
+    kks.forEach(k => {
+      moved.push([k, k.parentNode, k.nextSibling]);
+      const lv = k.closest(".panel")?.querySelector(".print-only");
+      if (lv) { const h3 = document.createElement("h3"); h3.textContent = lv.textContent; app.append(h3); }
+      app.append(k);
+    });
+    const foot = document.querySelector(".foot");
+    foot ? foot.before(app) : (document.querySelector("main") || document.body).append(app);
+  }
+  function afterPrint() {
+    moved.forEach(([k, parent, next]) => parent.insertBefore(k, next));
+    moved = []; if (app) { app.remove(); app = null; }
+  }
+
   function init() {
     document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
     document.querySelectorAll("[data-reveal]").forEach(reveal);
@@ -93,6 +113,8 @@ window.ME = (() => {
     document.querySelectorAll("[data-kk]").forEach(kk);
     document.querySelectorAll(".kk h3").forEach(h => h.tabIndex = -1);
     document.querySelectorAll("[data-print]").forEach(b => b.addEventListener("click", () => { try { window.print(); } catch (e) {} }));
+    addEventListener("beforeprint", beforePrint);
+    addEventListener("afterprint", afterPrint);
     apply();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else setTimeout(init);
