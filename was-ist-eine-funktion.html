@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="de" data-style="heft" data-area="funktionen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Was ist eine Funktion? · Pi mal Lorenz</title>
+<meta name="claude:search" content="Interactive bilingual (German/English) first introduction to functions for grade 8. Students feed numbers into a function machine and guess its secret rule, watch vessels fill with water while a height–time graph appears, and sort everyday assignments into functions and non-functions with a vertical line test. Includes a phone tariff example in four representations, practice in three levels with control cards and links to related topics.">
+<meta name="description" content="Der erste Schritt zu Funktionen: Funktionsmaschine, Gefäße füllen, Funktion oder nicht, mit Übungen in drei Niveaus. What is a function? To explore, in German and English.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pi mal Lorenz">
+<meta property="og:title" content="Was ist eine Funktion? · Pi mal Lorenz">
+<meta property="og:description" content="Der erste Schritt zu Funktionen: Funktionsmaschine, Gefäße füllen, Funktion oder nicht, mit Übungen in drei Niveaus. What is a function? To explore, in German and English.">
+<meta property="og:url" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/was-ist-eine-funktion.html">
+<meta property="og:image" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pi mal Lorenz: Mathe zum Entdecken">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+.station{padding-top:14px}
+.mach{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:820px){.mach{grid-template-columns:minmax(0,1fr)}}
+#mSvg{width:100%;height:auto;display:block}
+#mSvg text{font:700 26px var(--fm);text-anchor:middle;dominant-baseline:central}
+.ball{transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .3s}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font:400 20px var(--fm)}
+.tbl td,.tbl th{padding:4px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.tbl th{font:700 15px var(--fb);color:var(--mute)}
+.tbl tr.dup td{background:var(--soft)}
+.note{font-weight:700;min-height:1.5em;margin:8px 0 0}
+.ans input.w{width:5em}
+#fSvg,#gSvg,#vSvg{width:100%;height:auto;display:block}
+#fSvg text,#gSvg text,#vSvg text{font:600 13px var(--fb);fill:var(--mute)}
+#gSvg text.lab,#vSvg text.lab{font:700 16px var(--fm)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:6px}
+.card{border:var(--bw) solid var(--pen);border-radius:var(--r);padding:12px 14px;background:var(--paper)}
+.card p{margin:0 0 8px;font-size:18px}
+.card .seg button{font-size:16px}
+.card .why{margin:8px 0 0;font-size:15px}
+.card.ok{border-color:var(--green)}
+.mini{display:block;margin-top:6px}
+@media print{#s1,#s2,#s3{display:none!important}}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span data-t="home">Pi mal Lorenz</span></a> › <span data-t="areaN">Funktionen</span></nav>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="label">
+   <p class="kicker" data-t="kicker">Schulstufe 8</p>
+   <h1 data-t="h1">Was ist eine Funktion?</h1>
+   <p class="lede" data-t="lede"></p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <section class="sec noprint" aria-labelledby="h-ent">
+   <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
+   <div class="seg noprint" role="tablist" aria-label="Station">
+    <button role="tab" aria-controls="s1" aria-selected="true" data-t="st1">1. Die Funktionsmaschine</button>
+    <button role="tab" aria-controls="s2" data-t="st2">2. Gefäße füllen</button>
+    <button role="tab" aria-controls="s3" data-t="st3">3. Funktion oder nicht?</button>
+   </div>
+
+   <div class="station panel noprint" id="s1" role="tabpanel">
+    <p class="sub" data-t="s1sub"></p>
+    <div class="seg" id="mPick" style="margin-bottom:12px"></div>
+    <div class="mach">
+     <div>
+      <div class="fig"><svg id="mSvg" viewBox="0 0 460 250" role="img" aria-labelledby="mD"><desc id="mD"></desc></svg></div>
+      <form id="mForm" class="ans" style="margin-top:12px">
+       <span class="m cr">x =</span><input id="mIn" class="w" inputmode="decimal" aria-label="x" autocomplete="off">
+       <button class="btn" data-t="drop">Einwerfen</button>
+      </form>
+      <p class="note" id="mNote" aria-live="polite"></p>
+     </div>
+     <div>
+      <h3 data-t="tblH">Wertetabelle</h3>
+      <div class="tbl"><table><thead><tr><th class="cr">x</th><th class="cb">y</th></tr></thead><tbody id="mTbl"></tbody></table></div>
+      <h3 style="margin-top:16px" data-t="predH">Kannst du vorhersagen?</h3>
+      <form id="pForm" class="ans"><span id="pQ" class="m"></span><input id="pIn" class="w" inputmode="decimal" aria-label="y" autocomplete="off"><button class="btn alt" data-t="check">Prüfen</button></form>
+      <p class="note" id="pNote" aria-live="polite"></p>
+      <div class="row"><button class="btn alt" id="reveal" data-t="reveal">Regel zeigen</button></div>
+      <p class="formula" id="rule" hidden></p>
+     </div>
+    </div>
+   </div>
+
+   <div class="station panel noprint" id="s2" role="tabpanel" hidden>
+    <p class="sub" data-t="s2sub"></p>
+    <div class="seg" id="vPick" style="margin-bottom:12px"></div>
+    <div class="grid2">
+     <div class="fig"><svg id="vSvg" viewBox="0 0 300 300" role="img" aria-labelledby="vD"><desc id="vD"></desc></svg></div>
+     <div class="fig"><svg id="gSvg" viewBox="0 0 320 300" role="img" aria-labelledby="gD"><desc id="gD"></desc></svg></div>
+    </div>
+    <div class="ctrls" style="margin-top:12px">
+     <label for="tR"><span data-t="time">Zeit</span><output id="tO"></output><input id="tR" type="range" min="0" max="100" value="0"></label>
+    </div>
+    <div class="row" style="margin-top:0"><button class="btn" id="play" data-t="play">Füllen</button><button class="btn alt" id="empty" data-t="empty">Ausleeren</button></div>
+    <div class="merk"><b data-t="merkH">Merke</b><span data-th="s2merk"></span></div>
+    <h3 style="margin-top:18px" data-t="qH">Welches Gefäß passt?</h3>
+    <div class="grid2">
+     <div class="fig" style="max-width:340px"><svg id="fSvg" viewBox="0 0 320 240" role="img" aria-label="Graph"></svg></div>
+     <div><div class="seg" id="qPick"></div><p class="note" id="qNote" aria-live="polite"></p><div class="row"><button class="btn alt" id="qNew" data-t="qNew">Neuer Graph</button></div></div>
+    </div>
+   </div>
+
+   <div class="station panel noprint" id="s3" role="tabpanel" hidden>
+    <p class="sub" data-t="s3sub"></p>
+    <div class="cards" id="cards"></div>
+    <h3 style="margin-top:22px" data-t="vlH">Der Senkrechte-Linien-Test</h3>
+    <p class="sub" data-t="vlSub"></p>
+    <div class="seg" id="cPick" style="margin-bottom:10px"></div>
+    <div class="grid2">
+     <div class="fig"><svg id="lSvg" viewBox="0 0 360 300" role="img" aria-label="Graph"></svg></div>
+     <div>
+      <div class="ctrls"><label for="lR"><span class="cr">x</span><output id="lO" class="cr"></output><input id="lR" type="range" min="-4" max="4" step="0.1" value="1"></label></div>
+      <p class="note" id="lNote" aria-live="polite"></p>
+     </div>
+    </div>
+   </div>
+
+   <div class="merk"><b data-t="merkH">Merke</b><span data-th="merk"></span></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bsp">
+   <h2 id="h-bsp" data-t="hBsp">Beispiel</h2>
+   <p class="sub" data-t="bspSub"></p>
+   <div data-reveal>
+    <ol class="steps" data-steps="bsp"></ol>
+    <div class="row noprint"><button class="btn" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-reset data-t="reset">Von vorn</button></div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-ueb">
+   <h2 id="h-ueb" data-t="hUeb">Üben</h2>
+   <div class="seg" role="tablist" aria-label="Niveau">
+    <button role="tab" aria-controls="p1" aria-selected="true"><span aria-hidden="true">● </span><span data-t="l1">Einstieg</span></button>
+    <button role="tab" aria-controls="p2"><span aria-hidden="true">●● </span><span data-t="l2">Vertiefung</span></button>
+    <button role="tab" aria-controls="p3"><span aria-hidden="true">●●● </span><span data-t="l3">Prüfungsniveau</span></button>
+   </div>
+
+   <div class="panel" id="p1" role="tabpanel">
+    <h3 class="print-only" data-t="l1">Einstieg</h3>
+    <p class="task" data-th="t1"></p>
+    <form data-check>
+     <div class="ans"><span class="m">x = 0 → y =</span><input data-ans="-2" inputmode="decimal" aria-label="0" data-hint="hint1"><span class="m">x = 1 → y =</span><input data-ans="1" inputmode="decimal" aria-label="1" data-hint="hint1"></div>
+     <div class="ans"><span class="m">x = 2 → y =</span><input data-ans="4" inputmode="decimal" aria-label="2" data-hint="hint1"><span class="m">x = 4 → y =</span><input data-ans="10" inputmode="decimal" aria-label="4" data-hint="hint1"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk1" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk1" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk1"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p2" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l2">Vertiefung</h3>
+    <p class="task" data-th="t2"></p>
+    <div class="tbl"><table><tr><th class="cr">x</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th class="cb">y</th><td>5</td><td>7</td><td>9</td><td>11</td></tr></table></div>
+    <form data-check>
+     <div class="ans"><span class="m">y =</span><input data-ans="2" inputmode="decimal" aria-label="m" data-hint="h2a"><span class="m">· x +</span><input data-ans="3" inputmode="decimal" aria-label="c" data-hint="h2b"></div>
+     <div class="ans"><span class="m">x = 10 → y =</span><input data-ans="23" inputmode="decimal" aria-label="10" data-hint="h2c"></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk2" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk2" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk2"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p3" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l3">Prüfungsniveau</h3>
+    <p class="task" data-th="t3"></p>
+    <form data-check>
+     <div class="ans"><span>(a)</span><input data-ans="12.5" inputmode="decimal" aria-label="cm" data-hint="h3a"><span class="m">cm</span><span class="marks">[1]</span></div>
+     <div class="ans"><span>(b)</span><span class="m">y =</span><input data-ans="20" inputmode="decimal" aria-label="start" data-hint="h3b"><span class="m">−</span><input data-ans="2.5" inputmode="decimal" aria-label="rate" data-hint="h3c"><span class="m">· x</span><span class="marks">[2]</span></div>
+     <div class="ans"><span>(c)</span><input data-ans="8" inputmode="decimal" aria-label="h" data-hint="h3d"><span class="m">h</span><span class="marks">[2]</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk3" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk3" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk3"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-br">
+   <h2 id="h-br" data-t="hBr">Brücken</h2>
+   <div class="bridges">
+    <div class="bridge"><h3 data-t="before">Das brauchst du vorher</h3><ul data-bridges="brV"></ul></div>
+    <div class="bridge"><h3 data-t="after">So geht es weiter</h3><ul data-bridges="brN"></ul></div>
+   </div>
+  </section>
+
+  <div class="row noprint" style="margin-top:32px"><button class="btn alt" data-print data-t="print">Arbeitsblatt drucken</button></div>
+  <p class="foot" data-t="foot">Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0</p>
+ </div>
+</main>
+
+<script>
+window.PAGE={
+de:{title:"Was ist eine Funktion? · Pi mal Lorenz",areaN:"Funktionen",kicker:"Schulstufe 8",h1:"Was ist eine Funktion?",
+lede:"Eine Maschine, die aus jeder Zahl genau eine neue macht. Wirf Zahlen hinein, füll Gefäße mit Wasser und finde heraus, wann etwas eine Funktion ist.",
+hEnt:"Entdecken",st1:"1. Die Funktionsmaschine",st2:"2. Gefäße füllen",st3:"3. Funktion oder nicht?",
+s1sub:"Jede Maschine hat eine geheime Regel. Wirf Zahlen ein und beobachte, was herauskommt. Probier auch dieselbe Zahl zweimal.",
+mach:"Maschine",drop:"Einwerfen",tblH:"Wertetabelle",predH:"Kannst du vorhersagen?",reveal:"Regel zeigen",
+needX:"Gib zuerst eine Zahl ein.",
+same:"Gleiche Eingabe, gleiche Ausgabe. So muss es bei einer Funktion sein.",
+diff:"Gleiche Eingabe, aber eine andere Ausgabe! Diese Maschine ist keine Funktion.",
+pQ:x=>`x = ${x} → y =`,pOk:"Richtig vorhergesagt! Du hast die Regel durchschaut.",pNo:"Noch nicht. Schau in die Tabelle: Was passiert mit x?",pDice:"Hier kann man nichts sicher vorhersagen: Die Würfelmaschine ist keine Funktion.",
+mDesc:"Funktionsmaschine mit Eingang oben und Ausgang unten",
+rules:["y = 2 · x + 1","y = x · x","y = 10 − x","y = x + Würfelzahl"],names:["A","B","C","Würfel"],
+s2sub:"Wasser fließt gleichmäßig in das Gefäß. Rechts entsteht der Graph: Füllhöhe abhängig von der Zeit. Zu jedem Zeitpunkt gibt es genau eine Höhe.",
+vessels:["Zylinder","Trichter","Kegel","Kolben"],time:"Zeit",play:"Füllen",pause:"Anhalten",empty:"Ausleeren",ax:["Zeit","Füllhöhe"],
+merkH:"Merke",s2merk:"Wo das Gefäß <span class=mark>schmal</span> ist, steigt das Wasser schnell und der Graph wird steil. Wo es breit ist, steigt es langsam und der Graph wird flach.",
+qH:"Welches Gefäß passt?",qNew:"Neuer Graph",qOk:"Richtig!",qNo:"Noch nicht. Wo ist der Graph steil, wo flach? Dort ist das Gefäß schmal bzw. breit.",
+vDesc:v=>`Gefäß: ${v}`,gDesc:"Graph Füllhöhe über Zeit",
+s3sub:"Bei einer Funktion gehört zu jedem Ausgangswert genau ein Wert. Entscheide bei jeder Karte.",
+fn:"Funktion",nfn:"keine Funktion",
+cards:[["Schüler*in → Geburtsdatum",1,"Jede Person hat genau ein Geburtsdatum."],["Geburtsdatum → Schüler*in",0,"An einem Tag können mehrere Kinder Geburtstag haben, oder keines."],["Zahl → ihr Quadrat",1,"Jede Zahl hat genau ein Quadrat, z. B. 3 → 9."],["Quadratzahl → Zahl, die quadriert sie ergibt",0,"9 gehört zu 3 und zu −3: zwei Werte."],["Uhrzeit → Temperatur in Wien heute",1,"Zu jeder Uhrzeit gibt es genau eine Temperatur."],["Person → ihre Geschwister",0,"Manche haben mehrere Geschwister, manche keine."]],
+cardOk:"Richtig.",cardNo:"Schau noch einmal.",
+vlH:"Der Senkrechte-Linien-Test",vlSub:"Schieb die senkrechte Linie über den Graphen. Trifft sie ihn irgendwo mehr als einmal, ist es keine Funktion.",
+curves:["Gerade","Parabel","Kreis","liegende Parabel"],
+vl:n=>n===0?"Die Linie trifft den Graphen hier nicht. Schieb weiter.":n===1?"1 Schnittpunkt: zu diesem x gehört genau ein y. ✓":`${n} Schnittpunkte: zu diesem x gehören ${n} y-Werte. Keine Funktion!`,
+merk:"Eine <b>Funktion</b> ordnet jedem <span class=cr>x</span> (Eingabe) <span class=mark>genau ein</span> <span class=cb>y</span> (Ausgabe) zu. Man kann sie in Worten, als Tabelle, als Graph oder als Gleichung zeigen.",
+hBsp:"Beispiel",bspSub:"Ein Handytarif in vier Darstellungen",
+bsp:[["Worte","Ein Tarif kostet 5 € im Monat und 0,10 € pro SMS."],["Was ist x, was ist y?","<span class=cr>x</span> = Anzahl der SMS, <span class=cb>y</span> = Kosten in €"],["Tabelle","<span class=cr>0 → 5</span> · <span class=cr>10 → 6</span> · <span class=cr>20 → 7</span> · <span class=cr>50 → 10</span>"],["Gleichung: 0,10 € mal die Anzahl, plus 5 €","<span class=cb>y</span> = 0,1 · <span class=cr>x</span> + 5"],["Graph: die Punkte aus der Tabelle liegen auf einer Geraden","<svg class=mini viewBox='0 0 240 120' width=240 height=120 aria-hidden=true><line x1=20 y1=105 x2=230 y2=105 style='stroke:var(--ink)'/><line x1=20 y1=105 x2=20 y2=8 style='stroke:var(--ink)'/><line x1=20 y1=80 x2=230 y2=38 style='stroke:var(--pen);stroke-width:3'/><g style='fill:var(--blue)'><circle cx=20 cy=80 r=4.5 /><circle cx=60 cy=72 r=4.5 /><circle cx=100 cy=64 r=4.5 /><circle cx=220 cy=40 r=4.5 /></g></svg>"],["Probe: 30 SMS","0,1 · 30 + 5 = <span class=cg>8 € ✓</span>"]],
+hUeb:"Üben",
+t1:"Die Regel lautet: <b>mal 3, dann minus 2</b>. Fülle die Wertetabelle aus.",hint1:"Rechne x · 3 und zieh dann 2 ab.",
+kk1:[["x = 0","0 · 3 − 2 = <span class=cb>−2</span>"],["x = 1","1 · 3 − 2 = <span class=cb>1</span>"],["x = 2","2 · 3 − 2 = <span class=cb>4</span>"],["x = 4","4 · 3 − 2 = <span class=cb>10</span>"]],
+t2:"Finde die Regel zur Tabelle und sag den Wert für x = 10 vorher.",h2a:"Wenn x um 1 wächst, wie viel wächst y?",h2b:"Setz x = 1 ein: 2 · 1 + ? = 5.",h2c:"Setz x = 10 in deine Regel ein.",
+kk2:[["y wächst pro Schritt um 2","also <span class=ck>2 · x</span>"],["bei x = 1: 2 · 1 = 2, es fehlen 3","<span class=cb>y</span> = 2 · <span class=cr>x</span> + 3"],["x = 10 einsetzen","2 · 10 + 3 = <span class=cg>23</span>"]],
+t3:"Eine Kerze ist 20 cm hoch. Jede Stunde wird sie 2,5 cm kürzer.<br>(a) Wie hoch ist sie nach 3 Stunden?<br>(b) Stelle die Höhe y (in cm) nach x Stunden als Gleichung dar.<br>(c) Nach wie vielen Stunden ist sie abgebrannt?",
+h3a:"20 − 3 · 2,5",h3b:"Am Anfang (x = 0) ist die Kerze so hoch.",h3c:"So viel wird sie pro Stunde kürzer.",h3d:"Abgebrannt heißt y = 0: 20 − 2,5x = 0.",
+kk3:[["(a) 3 Stunden <span class=mk>[1]</span>","20 − 3 · 2,5 = <span class=cg>12,5 cm</span>"],["(b) Startwert und Abnahme pro Stunde <span class=mk>[2]</span>","<span class=cb>y</span> = 20 − 2,5 · <span class=cr>x</span>"],["(c) y = 0 setzen <span class=mk>[1]</span>","20 − 2,5x = 0"],["lösen <span class=mk>[1]</span>","2,5x = 20 → x = <span class=cg>8 h</span>"]],
+hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
+brV:[["Koordinatensystem","","funktionen"],["Direkte Proportionalität","","algebra"]],
+brN:[["Lineare Funktionen","lineare-funktionen.html","funktionen"],["Gleichungssysteme grafisch","","algebra"]]},
+en:{title:"What is a function? · Pi mal Lorenz",areaN:"Functions",kicker:"Grade 8",h1:"What is a function?",
+lede:"A machine that turns every number into exactly one new number. Feed it numbers, fill vessels with water and find out when something is a function.",
+hEnt:"Explore",st1:"1. The function machine",st2:"2. Filling vessels",st3:"3. Function or not?",
+s1sub:"Each machine has a secret rule. Feed in numbers and watch what comes out. Try the same number twice, too.",
+mach:"Machine",drop:"Feed in",tblH:"Table of values",predH:"Can you predict?",reveal:"Show the rule",
+needX:"Enter a number first.",
+same:"Same input, same output. That is how a function has to behave.",
+diff:"Same input, but a different output! This machine is not a function.",
+pQ:x=>`x = ${x} → y =`,pOk:"Correct prediction! You've cracked the rule.",pNo:"Not yet. Look at the table: what happens to x?",pDice:"You can't predict anything for sure here: the dice machine is not a function.",
+mDesc:"Function machine with input at the top and output at the bottom",
+rules:["y = 2 · x + 1","y = x · x","y = 10 − x","y = x + dice roll"],names:["A","B","C","Dice"],
+s2sub:"Water flows into the vessel at a steady rate. On the right the graph appears: water height against time. At each moment there is exactly one height.",
+vessels:["Cylinder","Funnel","Cone","Flask"],time:"Time",play:"Fill",pause:"Pause",empty:"Empty",ax:["Time","Height"],
+merkH:"Remember",s2merk:"Where the vessel is <span class=mark>narrow</span>, the water rises fast and the graph is steep. Where it is wide, it rises slowly and the graph is flat.",
+qH:"Which vessel fits?",qNew:"New graph",qOk:"Correct!",qNo:"Not yet. Where is the graph steep, where is it flat? That's where the vessel is narrow or wide.",
+vDesc:v=>`Vessel: ${v}`,gDesc:"Graph of height against time",
+s3sub:"In a function, every starting value belongs to exactly one value. Decide for each card.",
+fn:"Function",nfn:"Not a function",
+cards:[["Student → date of birth",1,"Every person has exactly one date of birth."],["Date of birth → student",0,"Several children can share a birthday, or none."],["Number → its square",1,"Every number has exactly one square, e.g. 3 → 9."],["Square number → number that squares to it",0,"9 belongs to 3 and to −3: two values."],["Time of day → temperature in Vienna today",1,"At each time there is exactly one temperature."],["Person → their siblings",0,"Some have several siblings, some have none."]],
+cardOk:"Correct.",cardNo:"Look again.",
+vlH:"The vertical line test",vlSub:"Slide the vertical line across the graph. If it ever meets the graph more than once, it is not a function.",
+curves:["Line","Parabola","Circle","Sideways parabola"],
+vl:n=>n===0?"The line doesn't meet the graph here. Keep sliding.":n===1?"1 intersection: this x has exactly one y. ✓":`${n} intersections: this x has ${n} y-values. Not a function!`,
+merk:"A <b>function</b> assigns to every <span class=cr>x</span> (input) <span class=mark>exactly one</span> <span class=cb>y</span> (output). You can show it in words, as a table, as a graph or as an equation.",
+hBsp:"Worked example",bspSub:"A phone plan in four representations",
+bsp:[["Words","A plan costs €5 a month plus €0.10 per text message."],["What is x, what is y?","<span class=cr>x</span> = number of texts, <span class=cb>y</span> = cost in €"],["Table","<span class=cr>0 → 5</span> · <span class=cr>10 → 6</span> · <span class=cr>20 → 7</span> · <span class=cr>50 → 10</span>"],["Equation: €0.10 times the number, plus €5","<span class=cb>y</span> = 0.1 · <span class=cr>x</span> + 5"],["Graph: the points from the table lie on a straight line","<svg class=mini viewBox='0 0 240 120' width=240 height=120 aria-hidden=true><line x1=20 y1=105 x2=230 y2=105 style='stroke:var(--ink)'/><line x1=20 y1=105 x2=20 y2=8 style='stroke:var(--ink)'/><line x1=20 y1=80 x2=230 y2=38 style='stroke:var(--pen);stroke-width:3'/><g style='fill:var(--blue)'><circle cx=20 cy=80 r=4.5 /><circle cx=60 cy=72 r=4.5 /><circle cx=100 cy=64 r=4.5 /><circle cx=220 cy=40 r=4.5 /></g></svg>"],["Check: 30 texts","0.1 · 30 + 5 = <span class=cg>€8 ✓</span>"]],
+hUeb:"Practice",
+t1:"The rule is: <b>times 3, then minus 2</b>. Complete the table of values.",hint1:"Work out x · 3, then subtract 2.",
+kk1:[["x = 0","0 · 3 − 2 = <span class=cb>−2</span>"],["x = 1","1 · 3 − 2 = <span class=cb>1</span>"],["x = 2","2 · 3 − 2 = <span class=cb>4</span>"],["x = 4","4 · 3 − 2 = <span class=cb>10</span>"]],
+t2:"Find the rule for the table and predict the value for x = 10.",h2a:"When x goes up by 1, how much does y go up?",h2b:"Put in x = 1: 2 · 1 + ? = 5.",h2c:"Put x = 10 into your rule.",
+kk2:[["y goes up by 2 each step","so <span class=ck>2 · x</span>"],["at x = 1: 2 · 1 = 2, 3 is missing","<span class=cb>y</span> = 2 · <span class=cr>x</span> + 3"],["put in x = 10","2 · 10 + 3 = <span class=cg>23</span>"]],
+t3:"A candle is 20 cm tall. Every hour it gets 2.5 cm shorter.<br>(a) How tall is it after 3 hours?<br>(b) Write the height y (in cm) after x hours as an equation.<br>(c) After how many hours has it burnt down?",
+h3a:"20 − 3 · 2.5",h3b:"At the start (x = 0) the candle is this tall.",h3c:"This is how much shorter it gets each hour.",h3d:"Burnt down means y = 0: 20 − 2.5x = 0.",
+kk3:[["(a) 3 hours <span class=mk>[1]</span>","20 − 3 · 2.5 = <span class=cg>12.5 cm</span>"],["(b) start value and loss per hour <span class=mk>[2]</span>","<span class=cb>y</span> = 20 − 2.5 · <span class=cr>x</span>"],["(c) set y = 0 <span class=mk>[1]</span>","20 − 2.5x = 0"],["solve <span class=mk>[1]</span>","2.5x = 20 → x = <span class=cg>8 h</span>"]],
+hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
+brV:[["Coordinate plane","","funktionen"],["Direct proportion","","algebra"]],
+brN:[["Linear functions","lineare-funktionen.html","funktionen"],["Simultaneous equations by graph","","algebra"]]}};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),P=()=>window.PAGE[ME.lang],nf=v=>ME.nf(v);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Station 1: Funktionsmaschine ---------- */
+const RULES=[x=>2*x+1,x=>x*x,x=>10-x,x=>x+1+Math.floor(Math.random()*6)];
+let mi=0,rows=[],predX=7,shown=false,last=null;
+function mPick(){$("mPick").innerHTML=P().names.map((n,i)=>`<button aria-pressed="${i===mi}" data-i="${i}">${P().mach} ${n}</button>`).join("")}
+function mDraw(){
+ const inV=last?nf(last[0]):"?",outV=last?nf(last[1]):"?";
+ $("mSvg").innerHTML=`<desc id="mD">${P().mDesc}</desc>
+ <path d="M150,10 L310,10 L270,60 L190,60 Z" style="fill:var(--paper);stroke:var(--pen);stroke-width:3"/>
+ <rect x="110" y="60" width="240" height="120" rx="10" style="fill:var(--area);stroke:var(--pen);stroke-width:3"/>
+ <circle cx="132" cy="80" r="7" style="fill:var(--hl)"/><circle cx="152" cy="80" r="7" style="fill:var(--paper)"/>
+ <text x="230" y="110" style="fill:#fff;font-size:30px">${P().mach} ${P().names[mi]}</text>
+ <text x="230" y="152" style="fill:#fff;font-size:20px">${shown?P().rules[mi]:"? ? ?"}</text>
+ <path d="M200,180 L260,180 L250,215 L210,215 Z" style="fill:var(--paper);stroke:var(--pen);stroke-width:3"/>
+ <g class="ball" id="bIn"><circle cx="60" cy="40" r="28" style="fill:var(--red)"/><text x="60" y="41" style="fill:#fff;font-size:${inV.length>3?18:24}px">${inV}</text></g>
+ <g class="ball" id="bOut"><circle cx="390" cy="220" r="28" style="fill:var(--blue)"/><text x="390" y="221" style="fill:#fff;font-size:${outV.length>3?18:24}px">${outV}</text></g>
+ <text x="60" y="92" style="fill:var(--red);font-size:18px">x</text><text x="390" y="172" style="fill:var(--blue);font-size:18px">y</text>`;
+}
+function mTable(){
+ $("mTbl").innerHTML=rows.map(r=>`<tr class="${r[2]?"dup":""}"><td class="cr">${nf(r[0])}</td><td class="cb">${nf(r[1])}</td></tr>`).join("");
+ $("pQ").textContent=P().pQ(nf(predX));
+ $("rule").hidden=!shown;$("rule").textContent=P().rules[mi];
+}
+function feed(x){
+ const y=RULES[mi](x),prev=rows.find(r=>r[0]===x);
+ let note="";
+ if(prev) note=prev[1]===y?P().same:P().diff;
+ rows.push([x,y,!!prev]);if(rows.length>10)rows.shift();
+ last=[x,y];mDraw();
+ if(!reduce){const a=$("bIn"),b=$("bOut");a.style.transform="translate(0,0)";b.style.opacity=0;a.getBoundingClientRect();
+  a.style.transform="translate(170px,60px)";a.style.opacity=0;setTimeout(()=>{b.style.opacity=1;a.style.transition="none";a.style.transform="";a.style.opacity=1;a.getBoundingClientRect();a.style.transition=""},800)}
+ mTable();$("mNote").textContent=note;
+}
+$("mForm").addEventListener("submit",e=>{e.preventDefault();const x=ME.num($("mIn").value);if(isNaN(x)){$("mNote").textContent=P().needX;return}feed(x);$("mIn").select()});
+$("pForm").addEventListener("submit",e=>{e.preventDefault();const v=ME.num($("pIn").value);if(isNaN(v)){$("pNote").textContent=P().needX;return}
+ if(mi===3){$("pNote").textContent=P().pDice;return}
+ const ok=Math.abs(v-RULES[mi](predX))<1e-9;$("pNote").className="note "+(ok?"cg":"");$("pNote").textContent=ok?P().pOk:P().pNo;
+ if(ok){predX=[3,7,-2,12,5,-4,9][Math.floor(Math.random()*7)];$("pIn").value="";mTable()}});
+$("reveal").addEventListener("click",()=>{shown=!shown;mDraw();mTable()});
+$("mPick").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;mi=+b.dataset.i;rows=[];last=null;shown=false;$("mNote").textContent="";$("pNote").textContent="";mPick();mDraw();mTable()});
+
+/* ---------- Station 2: Gefäße ---------- */
+const PROF=[h=>.45,h=>.08+.42*h,h=>.5-.42*h,h=>h<.72?.12+.36*Math.sin(Math.PI*h/.72):.12];
+const N=200;
+const VOL=PROF.map(r=>{const v=[0];for(let i=1;i<=N;i++){const h=(i-.5)/N;v.push(v[i-1]+r(h)**2/N)}return v});
+const H=(k,t)=>{const v=VOL[k],tv=t*v[N];let i=0;while(i<N&&v[i+1]<tv)i++;const f=(tv-v[i])/((v[i+1]-v[i])||1);return Math.min(1,(i+f)/N)};
+let vi=0,t=0,timer=null;
+function vPick(){$("vPick").innerHTML=P().vessels.map((n,i)=>`<button aria-pressed="${i===vi}" data-i="${i}">${n}</button>`).join("")}
+function vessel(k,h,x0,y0,W,Hh){
+ const pts=[];for(let i=0;i<=40;i++){const hh=i/40;pts.push([hh,PROF[k](hh)])}
+ const X=(r,s)=>x0+W/2+s*r*W,Y=hh=>y0+Hh-hh*Hh;
+ const outline=pts.map(([hh,r])=>`${X(r,-1)},${Y(hh)}`).join(" ")+" "+pts.slice().reverse().map(([hh,r])=>`${X(r,1)},${Y(hh)}`).join(" ");
+ const wp=pts.filter(p=>p[0]<=h).concat([[h,PROF[k](h)]]);
+ const water=h>0?wp.map(([hh,r])=>`${X(r,-1)},${Y(hh)}`).join(" ")+" "+wp.slice().reverse().map(([hh,r])=>`${X(r,1)},${Y(hh)}`).join(" "):"";
+ return `<polygon points="${water}" style="fill:var(--blue);opacity:.75"/><polyline points="${pts.map(([hh,r])=>`${X(r,-1)},${Y(hh)}`).join(" ")}" style="fill:none;stroke:var(--pen);stroke-width:4"/><polyline points="${pts.map(([hh,r])=>`${X(r,1)},${Y(hh)}`).join(" ")}" style="fill:none;stroke:var(--pen);stroke-width:4"/><line x1="${X(PROF[k](0),-1)}" x2="${X(PROF[k](0),1)}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--pen);stroke-width:4"/>`;
+}
+function graphPath(k,t1,x0,y0,W,Hh){let d="";const n=Math.max(1,Math.round(t1*80));for(let i=0;i<=n;i++){const tt=t1*i/n;d+=(i?"L":"M")+(x0+tt*W).toFixed(1)+","+(y0+Hh-H(k,tt)*Hh).toFixed(1)}return d}
+function axes(x0,y0,W,Hh,lab){return `<line x1="${x0}" y1="${y0+Hh}" x2="${x0+W+8}" y2="${y0+Hh}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${x0}" y1="${y0+Hh}" x2="${x0}" y2="${y0-8}" style="stroke:var(--ink);stroke-width:1.5"/>`+(lab?`<text class="lab" x="${x0+W}" y="${y0+Hh+22}" text-anchor="end" style="fill:var(--red)">${P().ax[0]}</text><text class="lab" x="${x0+6}" y="${y0-12}" style="fill:var(--blue)">${P().ax[1]}</text>`:"")}
+function vDraw(){
+ const h=H(vi,t);
+ $("vSvg").innerHTML=`<desc id="vD">${P().vDesc(P().vessels[vi])}</desc>`+vessel(vi,h,30,20,240,250)+(h>0?`<line x1="20" x2="280" y1="${270-h*250}" y2="${270-h*250}" style="stroke:var(--blue);stroke-dasharray:4 4"/>`:"");
+ const x0=40,y0=30,W=260,Hh=230;
+ $("gSvg").innerHTML=`<desc id="gD">${P().gDesc}</desc>`+axes(x0,y0,W,Hh,1)+(t>0?`<path d="${graphPath(vi,t,x0,y0,W,Hh)}" style="fill:none;stroke:var(--pen);stroke-width:3.5"/><circle cx="${x0+t*W}" cy="${y0+Hh-h*Hh}" r="6" style="fill:var(--blue)"/>`:"");
+ $("tR").value=Math.round(t*100);$("tO").textContent=Math.round(t*100)+" %";
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent=P().play}
+$("play").addEventListener("click",()=>{if(timer){stop();return}if(t>=1)t=0;if(reduce){t=1;vDraw();return}
+ $("play").textContent=P().pause;timer=setInterval(()=>{t=Math.min(1,t+.01);vDraw();if(t>=1)stop()},50)});
+$("empty").addEventListener("click",()=>{stop();t=0;vDraw()});
+$("tR").addEventListener("input",e=>{stop();t=e.target.value/100;vDraw()});
+$("vPick").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;stop();vi=+b.dataset.i;t=0;vPick();vDraw()});
+let qi=1;
+function qDraw(){const x0=30,y0=20,W=270,Hh=190;$("fSvg").innerHTML=axes(x0,y0,W,Hh,0)+`<path d="${graphPath(qi,1,x0,y0,W,Hh)}" style="fill:none;stroke:var(--pen);stroke-width:3.5"/>`;
+ $("qPick").innerHTML=P().vessels.map((n,i)=>`<button data-i="${i}">${n}</button>`).join("");$("qNote").textContent=""}
+$("qPick").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const ok=+b.dataset.i===qi;$("qNote").className="note "+(ok?"cg":"");$("qNote").textContent=ok?P().qOk:P().qNo});
+$("qNew").addEventListener("click",()=>{let n;do{n=Math.floor(Math.random()*4)}while(n===qi);qi=n;qDraw()});
+
+/* ---------- Station 3: Funktion oder nicht ---------- */
+const answered={};
+function cards(){
+ $("cards").innerHTML=P().cards.map((c,i)=>{const a=answered[i];const ok=a!==undefined&&a===c[1];
+  return `<div class="card${ok?" ok":""}"><p>${c[0]}</p><div class="seg"><button data-c="${i}" data-v="1" aria-pressed="${a===1}">${P().fn}</button><button data-c="${i}" data-v="0" aria-pressed="${a===0}">${P().nfn}</button></div>${a===undefined?"":`<p class="why ${ok?"cg":""}">${ok?"✓ "+P().cardOk+" ":"→ "+P().cardNo}${ok?c[2]:""}</p>`}</div>`}).join("")}
+$("cards").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;answered[b.dataset.c]=+b.dataset.v;cards()});
+let ci=2,lx=1;
+const CUR=[{f:[x=>.6*x+.5]},{f:[x=>.35*x*x-2]},{f:[x=>Math.abs(x)<=2.5?Math.sqrt(6.25-x*x):NaN,x=>Math.abs(x)<=2.5?-Math.sqrt(6.25-x*x):NaN]},{f:[x=>x>=-2?Math.sqrt((x+2)*2.2):NaN,x=>x>=-2?-Math.sqrt((x+2)*2.2):NaN]}];
+function cPick(){$("cPick").innerHTML=P().curves.map((n,i)=>`<button aria-pressed="${i===ci}" data-i="${i}">${n}</button>`).join("")}
+function lDraw(){
+ const W=360,Hh=300,u=36,X=x=>W/2+x*u,Y=y=>Hh/2-y*u;let s="";
+ for(let i=-4;i<=4;i++)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${Hh}" style="stroke:var(--line)"/><line x1="0" x2="${W}" y1="${Y(i)}" y2="${Y(i)}" style="stroke:var(--line)"/>`;
+ s+=`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${Hh}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+ if(ci!==2)for(const f of CUR[ci].f){let d="",pen=false;for(let i=0;i<=400;i++){const x=-5+i/40,y=f(x);if(isNaN(y)||Math.abs(y)>5){pen=false;continue}d+=(pen?"L":"M")+X(x).toFixed(1)+","+Y(y).toFixed(1);pen=true}
+  s+=`<path d="${d}" style="fill:none;stroke:var(--pen);stroke-width:3.5"/>`}
+ if(ci===2)s+=`<circle cx="${X(0)}" cy="${Y(0)}" r="${2.5*u}" style="fill:none;stroke:var(--pen);stroke-width:3.5"/>`;
+ s+=`<line x1="${X(lx)}" x2="${X(lx)}" y1="0" y2="${Hh}" style="stroke:var(--red);stroke-width:3"/>`;
+ const ys=CUR[ci].f.map(f=>f(lx)).filter(y=>!isNaN(y)&&Math.abs(y)<=4.2);
+ const uniq=ys.filter((y,i)=>ys.findIndex(z=>Math.abs(z-y)<1e-6)===i);
+ s+=uniq.map(y=>`<circle cx="${X(lx)}" cy="${Y(y)}" r="7" style="fill:${uniq.length>1?"var(--red)":"var(--green)"};stroke:var(--paper);stroke-width:2"/>`).join("");
+ $("lSvg").innerHTML=s;$("lO").textContent=nf(lx);
+ $("lNote").className="note "+(uniq.length===1?"cg":"");$("lNote").textContent=P().vl(uniq.length);
+}
+$("cPick").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;ci=+b.dataset.i;cPick();lDraw()});
+$("lR").addEventListener("input",e=>{lx=+e.target.value;lDraw()});
+
+ME.onLang(()=>{mPick();mDraw();mTable();vPick();stop();vDraw();qDraw();cards();cPick();lDraw()});
+}
+</script>
+</body>
+</html>
