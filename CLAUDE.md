@@ -21,7 +21,7 @@ Ich bin Mathematiklehrer an einer internationalen Montessori-Schule in Österrei
    - Vertiefung: eine Stolperstelle (Vorzeichen, Koeffizient, Umkehraufgabe)
    - Prüfungsniveau: eine Textaufgabe mit Punkten in eckigen Klammern. In 7–9 im Stil einer Schularbeit, in 10–12 im Stil einer IB-Prüfung.
    Jede Aufgabe hat Eingabefelder mit allen richtigen Schreibweisen (`data-ans="1,5|1.5|3/2"`) und einen gezielten Tipp pro Feld (`data-hint`).
-7. **Kontrollkarte (`.kk`) zu jeder Aufgabe:** der vollständige Lösungsweg, Schritt für Schritt aufdeckbar. Auf Prüfungsniveau stehen die Punkte wie im IB-Markscheme dabei (M1, A1, R1).
+7. **Kontrollkarte (`.kk`) zu jeder Aufgabe:** der vollständige Lösungsweg, Schritt für Schritt aufdeckbar. Auf Prüfungsniveau stehen die Punkte dabei: in 7–9 wie bei einer Schularbeit ([1], [2]), in 10–12 wie im IB-Markscheme (M1, A1, R1).
 8. **Brücken:** „Das brauchst du vorher“ und „So geht es weiter“ mit je 1–3 Themen, als Link, wenn es sie schon gibt, sonst mit dem Vermerk „bald“. Brücken dürfen über Schulstufen hinweg führen, z. B. von linearen Funktionen zur Regression.
 9. **Knopf „Arbeitsblatt drucken“:** Die Druckansicht zeigt Beispiel und Aufgaben ohne Bedienelemente, mit den Kontrollkarten auf einer eigenen Seite. Das regelt `design.css`.
 
@@ -62,6 +62,7 @@ Gilt, solange niemand dadurch eingeschränkt wird:
 - Mathematisch exakt. Jede angezeigte Zahl ist gerundet, Wurzeln stehen mit „=“ oder „≈“.
 - Keine Schülerdaten: keine Namen, keine gespeicherten Ergebnisse, keine Lösungen zu bewerteten Hausübungen. Hausübungen laufen über Microsoft Forms in Teams, ihre Dateien liegen nicht in diesem Repository.
 - Eine einzelne HTML-Datei pro Thema, die `design.css` und `common.js` einbindet. Keine weiteren Bibliotheken außer Google Fonts.
+- Jede Seite hat im `<head>` Seitensymbol (`favicon.svg`, `apple-touch-icon.png`) und Linkvorschau (`description`, `og:*`, `twitter:card`), Vorlage siehe `musterseite.html`.
 
 ## Bevor ein Thema fertig ist
 - [ ] Beide Sprachen vollständig, Zahlenformat korrekt

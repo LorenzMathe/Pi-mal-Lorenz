@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quadratische Ergänzung · Pi mal Lorenz</title>
+<meta name="description" content="Mit Kacheln zum Quadrat ergänzen und die Scheitelpunktform finden, mit IB-Übungen. Completing the square to explore, in German and English.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pi mal Lorenz">
+<meta property="og:title" content="Quadratische Ergänzung · Pi mal Lorenz">
+<meta property="og:description" content="Mit Kacheln zum Quadrat ergänzen und die Scheitelpunktform finden, mit IB-Übungen. Completing the square to explore, in German and English.">
+<meta property="og:url" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/quadratische-ergaenzung.html">
+<meta property="og:image" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pi mal Lorenz: Mathe zum Entdecken">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Interactive bilingual (German/English) lesson on completing the square for grades 10–12 and IB Math AI. Students step through algebra tiles in Montessori colours that slide into a square, with matching algebra lines and a parabola showing the vertex. Includes a worked example with a ≠ 1, a GDC check, practice in three levels with IB-style mark schemes and links to related topics.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,11 +40,11 @@
 .alg li.on{box-shadow:inset 3px 0 0 var(--area)}
 .alg li.off{opacity:0}
 .alg .n{font:500 13px var(--fh);color:var(--mute);display:block}
-.add{color:var(--green)}
+.add{color:var(--blue);text-decoration:underline dashed 2px;text-underline-offset:4px}
 .vx{margin:10px 0 0}
 #graph{width:100%;display:block;margin-top:8px}
 #graph .ax{stroke:var(--ink);stroke-width:1.4}#graph .gl{stroke:var(--line);stroke-width:1}
-#graph .cv{fill:none;stroke:var(--ink);stroke-width:3}#graph .sy{stroke:var(--area);stroke-width:2;stroke-dasharray:6 5}
+#graph .cv{fill:none;stroke:var(--ink);stroke-width:3}#graph .sy{stroke:var(--mute);stroke-width:2;stroke-dasharray:6 5}
 #graph .pt{fill:var(--green)}#graph .rt{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
 #graph text{font:600 12px var(--fh);fill:var(--mute)}#graph text.v{fill:var(--green);font:700 14px var(--fh)}
 </style>
@@ -53,7 +66,7 @@
 
 <main class="band" style="padding-top:8px">
  <div class="wrap">
-  <section class="sec" aria-labelledby="h-ent">
+  <section class="sec noprint" aria-labelledby="h-ent">
    <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
    <div class="grid2">
     <div class="noprint">

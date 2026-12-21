@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lineare Funktionen · Pi mal Lorenz</title>
+<meta name="description" content="y = mx + c entdecken: Steigungsdreieck verschieben, Beispiel und Übungen in drei Niveaus. Linear functions to explore, in German and English.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pi mal Lorenz">
+<meta property="og:title" content="Lineare Funktionen · Pi mal Lorenz">
+<meta property="og:description" content="y = mx + c entdecken: Steigungsdreieck verschieben, Beispiel und Übungen in drei Niveaus. Linear functions to explore, in German and English.">
+<meta property="og:url" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/lineare-funktionen.html">
+<meta property="og:image" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pi mal Lorenz: Mathe zum Entdecken">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Interactive bilingual (German/English) lesson on linear functions y = mx + c for grades 7–9. Students move sliders for gradient and y-intercept, drag a gradient triangle along the line and read a table of values. Includes a worked example through two points, practice in three levels with self-check control cards and links to related topics.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +59,7 @@ tr.d td{border:0;font-size:14px;padding-top:0}
 
 <main class="band" style="padding-top:8px">
  <div class="wrap">
-  <section class="sec" aria-labelledby="h-ent">
+  <section class="sec noprint" aria-labelledby="h-ent">
    <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
    <div class="grid2">
     <div class="noprint">
@@ -60,8 +73,8 @@ tr.d td{border:0;font-size:14px;padding-top:0}
       <button id="bg" aria-pressed="false" data-t="tGhost">Vergleich y = mx</button>
       <button id="bz" aria-pressed="false" data-t="tZero">Nullstelle</button>
      </div>
-     <div class="fig"><svg id="g" role="img" aria-labelledby="gd"><desc id="gd"></desc></svg></div>
-     <p class="sub" style="margin-top:8px" data-t="hint">Im Graphen ziehen oder tippen verschiebt das Steigungsdreieck.</p>
+     <div class="fig"><svg id="g" role="img" aria-labelledby="gd" aria-describedby="ghint"><desc id="gd"></desc></svg></div>
+     <p class="sub" id="ghint" style="margin-top:8px" data-t="hint">Im Graphen ziehen oder tippen verschiebt das Steigungsdreieck.</p>
     </div>
     <div>
      <p class="formula" id="fx" aria-live="polite"></p>
@@ -150,7 +163,7 @@ window.PAGE={
 de:{title:"Lineare Funktionen · Pi mal Lorenz",areaN:"Funktionen",kicker:"Schulstufe 7–9",h1:"Lineare Funktionen",
 lede:"Was bedeuten m und c in y = mx + c? Dreh an den Reglern und schieb das Steigungsdreieck über die Gerade.",
 hEnt:"Entdecken",lM:"Steigung m",lC:"y-Achsenabschnitt c",lR:"Breite Δx des Dreiecks",tTri:"Steigungsdreieck",tGhost:"Vergleich y = mx",tZero:"Nullstelle",
-hint:"Im Graphen ziehen oder tippen verschiebt das Steigungsdreieck.",merkH:"Merke",
+hint:"Im Graphen ziehen oder tippen verschiebt das Steigungsdreieck. Mit der Tastatur: Graph mit Tab auswählen, dann mit den Pfeiltasten ← → verschieben.",merkH:"Merke",
 merk:"<span class=cr>m</span> sagt, wie steil die Gerade ist: pro 1 nach rechts geht es <span class=cr>m</span> nach oben. <span class=cb>c</span> sagt, wo sie die y-Achse schneidet.",
 tH:"Wertetabelle",hBsp:"Beispiel",bspSub:"Gerade durch zwei Punkte",hUeb:"Üben",hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
 pt:(x,y)=>`(${x} | ${y})`,
@@ -169,11 +182,11 @@ t3:"Ein Taxi kostet 4 € Grundgebühr und 1,50 € pro km.<br>(a) Gib die Koste
 h3m:"Der Preis pro km ist die Steigung.",h3c:"Die Grundgebühr zahlt man auch bei 0 km.",h3b:"Setze x = 10 ein.",h3d:"Löse 1,5x + 4 = 22.",
 kk3:[["(a) Steigung = Preis pro km, c = Grundgebühr <span class=mk>[2]</span>","y = <span class=cr>1,5</span>x + <span class=cb>4</span>"],["(b) x = 10 einsetzen <span class=mk>[1]</span>","1,5 · 10 + 4 = <span class=cg>19 €</span>"],["(c) Gleichung aufstellen <span class=mk>[1]</span>","1,5x + 4 = 22"],["lösen <span class=mk>[1]</span>","1,5x = 18 → x = <span class=cg>12 km</span>"]],
 brV:[["Direkte Proportionalität","","algebra"],["Koordinatensystem","","funktionen"]],
-brN:[["Gleichungssysteme grafisch","","algebra"],["Lineare Regression (IB)","","statistik"]]},
+brN:[["Gleichungssysteme grafisch","","algebra"],["Quadratische Ergänzung","quadratische-ergaenzung.html","funktionen"],["Lineare Regression (IB)","","statistik"]]},
 en:{title:"Linear functions · Pi mal Lorenz",areaN:"Functions",kicker:"Grades 7–9",h1:"Linear functions",
 lede:"What do m and c mean in y = mx + c? Move the sliders and slide the gradient triangle along the line.",
 hEnt:"Explore",lM:"Gradient m",lC:"y-intercept c",lR:"Width Δx of the triangle",tTri:"Gradient triangle",tGhost:"Compare y = mx",tZero:"x-intercept",
-hint:"Drag or tap on the graph to move the gradient triangle.",merkH:"Remember",
+hint:"Drag or tap on the graph to move the gradient triangle. With the keyboard: select the graph with Tab, then move it with the arrow keys ← →.",merkH:"Remember",
 merk:"<span class=cr>m</span> tells you how steep the line is: for every 1 to the right it goes <span class=cr>m</span> up. <span class=cb>c</span> tells you where it crosses the y-axis.",
 tH:"Table of values",hBsp:"Worked example",bspSub:"Line through two points",hUeb:"Practice",hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
 pt:(x,y)=>`(${x}, ${y})`,
@@ -192,7 +205,7 @@ t3:"A taxi charges a €4 base fee plus €1.50 per km.<br>(a) Write the cost y 
 h3m:"The price per km is the gradient.",h3c:"You pay the base fee even at 0 km.",h3b:"Substitute x = 10.",h3d:"Solve 1.5x + 4 = 22.",
 kk3:[["(a) gradient = price per km, c = base fee <span class=mk>[2]</span>","y = <span class=cr>1.5</span>x + <span class=cb>4</span>"],["(b) substitute x = 10 <span class=mk>[1]</span>","1.5 · 10 + 4 = <span class=cg>€19</span>"],["(c) set up the equation <span class=mk>[1]</span>","1.5x + 4 = 22"],["solve <span class=mk>[1]</span>","1.5x = 18 → x = <span class=cg>12 km</span>"]],
 brV:[["Direct proportion","","algebra"],["Coordinate plane","","funktionen"]],
-brN:[["Simultaneous equations by graph","","algebra"],["Linear regression (IB)","","statistik"]]}};
+brN:[["Simultaneous equations by graph","","algebra"],["Completing the square","quadratische-ergaenzung.html","funktionen"],["Linear regression (IB)","","statistik"]]}};
 </script>
 <script src="common.js"></script>
 <script>
