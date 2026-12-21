@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="de" data-style="heft" data-area="algebra">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Direkte und indirekte Proportionalität · Pi mal Lorenz</title>
+<meta name="claude:search" content="Interactive bilingual (German/English) lesson on direct and inverse proportion for grade 7. Students scale a cake recipe and watch points fall on a line through the origin, rearrange 24 unit tiles into rectangles to see a constant product and a hyperbola, and sort everyday situations into direct, inverse or neither. Includes a worked rule-of-three example, practice in three levels with control cards and links to related topics.">
+<meta name="description" content="Doppelt so viel, doppelt so viel oder halb so viel? Rezept skalieren, 24 Kacheln umlegen und sortieren, mit Übungen in drei Niveaus. Direct and inverse proportion to explore, in German and English.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pi mal Lorenz">
+<meta property="og:title" content="Direkte und indirekte Proportionalität · Pi mal Lorenz">
+<meta property="og:description" content="Doppelt so viel, doppelt so viel oder halb so viel? Rezept skalieren, 24 Kacheln umlegen und sortieren, mit Übungen in drei Niveaus. Direct and inverse proportion to explore, in German and English.">
+<meta property="og:url" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/proportionalitaet.html">
+<meta property="og:image" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pi mal Lorenz: Mathe zum Entdecken">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+.station{padding-top:14px}
+#rSvg,#tSvg,#hSvg{width:100%;height:auto;display:block}
+svg text{font:600 13px var(--fb);fill:var(--mute)}
+svg text.lab{font:700 17px var(--fm)}
+.ing{display:grid;gap:8px;margin:6px 0 14px}
+.ing div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,6em);gap:10px;align-items:center}
+.ing .bar{height:26px;background:var(--blue);transition:width .3s}
+.ing .v{font:700 20px var(--fm);color:var(--blue);text-align:end}
+.konst{font:700 clamp(22px,2.6vw,28px)/1.35 var(--fm);color:var(--pen);margin:8px 0}
+.tbl{overflow-x:auto}
+.tbl table{border-collapse:collapse;font:400 20px var(--fm)}
+.tbl td,.tbl th{padding:4px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.tbl th{font:700 15px var(--fb);color:var(--mute);text-align:start}
+.tbl tr.op td{border:0;font-size:15px;color:var(--blk)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:6px}
+.card{border:var(--bw) solid var(--pen);border-radius:var(--r);padding:12px 14px;background:var(--paper)}
+.card p{margin:0 0 8px;font-size:18px}
+.card .seg button{font-size:15px;min-height:40px}
+.card .why{margin:8px 0 0;font-size:15px}
+.card.ok{border-color:var(--green)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:var(--bw) solid var(--pen);margin:16px 0}
+.cmp>div{padding:12px 16px}.cmp>div+div{border-left:var(--bw) solid var(--pen)}
+.cmp h3{margin-bottom:8px}
+.cmp p{margin:0 0 6px}
+@media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp>div+div{border-left:0;border-top:var(--bw) solid var(--pen)}}
+.note{font-weight:700;min-height:1.5em;margin:8px 0 0}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span data-t="home">Pi mal Lorenz</span></a> › <span data-t="areaN">Zahlen und Algebra</span></nav>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="label">
+   <p class="kicker" data-t="kicker">Schulstufe 7</p>
+   <h1 data-t="h1">Direkte und indirekte Proportionalität</h1>
+   <p class="lede" data-t="lede"></p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <section class="sec noprint" aria-labelledby="h-ent">
+   <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
+   <div class="seg" role="tablist" aria-label="Station">
+    <button role="tab" aria-controls="s1" aria-selected="true" data-t="st1">1. Der Rezept-Rechner</button>
+    <button role="tab" aria-controls="s2" data-t="st2">2. 24 Kacheln umlegen</button>
+    <button role="tab" aria-controls="s3" data-t="st3">3. Direkt, indirekt oder keins?</button>
+   </div>
+
+   <div class="station panel" id="s1" role="tabpanel">
+    <p class="sub" data-t="s1sub"></p>
+    <div class="grid2">
+     <div>
+      <div class="ctrls"><label for="pR"><span data-t="persons">Personen</span><output id="pO" class="cr"></output><input id="pR" type="range" min="1" max="12" value="4"></label></div>
+      <div class="ing" id="ing"></div>
+      <div class="tbl"><table id="rTbl"></table></div>
+     </div>
+     <div>
+      <div class="fig"><svg id="rSvg" viewBox="0 0 340 280" role="img" aria-labelledby="rD"><desc id="rD"></desc></svg></div>
+      <p class="konst" id="rK" aria-live="polite"></p>
+     </div>
+    </div>
+   </div>
+
+   <div class="station panel" id="s2" role="tabpanel" hidden>
+    <p class="sub" data-t="s2sub"></p>
+    <div class="seg" id="bPick" style="margin-bottom:12px"></div>
+    <div class="grid2">
+     <div class="fig"><svg id="tSvg" viewBox="0 0 340 340" role="img" aria-labelledby="tD"><desc id="tD"></desc></svg></div>
+     <div>
+      <p class="konst" id="tK" aria-live="polite"></p>
+      <div class="fig"><svg id="hSvg" viewBox="0 0 340 280" role="img" aria-labelledby="hD"><desc id="hD"></desc></svg></div>
+      <p class="sub" style="margin-top:8px" id="tNote"></p>
+     </div>
+    </div>
+   </div>
+
+   <div class="station panel" id="s3" role="tabpanel" hidden>
+    <p class="sub" data-t="s3sub"></p>
+    <div class="cards" id="cards"></div>
+   </div>
+
+   <div class="cmp">
+    <div><h3 data-t="dH">Direkt</h3><p data-th="d1"></p><p data-th="d2"></p><p data-th="d3"></p></div>
+    <div><h3 data-t="iH">Indirekt</h3><p data-th="i1"></p><p data-th="i2"></p><p data-th="i3"></p></div>
+   </div>
+   <div class="merk"><b data-t="merkH">Merke</b><span data-th="merk"></span></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bsp">
+   <h2 id="h-bsp" data-t="hBsp">Beispiel</h2>
+   <p class="sub" data-t="bspSub"></p>
+   <div data-reveal>
+    <ol class="steps" data-steps="bsp"></ol>
+    <div class="row noprint"><button class="btn" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-reset data-t="reset">Von vorn</button></div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-ueb">
+   <h2 id="h-ueb" data-t="hUeb">Üben</h2>
+   <div class="seg" role="tablist" aria-label="Niveau">
+    <button role="tab" aria-controls="p1" aria-selected="true"><span aria-hidden="true">● </span><span data-t="l1">Einstieg</span></button>
+    <button role="tab" aria-controls="p2"><span aria-hidden="true">●● </span><span data-t="l2">Vertiefung</span></button>
+    <button role="tab" aria-controls="p3"><span aria-hidden="true">●●● </span><span data-t="l3">Prüfungsniveau</span></button>
+   </div>
+
+   <div class="panel" id="p1" role="tabpanel">
+    <h3 class="print-only" data-t="l1">Einstieg</h3>
+    <p class="task" data-th="t1"></p>
+    <form data-check>
+     <div class="ans"><span class="m">1 kg →</span><input data-ans="1.5" inputmode="decimal" aria-label="1 kg" data-hint="hA"><span class="m">€</span></div>
+     <div class="ans"><span class="m">5 kg →</span><input data-ans="7.5" inputmode="decimal" aria-label="5 kg" data-hint="hB"><span class="m">€</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk1" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk1" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk1"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p2" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l2">Vertiefung</h3>
+    <p class="task" data-th="t2"></p>
+    <form data-check>
+     <div class="ans"><span class="m" data-t="one">1 Maler →</span><input data-ans="60" inputmode="decimal" aria-label="1" data-hint="hC"><span class="m" data-t="days">Tage</span></div>
+     <div class="ans"><span class="m" data-t="four">4 Maler →</span><input data-ans="15" inputmode="decimal" aria-label="4" data-hint="hD"><span class="m" data-t="days">Tage</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk2" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk2" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk2"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p3" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l3">Prüfungsniveau</h3>
+    <p class="task" data-th="t3"></p>
+    <div class="tbl"><table>
+     <tr><th>A: <span class="cr">x</span></th><td>1</td><td>2</td><td>4</td><td>5</td></tr>
+     <tr><th>A: <span class="cb">y</span></th><td>3</td><td>6</td><td>12</td><td>?</td></tr>
+     <tr><th>B: <span class="cr">x</span></th><td>1</td><td>2</td><td>4</td><td>5</td></tr>
+     <tr><th>B: <span class="cb">y</span></th><td>20</td><td>10</td><td>5</td><td>?</td></tr>
+    </table></div>
+    <form data-check>
+     <div class="ans"><span>(a)</span><span class="m">A: y : x =</span><input data-ans="3" inputmode="decimal" aria-label="A quotient" data-hint="hE"><span class="m">?&nbsp;=</span><input data-ans="15" inputmode="decimal" aria-label="A" data-hint="hF"><span class="marks">[2]</span></div>
+     <div class="ans"><span>(b)</span><span class="m">B: x · y =</span><input data-ans="20" inputmode="decimal" aria-label="B product" data-hint="hG"><span class="m">?&nbsp;=</span><input data-ans="4" inputmode="decimal" aria-label="B" data-hint="hH"><span class="marks">[2]</span></div>
+     <p class="task" data-th="t3c"></p>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk3" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk3" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk3"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-br">
+   <h2 id="h-br" data-t="hBr">Brücken</h2>
+   <div class="bridges">
+    <div class="bridge"><h3 data-t="before">Das brauchst du vorher</h3><ul data-bridges="brV"></ul></div>
+    <div class="bridge"><h3 data-t="after">So geht es weiter</h3><ul data-bridges="brN"></ul></div>
+   </div>
+  </section>
+
+  <div class="row noprint" style="margin-top:32px"><button class="btn alt" data-print data-t="print">Arbeitsblatt drucken</button></div>
+  <p class="foot" data-t="foot">Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0</p>
+ </div>
+</main>
+
+<script>
+window.PAGE={
+de:{title:"Direkte und indirekte Proportionalität · Pi mal Lorenz",areaN:"Zahlen und Algebra",kicker:"Schulstufe 7",h1:"Direkte und indirekte Proportionalität",
+lede:"Doppelt so viel, doppelt so viel? Oder doppelt so viel, halb so viel? Skaliere ein Rezept, lege 24 Kacheln um und finde heraus, was dabei gleich bleibt.",
+hEnt:"Entdecken",st1:"1. Der Rezept-Rechner",st2:"2. 24 Kacheln umlegen",st3:"3. Direkt, indirekt oder keins?",
+s1sub:"Ein Kuchenrezept ist für 4 Personen. Stell ein, für wie viele Personen du backst. Was passiert mit den Zutaten?",
+persons:"Personen",ing:["Mehl","Zucker","Milch"],units:["g","g","ml"],
+rDesc:"Graph: Mehl abhängig von der Anzahl der Personen",ax:["Personen","Mehl (g)"],
+rK:(p,m)=>`<span class=cb>${m} g</span> : <span class=cr>${p}</span> = <span class=ck>62,5 g</span> pro Person`,
+s2sub:"Lege 24 blaue Einheitskacheln zu einem Rechteck. Wähle die Breite. Was passiert mit der Länge? Probier alle Breiten aus.",
+width:"Breite",tDesc:(b,h)=>`Rechteck aus 24 Kacheln: ${b} breit, ${h} lang`,hDesc:"Graph: Länge abhängig von der Breite",axH:["Breite","Länge"],
+tK:(b,h)=>`<span class=cr>${b}</span> · <span class=cb>${h}</span> = <span class=ck>24</span>`,
+tNote:n=>n<8?`Du hast ${n} von 8 Rechtecken gefunden. Jedes setzt einen Punkt in den Graphen.`:"Alle 8 Rechtecke gefunden! Die Punkte liegen auf einer Kurve, nicht auf einer Geraden.",
+s3sub:"Entscheide bei jeder Karte: direkt, indirekt oder keins von beiden? Probier es mit „doppelt so viel“ aus.",
+opt:["direkt","indirekt","keins"],
+cards:[["Menge Äpfel → Preis",0,"Doppelt so viele Äpfel kosten doppelt so viel."],["Anzahl Maler → Arbeitstage",1,"Doppelt so viele Maler brauchen halb so lange."],["Geschwindigkeit → Fahrzeit für 120 km",1,"Doppelt so schnell heißt halb so lange unterwegs."],["Gefahrene km → Taxipreis mit 4 € Grundgebühr",2,"Doppelte Strecke kostet nicht doppelt so viel, weil die Grundgebühr gleich bleibt. Das ist eine lineare Funktion."],["Alter → Körpergröße",2,"Mit 20 ist man nicht doppelt so groß wie mit 10."],["Anzahl Hefte → Gewicht der Schultasche (leer 0 kg)",0,"Doppelt so viele gleiche Hefte wiegen doppelt so viel."]],
+cardOk:"✓ Richtig.",cardNo:"→ Probier „doppelt so viel“ aus.",
+dH:"Direkt",iH:"Indirekt",
+d1:"doppelt so viel → <span class=mark>doppelt</span> so viel",d2:"der <b>Quotient</b> bleibt gleich: <span class=cb>y</span> : <span class=cr>x</span> = <span class=ck>k</span>",d3:"Graph: eine Gerade durch den Nullpunkt",
+i1:"doppelt so viel → <span class=mark>halb</span> so viel",i2:"das <b>Produkt</b> bleibt gleich: <span class=cr>x</span> · <span class=cb>y</span> = <span class=ck>k</span>",i3:"Graph: eine Kurve (Hyperbel), die die Achsen nie berührt",
+merkH:"Merke",merk:"Prüfe zuerst mit „Je mehr …, desto …“: <i>desto mehr</i> heißt vielleicht direkt, <i>desto weniger</i> vielleicht indirekt. Sicher bist du erst, wenn Quotient bzw. Produkt wirklich immer gleich bleibt.",
+hBsp:"Beispiel",bspSub:"Dreisatz bei indirekter Proportionalität",
+bsp:[["Aufgabe","Der Bus für den Ausflug kostet 600 €. Fahren 20 Kinder mit, zahlt jedes 30 €. Wie viel zahlt jedes Kind, wenn 24 mitfahren?"],["Je mehr Kinder, desto weniger zahlt jedes","<b>indirekt</b> proportional"],["Das Produkt bleibt gleich","<span class=cr>20</span> · <span class=cb>30 €</span> = <span class=ck>600 €</span>"],["Für 1 Kind","<span class=cr>1</span> · <span class=cb>600 €</span>"],["Für 24 Kinder","<span class=cb>600 € : 24 = 25 €</span>"],["Probe: 24 · 25 € = 600 €","<span class=cg>Jedes Kind zahlt 25 €. ✓</span>"]],
+hUeb:"Üben",one:"1 Maler →",four:"4 Maler →",days:"Tage",
+t1:"3 kg Äpfel kosten 4,50 €. Rechne mit dem Dreisatz: Was kostet 1 kg, was kosten 5 kg?",hA:"Dividiere 4,50 € durch 3.",hB:"Multipliziere den Preis für 1 kg mit 5.",
+kk1:[["direkt: mehr Äpfel, mehr Geld","3 kg → 4,50 €"],["durch 3","1 kg → 1,50 €"],["mal 5","5 kg → <span class=cg>7,50 €</span>"]],
+t2:"6 Maler brauchen für ein Haus 10 Tage. Wie lange braucht 1 Maler, wie lange brauchen 4 Maler? Achtung: Ist das wirklich direkt?",hC:"Ein Maler allein braucht 6-mal so lange.",hD:"Teile die Tage für 1 Maler durch 4.",
+kk2:[["indirekt: mehr Maler, weniger Tage","6 Maler → 10 Tage"],["1 Maler braucht 6-mal so lange","1 Maler → 60 Tage"],["4 Maler brauchen ein Viertel davon","4 Maler → <span class=cg>15 Tage</span>"],["Probe: Produkt gleich","6 · 10 = 60 = 4 · 15 ✓"]],
+t3:"Eine der Tabellen ist direkt, die andere indirekt proportional.",t3c:"(c) Ein Handytarif kostet 5 € Grundgebühr und 0,10 € pro SMS. Begründe, warum Anzahl der SMS und Kosten weder direkt noch indirekt proportional sind. Vergleiche mit der Kontrollkarte. <span class=marks>[1]</span>",
+hE:"Bei A wird y immer größer: Rechne y : x.",hF:"5 · Quotient.",hG:"Bei B wird y kleiner: Rechne x · y.",hH:"Produkt : 5.",
+kk3:[["(a) A ist direkt, der Quotient ist immer 3 <span class=mk>[1]</span>","3 : 1 = 6 : 2 = 12 : 4 = 3"],["fehlender Wert <span class=mk>[1]</span>","5 · 3 = <span class=cg>15</span>"],["(b) B ist indirekt, das Produkt ist immer 20 <span class=mk>[1]</span>","1 · 20 = 2 · 10 = 4 · 5 = 20"],["fehlender Wert <span class=mk>[1]</span>","20 : 5 = <span class=cg>4</span>"],["(c) z. B. 0 SMS kosten 5 €, 100 SMS kosten 15 €: doppelt so viele SMS kosten nicht doppelt so viel, weil die Grundgebühr bleibt <span class=mk>[1]</span>","<span class=cg>weder direkt noch indirekt</span>"]],
+hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
+brV:[["Multiplizieren und Dividieren","","algebra"],["Brüche und Dezimalzahlen","","algebra"]],
+brN:[["Was ist eine Funktion?","was-ist-eine-funktion.html","funktionen"],["Lineare Funktionen","lineare-funktionen.html","funktionen"]]},
+en:{title:"Direct and inverse proportion · Pi mal Lorenz",areaN:"Number and algebra",kicker:"Grade 7",h1:"Direct and inverse proportion",
+lede:"Twice as much, twice as much? Or twice as much, half as much? Scale a recipe, rearrange 24 tiles and find out what stays the same.",
+hEnt:"Explore",st1:"1. The recipe calculator",st2:"2. Rearranging 24 tiles",st3:"3. Direct, inverse or neither?",
+s1sub:"A cake recipe is for 4 people. Choose how many people you are baking for. What happens to the ingredients?",
+persons:"People",ing:["Flour","Sugar","Milk"],units:["g","g","ml"],
+rDesc:"Graph of flour against the number of people",ax:["People","Flour (g)"],
+rK:(p,m)=>`<span class=cb>${m} g</span> : <span class=cr>${p}</span> = <span class=ck>62.5 g</span> per person`,
+s2sub:"Arrange 24 blue unit tiles into a rectangle. Choose the width. What happens to the length? Try every width.",
+width:"Width",tDesc:(b,h)=>`Rectangle of 24 tiles: ${b} wide, ${h} long`,hDesc:"Graph of length against width",axH:["Width","Length"],
+tK:(b,h)=>`<span class=cr>${b}</span> · <span class=cb>${h}</span> = <span class=ck>24</span>`,
+tNote:n=>n<8?`You've found ${n} of 8 rectangles. Each one puts a point on the graph.`:"All 8 rectangles found! The points lie on a curve, not on a straight line.",
+s3sub:"Decide for each card: direct, inverse or neither? Test it with “twice as much”.",
+opt:["direct","inverse","neither"],
+cards:[["Amount of apples → price",0,"Twice as many apples cost twice as much."],["Number of painters → working days",1,"Twice as many painters need half as long."],["Speed → time for 120 km",1,"Twice as fast means half the time."],["Kilometres → taxi fare with a €4 base fee",2,"Twice the distance doesn't cost twice as much, because the base fee stays. This is a linear function."],["Age → height",2,"At 20 you are not twice as tall as at 10."],["Number of exercise books → weight of the school bag (empty 0 kg)",0,"Twice as many identical books weigh twice as much."]],
+cardOk:"✓ Correct.",cardNo:"→ Test it with “twice as much”.",
+dH:"Direct",iH:"Inverse",
+d1:"twice as much → <span class=mark>twice</span> as much",d2:"the <b>quotient</b> stays the same: <span class=cb>y</span> : <span class=cr>x</span> = <span class=ck>k</span>",d3:"graph: a straight line through the origin",
+i1:"twice as much → <span class=mark>half</span> as much",i2:"the <b>product</b> stays the same: <span class=cr>x</span> · <span class=cb>y</span> = <span class=ck>k</span>",i3:"graph: a curve (hyperbola) that never touches the axes",
+merkH:"Remember",merk:"Start with “the more …, the …”: <i>the more</i> may mean direct, <i>the less</i> may mean inverse. You only know for sure when the quotient or the product really always stays the same.",
+hBsp:"Worked example",bspSub:"Unitary method with inverse proportion",
+bsp:[["Problem","The bus for a trip costs €600. With 20 children, each pays €30. How much does each pay if 24 children go?"],["The more children, the less each pays","<b>inverse</b> proportion"],["The product stays the same","<span class=cr>20</span> · <span class=cb>€30</span> = <span class=ck>€600</span>"],["For 1 child","<span class=cr>1</span> · <span class=cb>€600</span>"],["For 24 children","<span class=cb>€600 : 24 = €25</span>"],["Check: 24 · €25 = €600","<span class=cg>Each child pays €25. ✓</span>"]],
+hUeb:"Practice",one:"1 painter →",four:"4 painters →",days:"days",
+t1:"3 kg of apples cost €4.50. Use the unitary method: what does 1 kg cost, what do 5 kg cost?",hA:"Divide €4.50 by 3.",hB:"Multiply the price of 1 kg by 5.",
+kk1:[["direct: more apples, more money","3 kg → €4.50"],["divide by 3","1 kg → €1.50"],["times 5","5 kg → <span class=cg>€7.50</span>"]],
+t2:"6 painters need 10 days for a house. How long does 1 painter need, how long do 4 painters need? Careful: is this really direct?",hC:"One painter alone needs 6 times as long.",hD:"Divide the days for 1 painter by 4.",
+kk2:[["inverse: more painters, fewer days","6 painters → 10 days"],["1 painter needs 6 times as long","1 painter → 60 days"],["4 painters need a quarter of that","4 painters → <span class=cg>15 days</span>"],["Check: same product","6 · 10 = 60 = 4 · 15 ✓"]],
+t3:"One table is in direct proportion, the other in inverse proportion.",t3c:"(c) A phone plan costs a €5 base fee plus €0.10 per text. Explain why the number of texts and the cost are neither in direct nor in inverse proportion. Compare with the control card. <span class=marks>[1]</span>",
+hE:"In A, y keeps growing: work out y : x.",hF:"5 · quotient.",hG:"In B, y gets smaller: work out x · y.",hH:"Product : 5.",
+kk3:[["(a) A is direct, the quotient is always 3 <span class=mk>[1]</span>","3 : 1 = 6 : 2 = 12 : 4 = 3"],["missing value <span class=mk>[1]</span>","5 · 3 = <span class=cg>15</span>"],["(b) B is inverse, the product is always 20 <span class=mk>[1]</span>","1 · 20 = 2 · 10 = 4 · 5 = 20"],["missing value <span class=mk>[1]</span>","20 : 5 = <span class=cg>4</span>"],["(c) e.g. 0 texts cost €5, 100 texts cost €15: twice as many texts don't cost twice as much, because the base fee stays <span class=mk>[1]</span>","<span class=cg>neither direct nor inverse</span>"]],
+hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
+brV:[["Multiplying and dividing","","algebra"],["Fractions and decimals","","algebra"]],
+brN:[["What is a function?","was-ist-eine-funktion.html","funktionen"],["Linear functions","lineare-funktionen.html","funktionen"]]}};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),P=()=>window.PAGE[ME.lang],nf=v=>ME.nf(v);
+/* Achsen mit Gitter: x0..x1, y0..y1 Datenbereich */
+function frame(W,H,xm,ym,xs,ys,lab){
+ const L=44,B=36,T=16,R=14,X=x=>L+x/xm*(W-L-R),Y=y=>H-B-y/ym*(H-B-T);let s="";
+ for(let x=0;x<=xm;x+=xs)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H-B}" style="stroke:var(--line)"/><text x="${X(x)}" y="${H-B+16}" text-anchor="middle">${nf(x)}</text>`;
+ for(let y=0;y<=ym;y+=ys)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" style="stroke:var(--line)"/><text x="${L-6}" y="${Y(y)+4}" text-anchor="end">${nf(y)}</text>`;
+ s+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" style="stroke:var(--ink);stroke-width:1.5"/><line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" style="stroke:var(--ink);stroke-width:1.5"/>`;
+ s+=`<text class="lab" x="${W-R}" y="${H-4}" text-anchor="end" style="fill:var(--red)">${lab[0]}</text><text class="lab" x="${L+6}" y="${T+4}" style="fill:var(--blue)">${lab[1]}</text>`;
+ return {s,X,Y};
+}
+/* Station 1 */
+const PER=[62.5,25,50],MAX=[750,750,750];let p=4;
+function recipe(){
+ const t=P();
+ $("pO").textContent=p;
+ $("ing").innerHTML=PER.map((q,i)=>`<div><span>${t.ing[i]}</span><span class="bar" style="width:${q*p/MAX[i]*100}%"></span><span class="v">${nf(q*p)} ${t.units[i]}</span></div>`).join("");
+ const cols=[1,2,4,8,p].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b);
+ const ops=cols.slice(1).map((c,i)=>{const r=c/cols[i];return `<td>${Number.isInteger(r)?"· "+r:"· "+nf(r)}</td>`});
+ $("rTbl").innerHTML=`<tr><th>${t.persons}</th>${cols.map(c=>`<td class="cr"${c===p?' style="font-weight:700"':""}>${c}</td>`).join("")}</tr><tr><th>${t.ing[0]} (g)</th>${cols.map(c=>`<td class="cb"${c===p?' style="font-weight:700"':""}>${nf(c*62.5)}</td>`).join("")}</tr>`;
+ const f=frame(340,280,12,800,2,200,t.ax);let s=`<desc id="rD">${t.rDesc}</desc>`+f.s;
+ s+=`<line x1="${f.X(0)}" y1="${f.Y(0)}" x2="${f.X(12)}" y2="${f.Y(750)}" style="stroke:var(--pen);stroke-width:2;stroke-dasharray:6 5"/>`;
+ for(let i=1;i<=12;i++)s+=`<circle cx="${f.X(i)}" cy="${f.Y(i*62.5)}" r="${i===p?8:4}" style="fill:${i===p?"var(--blue)":"var(--line)"}"/>`;
+ s+=`<circle cx="${f.X(0)}" cy="${f.Y(0)}" r="5" style="fill:var(--green)"/>`;
+ $("rSvg").innerHTML=s;$("rK").innerHTML=t.rK(p,nf(p*62.5));
+}
+$("pR").addEventListener("input",e=>{p=+e.target.value;recipe()});
+/* Station 2 */
+const DIV=[1,2,3,4,6,8,12,24];let bw=4;const seen=new Set([4]);
+function bPick(){$("bPick").innerHTML=DIV.map(d=>`<button data-b="${d}" aria-pressed="${d===bw}">${P().width} ${d}</button>`).join("")}
+function tiles(){
+ const t=P(),h=24/bw,u=Math.min(300/bw,300/h,40),ox=(340-bw*u)/2,oy=(340-h*u)/2;let s=`<desc id="tD">${t.tDesc(bw,h)}</desc>`;
+ for(let i=0;i<24;i++){const c=i%bw,r=Math.floor(i/bw);s+=`<rect x="${ox+c*u}" y="${oy+r*u}" width="${u}" height="${u}" style="fill:var(--blue);stroke:var(--paper);stroke-width:${u>12?2:1}"/>`}
+ s+=`<text class="lab" x="${ox+bw*u/2}" y="${oy-6}" text-anchor="middle" style="fill:var(--red)">${bw}</text><text class="lab" x="${ox-8}" y="${oy+h*u/2}" text-anchor="end" style="fill:var(--blue)">${h}</text>`;
+ $("tSvg").innerHTML=s;$("tK").innerHTML=t.tK(bw,h);
+ const f=frame(340,280,24,28,4,4,t.axH);let g=`<desc id="hD">${t.hDesc}</desc>`+f.s;
+ if(seen.size>=5){let d="";for(let i=0;i<=120;i++){const x=1+i*23/120;d+=(i?"L":"M")+f.X(x).toFixed(1)+","+f.Y(24/x).toFixed(1)}g+=`<path d="${d}" style="fill:none;stroke:var(--pen);stroke-width:2;stroke-dasharray:6 5"/>`}
+ DIV.forEach(d=>{if(seen.has(d))g+=`<circle cx="${f.X(d)}" cy="${f.Y(24/d)}" r="${d===bw?8:5}" style="fill:${d===bw?"var(--blue)":"var(--pen)"}"/>`});
+ $("hSvg").innerHTML=g;$("tNote").textContent=t.tNote(seen.size);bPick();
+}
+$("bPick").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;bw=+b.dataset.b;seen.add(bw);tiles()});
+/* Station 3 */
+const ans={};
+function cards(){const t=P();$("cards").innerHTML=t.cards.map((c,i)=>{const a=ans[i],ok=a===c[1];
+ return `<div class="card${ok?" ok":""}"><p>${c[0]}</p><div class="seg">${t.opt.map((o,j)=>`<button data-c="${i}" data-v="${j}" aria-pressed="${a===j}">${o}</button>`).join("")}</div>${a===undefined?"":`<p class="why ${ok?"cg":""}">${ok?t.cardOk+" "+c[2]:t.cardNo}</p>`}</div>`}).join("")}
+$("cards").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;ans[b.dataset.c]=+b.dataset.v;cards()});
+ME.onLang(()=>{recipe();tiles();cards()});
+}
+</script>
+</body>
+</html>
