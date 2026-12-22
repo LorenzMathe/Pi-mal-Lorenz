@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="de" data-style="buch" data-area="analysis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinematik · Pi mal Lorenz</title>
+<meta name="claude:search" content="Interactive bilingual (German/English) lesson on kinematics for IB Math AI HL. A particle moves along a line while linked displacement, velocity and acceleration graphs run in sync; the area under the velocity graph shows displacement versus total distance travelled. Includes a worked IB-style example, TI-Nspire CX II instructions and practice in three levels with mark schemes.">
+<meta name="description" content="Ein Teilchen fährt auf einer Linie, und s(t), v(t) und a(t) laufen synchron mit: Umkehrpunkte, schneller oder langsamer, Verschiebung und Gesamtstrecke, mit TI-Nspire CX II. Kinematics to explore, in German and English.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pi mal Lorenz">
+<meta property="og:title" content="Kinematik · Pi mal Lorenz">
+<meta property="og:description" content="Ein Teilchen fährt auf einer Linie, und s(t), v(t) und a(t) laufen synchron mit: Umkehrpunkte, schneller oder langsamer, Verschiebung und Gesamtstrecke, mit TI-Nspire CX II. Kinematics to explore, in German and English.">
+<meta property="og:url" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/kinematik.html">
+<meta property="og:image" content="https://lorenzmathe.github.io/Pi-mal-Lorenz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pi mal Lorenz: Mathe zum Entdecken">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design.css">
+<style>
+.kin svg{width:100%;display:block}
+.kin text{font:600 12px var(--fh);fill:var(--mute)}
+.kin text.b{font:600 15px var(--fm);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.kin .gl{stroke:var(--line)}.kin .ax{stroke:var(--ink);stroke-width:1.5}
+.kin .cur{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4}
+.kin .gh{border-top:1px solid var(--line);padding-top:4px;margin-top:6px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 12px}
+.read div{border-top:3px solid var(--line);padding-top:4px}
+.read b{display:block;font:600 clamp(22px,2.6vw,28px)/1.2 var(--fm)}
+.read span{font:700 13px var(--fh);color:var(--mute)}
+.state{font-size:18px;margin:0 0 10px;min-height:2.6em}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
+.tot div{border:var(--bw) solid var(--ink);padding:8px 12px}
+.tot b{display:block;font:600 24px var(--fm)}
+.tot span{font:700 13px var(--fh);color:var(--mute)}
+kbd{display:inline-block;min-width:1.6em;text-align:center;border:1.5px solid var(--ink);border-bottom-width:3px;border-radius:4px;padding:0 6px;margin:0 1px;font:700 14px/1.5 var(--fh);background:var(--paper)}
+.gdc ol li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="top">
+   <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#fff"/><path d="M7 12.5 Q20 9.5 33 11.5" stroke="#d32f2f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M15 13 Q15 24 11.5 31" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25.5 12.5 Q24.5 24 27 29.5 Q29 32 31.5 29.5" stroke="#1f5fbf" stroke-width="5" stroke-linecap="round" fill="none"/></svg><span data-t="home">Pi mal Lorenz</span></a> › <span data-t="areaN">Analysis</span></nav>
+   <div class="lang" role="group" aria-label="Sprache / Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+  </div>
+  <div class="label">
+   <p class="kicker" data-t="kicker">Schulstufe 11–12 · IB Math AI HL</p>
+   <h1 data-t="h1">Kinematik</h1>
+   <p class="lede" data-t="lede"></p>
+  </div>
+ </div>
+</header>
+
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+  <section class="sec noprint" aria-labelledby="h-ent">
+   <h2 id="h-ent" data-t="hEnt">Entdecken</h2>
+   <p class="sub" data-t="entSub"></p>
+   <div class="seg" id="pre" style="margin-bottom:12px"></div>
+   <div class="grid2 kin">
+    <div>
+     <div class="fig"><svg id="track" role="img" aria-labelledby="trD"><desc id="trD"></desc></svg></div>
+     <div class="ctrls" style="margin-top:10px"><label for="tR"><span>t</span><output id="tO"></output><input id="tR" type="range" min="0" max="600" value="0"></label></div>
+     <div class="row" style="margin-top:0"><button class="btn" id="play" data-t="play">Abspielen</button><button class="btn alt" id="reset" data-t="restart">Zurück auf t = 0</button></div>
+     <div class="fig" style="margin-top:12px">
+      <svg id="gs" role="img" aria-label="s(t)"></svg>
+      <div class="gh"><svg id="gv" role="img" aria-label="v(t)"></svg></div>
+      <div class="gh"><svg id="ga" role="img" aria-label="a(t)"></svg></div>
+     </div>
+    </div>
+    <div>
+     <p class="formula" id="fx"></p>
+     <div class="read" id="read" aria-live="polite"></div>
+     <p class="state" id="state"></p>
+     <div class="tot">
+      <div><span data-t="disp">Verschiebung ∫v dt</span><b id="disp" class="cr"></b></div>
+      <div><span data-t="dist">Gesamtstrecke ∫|v| dt</span><b id="dist" class="cg"></b></div>
+     </div>
+     <p class="sub" data-th="areaNote"></p>
+     <div class="merk"><b data-t="merkH">Merke</b><span data-th="merk"></span></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bsp">
+   <h2 id="h-bsp" data-t="hBsp">Beispiel</h2>
+   <p class="sub" data-th="bspSub"></p>
+   <div data-reveal>
+    <ol class="steps" data-steps="bsp"></ol>
+    <div class="row noprint"><button class="btn" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-reset data-t="reset">Von vorn</button></div>
+   </div>
+   <aside class="gdc" aria-labelledby="h-gdc"><h3 id="h-gdc" data-t="gdcH">Mit dem TI-Nspire CX II kontrollieren</h3><ol data-list="gdcL"></ol></aside>
+  </section>
+
+  <section class="sec" aria-labelledby="h-ueb">
+   <h2 id="h-ueb" data-t="hUeb">Üben</h2>
+   <div class="seg" role="tablist" aria-label="Niveau">
+    <button role="tab" aria-controls="p1" aria-selected="true"><span aria-hidden="true">● </span><span data-t="l1">Einstieg</span></button>
+    <button role="tab" aria-controls="p2"><span aria-hidden="true">●● </span><span data-t="l2">Vertiefung</span></button>
+    <button role="tab" aria-controls="p3"><span aria-hidden="true">●●● </span><span data-t="l3">Prüfungsniveau</span></button>
+   </div>
+
+   <div class="panel" id="p1" role="tabpanel">
+    <h3 class="print-only" data-t="l1">Einstieg</h3>
+    <p class="task" data-th="t1"></p>
+    <form data-check>
+     <div class="ans"><span class="m">v(3) =</span><input data-ans="12" inputmode="decimal" aria-label="v(3)" data-hint="hA"><span class="m">m/s</span></div>
+     <div class="ans"><span class="m">a(3) =</span><input data-ans="18" inputmode="decimal" aria-label="a(3)" data-hint="hB"><span class="m">m/s²</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk1" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk1" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk1"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p2" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l2">Vertiefung</h3>
+    <p class="task" data-th="t2"></p>
+    <form data-check>
+     <div class="ans"><span data-t="dispL">Verschiebung</span><input data-ans="-5" inputmode="decimal" aria-label="displacement" data-hint="hC"><span class="m">m</span></div>
+     <div class="ans"><span data-t="distL">Gesamtstrecke</span><input data-ans="13" inputmode="decimal" aria-label="distance" data-hint="hD"><span class="m">m</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk2" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk2" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk2"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+
+   <div class="panel" id="p3" role="tabpanel" hidden>
+    <h3 class="print-only" data-t="l3">Prüfungsniveau</h3>
+    <p class="task" data-th="t3"></p>
+    <form data-check>
+     <div class="ans"><span>(a)</span><span class="m">t ≈</span><input data-ans="3.22" data-tol="0.006" inputmode="decimal" aria-label="t" data-hint="hE"><span class="m">s</span><span class="marks">[2]</span></div>
+     <div class="ans"><span>(b)</span><span class="m">a(1) ≈</span><input data-ans="-3.03" data-tol="0.006" inputmode="decimal" aria-label="a" data-hint="hF"><span class="m">m/s²</span><span class="marks">[2]</span></div>
+     <div class="ans"><span>(c)</span><span data-t="distL">Gesamtstrecke</span><input data-ans="12.1" data-tol="0.051" inputmode="decimal" aria-label="distance" data-hint="hG"><span class="m">m</span><span class="marks">[3]</span></div>
+     <div class="row noprint"><button class="btn" data-t="check">Prüfen</button><button type="button" class="btn alt" data-kk="kk3" data-t="kkOpen">Kontrollkarte</button></div>
+     <p class="fb" aria-live="polite"></p>
+    </form>
+    <section class="kk" id="kk3" hidden data-reveal><h3 data-t="kkTitle">Kontrollkarte</h3><p class="sub" data-t="kkHint"></p><ol class="steps" data-steps="kk3"></ol>
+     <div class="row noprint"><button class="btn alt" data-next data-t="next">Nächster Schritt</button><button class="btn alt" data-all data-t="all">Alle zeigen</button></div></section>
+   </div>
+  </section>
+
+  <section class="sec noprint" aria-labelledby="h-br">
+   <h2 id="h-br" data-t="hBr">Brücken</h2>
+   <div class="bridges">
+    <div class="bridge"><h3 data-t="before">Das brauchst du vorher</h3><ul data-bridges="brV"></ul></div>
+    <div class="bridge"><h3 data-t="after">So geht es weiter</h3><ul data-bridges="brN"></ul></div>
+   </div>
+  </section>
+
+  <div class="row noprint" style="margin-top:32px"><button class="btn alt" data-print data-t="print">Arbeitsblatt drucken</button></div>
+  <p class="foot" data-t="foot">Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0</p>
+ </div>
+</main>
+
+<script>
+window.PAGE={
+de:{title:"Kinematik · Pi mal Lorenz",areaN:"Analysis",kicker:"Schulstufe 11–12 · IB Math AI HL",h1:"Kinematik",
+lede:"Ein Teilchen fährt auf einer Geraden hin und her. Darunter laufen Weg, Geschwindigkeit und Beschleunigung mit, und du siehst, wie die drei zusammenhängen.",
+hEnt:"Entdecken",entSub:"Wähle eine Bewegung und spiel sie ab oder zieh am Zeitregler. Das Teilchen startet bei s = 0.",
+presets:["v = t² − 6t + 8","v = 4 − 2t","v = 3 sin t","v = 10e^(−0,5t) − 2"],
+play:"Abspielen",pause:"Anhalten",restart:"Zurück auf t = 0",
+labels:["Zeit t","Weg s","Geschwindigkeit v","Beschleunigung a","Tempo |v|"],
+right:"bewegt sich nach <b>rechts</b>",left:"bewegt sich nach <b>links</b>",rest:"ist <b>in Ruhe</b> (v = 0): hier kann es umkehren",
+faster:"und wird <b>schneller</b> (v und a haben dasselbe Vorzeichen)",slower:"und wird <b>langsamer</b> (v und a haben verschiedene Vorzeichen)",const:"mit gleichbleibendem Tempo",
+part:"Das Teilchen",trDesc:"Teilchen auf der Geraden mit Pfeilen für Geschwindigkeit und Beschleunigung",
+disp:"Verschiebung ∫v dt",dist:"Gesamtstrecke ∫|v| dt",
+areaNote:"Im v-t-Graphen ist die Fläche bis zum Zeitpunkt t eingefärbt. Fläche über der Achse zählt positiv, die <b>schraffierte</b> Fläche darunter negativ. Die Verschiebung zieht sie ab, die Gesamtstrecke zählt sie dazu.",
+merkH:"Merke",merk:"<span class=cr>s</span> → ableiten → <span class=cb>v</span> → ableiten → <span class=ck>a</span>, und zurück durch Integrieren. Das Teilchen kehrt um, wo <span class=cb>v</span> das <span class=mark>Vorzeichen wechselt</span>. Gesamtstrecke = <span class=mark>∫|v| dt</span>, nicht ∫v dt.",
+hBsp:"Beispiel",bspSub:"Ein Teilchen bewegt sich mit <span class=m>v(t) = t² − 6t + 8</span> (m/s) für 0 ≤ t ≤ 6, mit s(0) = 0.",
+bsp:[["(a) Wann ist das Teilchen in Ruhe? v(t) = 0 setzen","t² − 6t + 8 = (t − 2)(t − 4) = 0 → <span class=cg>t = 2 s und t = 4 s</span>"],["(b) Beschleunigung bei t = 1: v ableiten","a(t) = 2t − 6 → a(1) = <span class=cg>−4 m/s²</span>"],["v(1) = 3 > 0 und a(1) < 0: verschiedene Vorzeichen","Das Teilchen wird bei t = 1 <b>langsamer</b>."],["(c) Verschiebung: v integrieren","s(t) = t³/3 − 3t² + 8t, also s(6) − s(0) = 72 − 108 + 48 = <span class=cg>12 m</span>"],["(d) Gesamtstrecke: an den Umkehrpunkten aufteilen","|s(2) − s(0)| + |s(4) − s(2)| + |s(6) − s(4)|"],["mit s(2) = 20/3 und s(4) = 16/3","20/3 + 4/3 + 20/3 = 44/3 ≈ <span class=cg>14,7 m</span>"],["Probe: Gesamtstrecke ≥ |Verschiebung|","14,7 ≥ 12 <span class=cg>✓</span>"]],
+gdcH:"Mit dem TI-Nspire CX II kontrollieren",
+gdcL:["Calculator-Seite: <kbd>home</kbd> <kbd>ctrl</kbd> <kbd>+page</kbd> <kbd>1</kbd>.","Numerisches Integral: <kbd>menu</kbd> <kbd>4</kbd> <kbd>2</kbd> (beim CAS-Modell <kbd>menu</kbd> <kbd>4</kbd> <kbd>3</kbd>). Grenzen 0 und 6 eintragen, mit <kbd>tab</kbd> weiter.","Verschiebung: als Funktion <b>t^2 − 6t + 8</b>, Variable <b>t</b>, <kbd>enter</kbd> → 12.","Gesamtstrecke: dieselbe Rechnung mit <b>abs(t^2 − 6t + 8)</b> → 14,6667. Den Betrag tippst du einfach als abs( ein.","Umkehrpunkte grafisch: v(t) als f1(x) zeichnen und mit <kbd>menu</kbd> <kbd>6</kbd> <kbd>1</kbd> (Zero) die Nullstellen suchen."],
+hUeb:"Üben",dispL:"Verschiebung",distL:"Gesamtstrecke",
+t1:"Für ein Teilchen gilt <span class=m>s(t) = 2t³ − 9t² + 12t</span> (in m, t in s). Berechne Geschwindigkeit und Beschleunigung bei t = 3.",
+hA:"v(t) = s′(t) = 6t² − 18t + 12, dann t = 3 einsetzen.",hB:"a(t) = v′(t) = 12t − 18.",
+kk1:[["ableiten <span class=mk>M1</span>","v(t) = 6t² − 18t + 12"],["einsetzen <span class=mk>A1</span>","v(3) = 54 − 54 + 12 = <span class=cg>12 m/s</span>"],["noch einmal ableiten <span class=mk>A1</span>","a(t) = 12t − 18 → a(3) = <span class=cg>18 m/s²</span>"]],
+t2:"Ein Teilchen bewegt sich mit <span class=m>v(t) = 4 − 2t</span> (m/s) für 0 ≤ t ≤ 5. Berechne die Verschiebung und die Gesamtstrecke. Achtung: Das ist nicht dasselbe.",
+hC:"∫₀⁵ (4 − 2t) dt = [4t − t²] von 0 bis 5.",hD:"Bei t = 2 kehrt das Teilchen um. Rechne die beiden Teilstrecken getrennt und addiere die Beträge.",
+kk2:[["Verschiebung <span class=mk>M1</span>","∫₀⁵ (4 − 2t) dt = [4t − t²]₀⁵ = 20 − 25 = <span class=cg>−5 m</span>"],["Umkehrpunkt: v(t) = 0 <span class=mk>M1</span>","4 − 2t = 0 → t = 2"],["Teilstrecken <span class=mk>A1</span>","0 bis 2: 4 m nach rechts · 2 bis 5: 9 m nach links"],["Gesamtstrecke <span class=mk>A1</span>","4 + 9 = <span class=cg>13 m</span>"]],
+t3:"Ein Teilchen bewegt sich mit <span class=m>v(t) = 10e^(−0,5t) − 2</span> (m/s) für 0 ≤ t ≤ 6.<br>(a) Wann ändert das Teilchen seine Richtung?<br>(b) Berechne die Beschleunigung bei t = 1.<br>(c) Berechne die Gesamtstrecke. Gib Ergebnisse auf 3 signifikante Stellen an (GDC erlaubt).",
+hE:"v(t) = 0: e^(−0,5t) = 0,2, also t = 2 ln 5.",hF:"a(t) = v′(t) = −5e^(−0,5t).",hG:"Gesamtstrecke = ∫₀⁶ |v(t)| dt, am besten mit dem GDC.",
+kk3:[["(a) v(t) = 0 setzen <span class=mk>M1</span>","10e^(−0,5t) = 2 → t = 2 ln 5"],["<span class=mk>A1</span>","t ≈ <span class=cg>3,22 s</span>"],["(b) ableiten <span class=mk>M1</span>","a(t) = −5e^(−0,5t)"],["<span class=mk>A1</span>","a(1) = −5e^(−0,5) ≈ <span class=cg>−3,03 m/s²</span>"],["(c) Betrag integrieren <span class=mk>M1</span>","∫₀⁶ |10e^(−0,5t) − 2| dt"],["GDC <span class=mk>A1</span>","≈ 9,56 + 2,56"],["<span class=mk>A1</span>","≈ <span class=cg>12,1 m</span>"]],
+hBr:"Brücken",foot:"Pi mal Lorenz · Inhalte frei unter CC BY-SA 4.0",
+brV:[["Ableitung","","analysis"],["Integral als Fläche","","analysis"],["Quadratische Funktionen","quadratische-funktionen.html","funktionen"]],
+brN:[["Differentialgleichungen (HL)","","analysis"]]},
+en:{title:"Kinematics · Pi mal Lorenz",areaN:"Calculus",kicker:"Grades 11–12 · IB Math AI HL",h1:"Kinematics",
+lede:"A particle moves back and forth along a line. Underneath, displacement, velocity and acceleration run along with it, and you see how the three are connected.",
+hEnt:"Explore",entSub:"Choose a motion and play it, or drag the time slider. The particle starts at s = 0.",
+presets:["v = t² − 6t + 8","v = 4 − 2t","v = 3 sin t","v = 10e^(−0.5t) − 2"],
+play:"Play",pause:"Pause",restart:"Back to t = 0",
+labels:["Time t","Displacement s","Velocity v","Acceleration a","Speed |v|"],
+right:"is moving to the <b>right</b>",left:"is moving to the <b>left</b>",rest:"is <b>at rest</b> (v = 0): it may turn round here",
+faster:"and <b>speeding up</b> (v and a have the same sign)",slower:"and <b>slowing down</b> (v and a have opposite signs)",const:"at constant speed",
+part:"The particle",trDesc:"Particle on the line with arrows for velocity and acceleration",
+disp:"Displacement ∫v dt",dist:"Total distance ∫|v| dt",
+areaNote:"In the v–t graph the area up to time t is shaded. Area above the axis counts as positive, the <b>hatched</b> area below as negative. Displacement subtracts it, total distance adds it.",
+merkH:"Remember",merk:"<span class=cr>s</span> → differentiate → <span class=cb>v</span> → differentiate → <span class=ck>a</span>, and back again by integrating. The particle turns round where <span class=cb>v</span> <span class=mark>changes sign</span>. Total distance = <span class=mark>∫|v| dt</span>, not ∫v dt.",
+hBsp:"Worked example",bspSub:"A particle moves with <span class=m>v(t) = t² − 6t + 8</span> (m/s) for 0 ≤ t ≤ 6, with s(0) = 0.",
+bsp:[["(a) When is the particle at rest? Set v(t) = 0","t² − 6t + 8 = (t − 2)(t − 4) = 0 → <span class=cg>t = 2 s and t = 4 s</span>"],["(b) Acceleration at t = 1: differentiate v","a(t) = 2t − 6 → a(1) = <span class=cg>−4 m/s²</span>"],["v(1) = 3 > 0 and a(1) < 0: opposite signs","At t = 1 the particle is <b>slowing down</b>."],["(c) Displacement: integrate v","s(t) = t³/3 − 3t² + 8t, so s(6) − s(0) = 72 − 108 + 48 = <span class=cg>12 m</span>"],["(d) Total distance: split at the turning points","|s(2) − s(0)| + |s(4) − s(2)| + |s(6) − s(4)|"],["with s(2) = 20/3 and s(4) = 16/3","20/3 + 4/3 + 20/3 = 44/3 ≈ <span class=cg>14.7 m</span>"],["Check: total distance ≥ |displacement|","14.7 ≥ 12 <span class=cg>✓</span>"]],
+gdcH:"Check with the TI-Nspire CX II",
+gdcL:["Calculator page: <kbd>home</kbd> <kbd>ctrl</kbd> <kbd>+page</kbd> <kbd>1</kbd>.","Numerical integral: <kbd>menu</kbd> <kbd>4</kbd> <kbd>2</kbd> (on the CAS model <kbd>menu</kbd> <kbd>4</kbd> <kbd>3</kbd>). Enter the limits 0 and 6, move on with <kbd>tab</kbd>.","Displacement: function <b>t^2 − 6t + 8</b>, variable <b>t</b>, <kbd>enter</kbd> → 12.","Total distance: the same with <b>abs(t^2 − 6t + 8)</b> → 14.6667. Just type abs( for the absolute value.","Turning points graphically: plot v(t) as f1(x) and find the zeros with <kbd>menu</kbd> <kbd>6</kbd> <kbd>1</kbd> (Zero)."],
+hUeb:"Practice",dispL:"Displacement",distL:"Total distance",
+t1:"A particle has <span class=m>s(t) = 2t³ − 9t² + 12t</span> (in m, t in s). Find the velocity and acceleration at t = 3.",
+hA:"v(t) = s′(t) = 6t² − 18t + 12, then substitute t = 3.",hB:"a(t) = v′(t) = 12t − 18.",
+kk1:[["differentiate <span class=mk>M1</span>","v(t) = 6t² − 18t + 12"],["substitute <span class=mk>A1</span>","v(3) = 54 − 54 + 12 = <span class=cg>12 m/s</span>"],["differentiate again <span class=mk>A1</span>","a(t) = 12t − 18 → a(3) = <span class=cg>18 m/s²</span>"]],
+t2:"A particle moves with <span class=m>v(t) = 4 − 2t</span> (m/s) for 0 ≤ t ≤ 5. Find the displacement and the total distance travelled. Careful: they are not the same.",
+hC:"∫₀⁵ (4 − 2t) dt = [4t − t²] from 0 to 5.",hD:"At t = 2 the particle turns round. Work out the two parts separately and add their sizes.",
+kk2:[["displacement <span class=mk>M1</span>","∫₀⁵ (4 − 2t) dt = [4t − t²]₀⁵ = 20 − 25 = <span class=cg>−5 m</span>"],["turning point: v(t) = 0 <span class=mk>M1</span>","4 − 2t = 0 → t = 2"],["the two parts <span class=mk>A1</span>","0 to 2: 4 m to the right · 2 to 5: 9 m to the left"],["total distance <span class=mk>A1</span>","4 + 9 = <span class=cg>13 m</span>"]],
+t3:"A particle moves with <span class=m>v(t) = 10e^(−0.5t) − 2</span> (m/s) for 0 ≤ t ≤ 6.<br>(a) When does the particle change direction?<br>(b) Find the acceleration at t = 1.<br>(c) Find the total distance travelled. Give answers to 3 significant figures (GDC allowed).",
+hE:"v(t) = 0: e^(−0.5t) = 0.2, so t = 2 ln 5.",hF:"a(t) = v′(t) = −5e^(−0.5t).",hG:"Total distance = ∫₀⁶ |v(t)| dt, best on the GDC.",
+kk3:[["(a) set v(t) = 0 <span class=mk>M1</span>","10e^(−0.5t) = 2 → t = 2 ln 5"],["<span class=mk>A1</span>","t ≈ <span class=cg>3.22 s</span>"],["(b) differentiate <span class=mk>M1</span>","a(t) = −5e^(−0.5t)"],["<span class=mk>A1</span>","a(1) = −5e^(−0.5) ≈ <span class=cg>−3.03 m/s²</span>"],["(c) integrate the absolute value <span class=mk>M1</span>","∫₀⁶ |10e^(−0.5t) − 2| dt"],["GDC <span class=mk>A1</span>","≈ 9.56 + 2.56"],["<span class=mk>A1</span>","≈ <span class=cg>12.1 m</span>"]],
+hBr:"Bridges",foot:"Pi mal Lorenz · content free under CC BY-SA 4.0",
+brV:[["Differentiation","","analysis"],["Integration as area","","analysis"],["Quadratic functions","quadratische-funktionen.html","funktionen"]],
+brN:[["Differential equations (HL)","","analysis"]]}};
+</script>
+<script src="common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),P=()=>window.PAGE[ME.lang],nf=(v,d=2)=>ME.nf(Math.abs(v)<5e-4?0:v,d);
+const PR=[
+ {v:t=>t*t-6*t+8,s:t=>t**3/3-3*t*t+8*t,a:t=>2*t-6,T:6},
+ {v:t=>4-2*t,s:t=>4*t-t*t,a:t=>-2,T:5},
+ {v:t=>3*Math.sin(t),s:t=>3-3*Math.cos(t),a:t=>3*Math.cos(t),T:6},
+ {v:t=>10*Math.exp(-.5*t)-2,s:t=>20*(1-Math.exp(-.5*t))-2*t,a:t=>-5*Math.exp(-.5*t),T:6}];
+let pi=0,t=0,timer=null,M,cum;
+function prep(){
+ const p=PR[pi],N=600;M={s:[0,0],v:[0,0],a:[0,0]};cum=[0];
+ for(let i=0;i<=N;i++){const x=p.T*i/N;const S=p.s(x),V=p.v(x),A=p.a(x);
+  M.s=[Math.min(M.s[0],S),Math.max(M.s[1],S)];M.v=[Math.min(M.v[0],V),Math.max(M.v[1],V)];M.a=[Math.min(M.a[0],A),Math.max(M.a[1],A)];
+  if(i)cum.push(cum[i-1]+Math.abs((p.v(x)+p.v(p.T*(i-1)/N))/2)*p.T/N)}
+ for(const k in M){const r=M[k],pad=(r[1]-r[0]||2)*.12;M[k]=[r[0]-pad,r[1]+pad]}
+}
+function graph(id,key,col,fill){
+ const p=PR[pi],svg=$(id),W=svg.clientWidth||500,H=130,L=44,R=12,T=10,B=22,[lo,hi]=M[key];
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ const X=x=>L+x/p.T*(W-L-R),Y=y=>T+(hi-y)/(hi-lo)*(H-T-B),f=p[key];let s="";
+ s+=`<defs><pattern id="hp" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" style="fill:var(--blue);opacity:.55"/></pattern></defs>`;
+ for(let i=0;i<=p.T;i++)s+=`<line class="gl" x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}"/><text x="${X(i)}" y="${H-6}" text-anchor="middle">${i}</text>`;
+ const R0=hi-lo,step=R0>40?10:R0>10?5:R0>4?2:1;
+ for(let y=Math.ceil(lo/step)*step;y<=hi;y+=step)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${L-6}" y="${Y(y)+4}" text-anchor="end">${y}</text>`;
+ if(lo<0&&hi>0)s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+ if(fill&&t>0){let pos="",neg="";const n=Math.max(2,Math.round(t/p.T*200));
+  for(let i=0;i<=n;i++){const x=t*i/n,y=f(x);pos+=`${X(x)},${Y(Math.max(y,0))} `;neg+=`${X(x)},${Y(Math.min(y,0))} `}
+  s+=`<polygon points="${X(0)},${Y(0)} ${pos}${X(t)},${Y(0)}" style="fill:var(--blue);opacity:.22"/><polygon points="${X(0)},${Y(0)} ${neg}${X(t)},${Y(0)}" style="fill:url(#hp)"/>`}
+ let d="";for(let i=0;i<=300;i++){const x=p.T*i/300;d+=(i?"L":"M")+X(x).toFixed(1)+","+Y(f(x)).toFixed(1)}
+ s+=`<path d="${d}" style="fill:none;stroke:var(${col});stroke-width:3"/>`;
+ s+=`<line class="cur" x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${H-B}"/><circle cx="${X(t)}" cy="${Y(f(t))}" r="5.5" style="fill:var(${col});stroke:var(--paper);stroke-width:2"/>`;
+ s+=`<text class="b" x="${L+6}" y="${T+14}" style="fill:var(${col})">${key}(t)</text>`;
+ svg.innerHTML=s;
+}
+function track(){
+ const p=PR[pi],svg=$("track"),W=svg.clientWidth||500,H=126,L=24,R=24,[lo,hi]=M.s,X=x=>L+(x-lo)/(hi-lo)*(W-L-R),y0=70;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ let s=`<desc id="trD">${P().trDesc}</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10Z" style="fill:context-stroke"/></marker></defs>`;
+ s+=`<line x1="${L-10}" x2="${W-R+10}" y1="${y0}" y2="${y0}" style="stroke:var(--ink);stroke-width:2"/>`;
+ const st=(hi-lo)>20?5:(hi-lo)>8?2:1;
+ for(let x=Math.ceil(lo/st)*st;x<=hi;x+=st)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${y0-5}" y2="${y0+5}" style="stroke:var(--ink)"/><text x="${X(x)}" y="${y0+20}" text-anchor="middle">${x}</text>`;
+ for(let i=0;i<=24;i++){const tt=t*i/24;s+=`<circle cx="${X(p.s(tt))}" cy="${y0}" r="3" style="fill:var(--red);opacity:${.08+.3*i/24}"/>`}
+ const S=p.s(t),V=p.v(t),A=p.a(t),k=(W-L-R)/(hi-lo)*.5;
+ if(Math.abs(V)>.02)s+=`<line x1="${X(S)}" y1="${y0-26}" x2="${X(S)+Math.max(-140,Math.min(140,V*k*2))}" y2="${y0-26}" style="stroke:var(--blue);stroke-width:4" marker-end="url(#ah)"/><text class="b" x="${X(S)+Math.max(-140,Math.min(140,V*k*2))/2}" y="${y0-34}" text-anchor="middle" style="fill:var(--blue)">v</text>`;
+ if(Math.abs(A)>.02){const la=Math.sign(A)*Math.max(24,Math.min(100,Math.abs(A)*k*1.4));s+=`<line x1="${X(S)}" y1="${y0+34}" x2="${X(S)+la}" y2="${y0+34}" style="stroke:var(--blk);stroke-width:3" marker-end="url(#ah)"/><text class="b" x="${X(S)+la+(la>0?10:-10)}" y="${y0+39}" text-anchor="${la>0?"start":"end"}" style="fill:var(--blk)">a</text>`}
+ s+=`<circle cx="${X(S)}" cy="${y0}" r="11" style="fill:var(--red);stroke:var(--paper);stroke-width:2.5"/>`;
+ svg.innerHTML=s;
+}
+function info(){
+ const p=PR[pi],T=P(),S=p.s(t),V=p.v(t),A=p.a(t),i=Math.round(t/p.T*600);
+ $("tO").textContent=nf(t)+" s";
+ $("fx").innerHTML=`<span class=cb>${P().presets[pi]}</span>`;
+ $("read").innerHTML=[[T.labels[1],nf(S)+" m","cr"],[T.labels[2],nf(V)+" m/s","cb"],[T.labels[3],nf(A)+" m/s²","ck"],[T.labels[4],nf(Math.abs(V))+" m/s",""]].map(([l,v,c])=>`<div><span>${l}</span><b class="${c}">${v}</b></div>`).join("");
+ let st;if(Math.abs(V)<.03)st=T.rest;else st=(V>0?T.right:T.left)+" "+(Math.abs(A)<1e-6?T.const:(V*A>0?T.faster:T.slower));
+ $("state").innerHTML=T.part+" "+st+".";
+ $("disp").textContent=nf(S)+" m";$("dist").textContent=nf(cum[Math.min(600,i)])+" m";
+}
+function all(){track();graph("gs","s","--red",false);graph("gv","v","--blue",true);graph("ga","a","--blk",false);info();$("tR").value=Math.round(t/PR[pi].T*600)}
+function pre(){$("pre").innerHTML=P().presets.map((n,i)=>`<button data-i="${i}" aria-pressed="${i===pi}">${n}</button>`).join("")}
+function stop(){clearInterval(timer);timer=null;$("play").textContent=P().play}
+$("pre").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;stop();pi=+b.dataset.i;t=0;prep();pre();all()});
+$("tR").addEventListener("input",e=>{stop();t=e.target.value/600*PR[pi].T;all()});
+$("play").addEventListener("click",()=>{if(timer){stop();return}if(t>=PR[pi].T-1e-9)t=0;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){t=PR[pi].T;all();return}
+ $("play").textContent=P().pause;timer=setInterval(()=>{t=Math.min(PR[pi].T,t+PR[pi].T/300);all();if(t>=PR[pi].T)stop()},40)});
+$("reset").addEventListener("click",()=>{stop();t=0;all()});
+const ro=new ResizeObserver(()=>all());["track","gs","gv","ga"].forEach(id=>ro.observe($(id)));
+prep();
+ME.onLang(()=>{pre();stop();all()});
+}
+</script>
+</body>
+</html>
